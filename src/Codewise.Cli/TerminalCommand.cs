@@ -1,3 +1,4 @@
+using Codewise.Cli.Updates;
 using Codewise.Cli.Workspace.Terminal;
 
 namespace Codewise.Cli;
@@ -17,7 +18,19 @@ public static class TerminalCommand
             return;
         }
 
+        if (command is "--version" or "-v" or "version")
+        {
+            Console.WriteLine($"{VersionInfo.ProductName} {VersionInfo.Current}");
+            return;
+        }
+
         var name = command?.ToLowerInvariant();
+        if (name == "update")
+        {
+            Environment.ExitCode = await UpdateCommand.RunAsync(args);
+            return;
+        }
+
         if (name is not ("init" or "run" or "mcp" or "verify"))
         {
             PrintUsage();
@@ -75,5 +88,5 @@ public static class TerminalCommand
         exception is IOException or UnauthorizedAccessException or InvalidOperationException or ArgumentException;
 
     private static void PrintUsage() =>
-        Console.WriteLine("Usage: codewise [init [source-directory] | run [source-directory] | mcp [source-directory] | verify [source-directory]]");
+        Console.WriteLine("Usage: codewise [--version | init [source-directory] | run [source-directory] | mcp [source-directory] | verify [source-directory] | update [--check] [--channel stable|beta|alpha] [--version <semver>]]");
 }

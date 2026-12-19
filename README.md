@@ -337,6 +337,29 @@ reported through `matchesTypePath: false` and counted as an architecture
 mismatch. Registered model entries whose file is missing do not appear here:
 this view is model-to-file only.
 
+## Install and update
+
+Self-contained release archives (Windows zip, macOS/Linux tar.gz) and installer scripts
+are published on GitHub Releases. One-line installers and the in-place updater:
+
+```powershell
+# Windows
+irm https://github.com/codewise-ai/codewise/releases/latest/download/install.ps1 | iex
+codewise update --check
+codewise update
+```
+
+```sh
+# macOS / Linux
+curl -fsSL https://github.com/codewise-ai/codewise/releases/latest/download/install.sh | sh
+```
+
+`codewise --version` prints the stamped version. `codewise update` follows the installed
+channel (`stable`, `beta`, or `alpha`), or accepts `--channel` and `--version`. Releases are
+versioned with SemVer and published from branches/tags (`main` → alpha, `release/**` → beta,
+`v*` tag → stable). See [`docs/installation.md`](docs/installation.md) and
+[`docs/releasing.md`](docs/releasing.md).
+
 ## CLI and local services
 
 Initialize a workspace and start its UI and HTTP MCP server:

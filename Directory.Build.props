@@ -1,0 +1,8 @@
+<Project>
+  <PropertyGroup>
+    <!-- One version source for every .NET project. Release workflows override Version per channel. -->
+    <VersionPrefix Condition="'$(VersionPrefix)' == ''">0.1.0</VersionPrefix>
+    <Product>Codewise</Product>
+    <IncludeSourceRevisionInInformationalVersion>true</IncludeSourceRevisionInInformationalVersion>
+  </PropertyGroup>
+</Project>
