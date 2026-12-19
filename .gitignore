@@ -362,3 +362,7 @@ MigrationBackup/
 
 # Fody - auto-generated XML schema
 FodyWeavers.xsd
+# Release helper scripts are source, not build output
+!scripts/release/
+!scripts/release/**
+
