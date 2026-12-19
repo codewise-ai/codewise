@@ -1,0 +1,23 @@
+{
+  "id": "behaviors",
+  "value": [
+    {
+      "kind": {
+        "id": "kind",
+        "value": "rule"
+      },
+      "name": {
+        "id": "name",
+        "value": "Normalize"
+      },
+      "description": {
+        "id": "description",
+        "value": ""
+      },
+      "text": {
+        "id": "text",
+        "value": "    private static string Normalize(string path) => path.Replace('\\\\', '/');\n"
+      }
+    }
+  ]
+}

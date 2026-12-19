@@ -1,0 +1,27 @@
+{
+  "id": "parts",
+  "value": [
+    {
+      "kind": {
+        "id": "kind",
+        "value": "owned"
+      },
+      "name": {
+        "id": "name",
+        "value": "placeholderValues"
+      },
+      "element-type": {
+        "id": "element-type",
+        "value": "PlaceholderValue"
+      },
+      "initializer": {
+        "id": "initializer",
+        "value": "[]"
+      },
+      "description": {
+        "id": "description",
+        "value": ""
+      }
+    }
+  ]
+}

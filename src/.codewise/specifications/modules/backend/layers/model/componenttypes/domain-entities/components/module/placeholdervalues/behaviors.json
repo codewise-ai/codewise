@@ -1,0 +1,365 @@
+{
+  "id": "behaviors",
+  "value": [
+    {
+      "kind": {
+        "id": "kind",
+        "value": "query"
+      },
+      "name": {
+        "id": "name",
+        "value": "FindLayer"
+      },
+      "description": {
+        "id": "description",
+        "value": ""
+      },
+      "text": {
+        "id": "text",
+        "value": "    public Layer FindLayer(string layerId) =>\n        _layers.SingleOrDefault(item => item.Id == layerId)\n        ?? throw new KeyNotFoundException($\"Layer in module '{Id}' '{layerId}' was not found.\");\n\n"
+      }
+    },
+    {
+      "kind": {
+        "id": "kind",
+        "value": "query"
+      },
+      "name": {
+        "id": "name",
+        "value": "FindComponentType"
+      },
+      "description": {
+        "id": "description",
+        "value": ""
+      },
+      "text": {
+        "id": "text",
+        "value": "    public ComponentType FindComponentType(string layerId, string componentTypeId) =>\n        FindLayer(layerId).FindComponentType(componentTypeId);\n\n"
+      }
+    },
+    {
+      "kind": {
+        "id": "kind",
+        "value": "query"
+      },
+      "name": {
+        "id": "name",
+        "value": "FindComponent"
+      },
+      "description": {
+        "id": "description",
+        "value": ""
+      },
+      "text": {
+        "id": "text",
+        "value": "    public Component FindComponent(string componentId) => FindComponentWithType(componentId).Component;\n\n"
+      }
+    },
+    {
+      "kind": {
+        "id": "kind",
+        "value": "query"
+      },
+      "name": {
+        "id": "name",
+        "value": "FindCapabilityType"
+      },
+      "description": {
+        "id": "description",
+        "value": ""
+      },
+      "text": {
+        "id": "text",
+        "value": "    public CapabilityType FindCapabilityType(string capabilityTypeId) =>\n        _capabilityTypes.SingleOrDefault(item => item.Id == capabilityTypeId)\n        ?? throw new KeyNotFoundException(\n            $\"Capability type in module '{Id}' '{capabilityTypeId}' was not found.\");\n\n"
+      }
+    },
+    {
+      "kind": {
+        "id": "kind",
+        "value": "query"
+      },
+      "name": {
+        "id": "name",
+        "value": "FindBoundary"
+      },
+      "description": {
+        "id": "description",
+        "value": ""
+      },
+      "text": {
+        "id": "text",
+        "value": "    public Boundary FindBoundary(string boundaryId) =>\n        _boundaries.SingleOrDefault(item => item.Id == boundaryId)\n        ?? throw new KeyNotFoundException(\n            $\"Boundary in module '{Id}' '{boundaryId}' was not found.\");\n\n"
+      }
+    },
+    {
+      "kind": {
+        "id": "kind",
+        "value": "rule"
+      },
+      "name": {
+        "id": "name",
+        "value": "EnsureComponentIdAvailable"
+      },
+      "description": {
+        "id": "description",
+        "value": ""
+      },
+      "text": {
+        "id": "text",
+        "value": "    internal void EnsureComponentIdAvailable(string componentId, Component? except = null)\n    {\n        if (_layers.SelectMany(layer => layer.ComponentTypes).SelectMany(type => type.Components)\n            .Any(component => component.Id == componentId && !ReferenceEquals(component, except)))\n        {\n            throw new InvalidOperationException(\n                $\"Component ID '{componentId}' already exists in module '{Id}'.\");\n        }\n    }\n\n"
+      }
+    },
+    {
+      "kind": {
+        "id": "kind",
+        "value": "query"
+      },
+      "name": {
+        "id": "name",
+        "value": "FindComponentWithType"
+      },
+      "description": {
+        "id": "description",
+        "value": ""
+      },
+      "text": {
+        "id": "text",
+        "value": "    internal (Component Component, ComponentTypeUri TypeUri) FindComponentWithType(string componentId)\n    {\n        var matches = _layers\n            .SelectMany(layer => layer.ComponentTypes.Select(type => (Layer: layer, Type: type)))\n            .SelectMany(item => item.Type.Components.Select(component =>\n                (Component: component, item.Type, item.Layer)))\n            .Where(item => item.Component.Id == componentId)\n            .ToArray();\n        var found = matches.Length switch\n        {\n            1 => matches[0],\n            0 => throw new KeyNotFoundException($\"Component '{componentId}' was not found in module '{Id}'.\"),\n            _ => throw new InvalidOperationException(\n                $\"Component id '{componentId}' is not unique in module '{Id}'.\")\n        };\n        return (found.Component, ComponentTypeUri.Create(Id, found.Layer.Id, found.Type.Id));\n    }\n\n"
+      }
+    },
+    {
+      "kind": {
+        "id": "kind",
+        "value": "operation"
+      },
+      "name": {
+        "id": "name",
+        "value": "WriteCapability"
+      },
+      "description": {
+        "id": "description",
+        "value": ""
+      },
+      "text": {
+        "id": "text",
+        "value": "    internal bool WriteCapability(\n        string capabilityTypeId,\n        string capabilityId,\n        string name,\n        string slotId,\n        string componentId) =>\n        FindCapabilityType(capabilityTypeId).WriteCapability(this, capabilityId, name, slotId, componentId);\n\n"
+      }
+    },
+    {
+      "kind": {
+        "id": "kind",
+        "value": "operation"
+      },
+      "name": {
+        "id": "name",
+        "value": "AddLayer"
+      },
+      "description": {
+        "id": "description",
+        "value": ""
+      },
+      "text": {
+        "id": "text",
+        "value": "    internal void AddLayer(Layer layer)\n    {\n        if (_layers.Any(item => item.Id == layer.Id))\n        {\n            throw new InvalidOperationException($\"Layer '{layer.Id}' already exists in module '{Id}'.\");\n        }\n\n        EnsureLayerKindAvailable(layer.Kind, layer.Id);\n        _layers.Add(layer);\n    }\n\n"
+      }
+    },
+    {
+      "kind": {
+        "id": "kind",
+        "value": "operation"
+      },
+      "name": {
+        "id": "name",
+        "value": "UpdateLayer"
+      },
+      "description": {
+        "id": "description",
+        "value": ""
+      },
+      "text": {
+        "id": "text",
+        "value": "    internal void UpdateLayer(\n        string layerId,\n        string name,\n        LayerKind kind,\n        IReadOnlyList<string> dependencies)\n    {\n        var layer = FindLayer(layerId);\n        EnsureLayerKindAvailable(kind, layerId);\n        ValidateLayerDependencies(layerId, kind, dependencies);\n        if (kind != LayerKind.Regular)\n        {\n            foreach (var other in _layers.Where(item => item.Id != layerId))\n            {\n                other.RemoveDependency(layerId);\n            }\n        }\n\n        layer.Update(name, kind, kind == LayerKind.Regular ? dependencies : []);\n    }\n\n"
+      }
+    },
+    {
+      "kind": {
+        "id": "kind",
+        "value": "rule"
+      },
+      "name": {
+        "id": "name",
+        "value": "EnsureLayerKindAvailable"
+      },
+      "description": {
+        "id": "description",
+        "value": ""
+      },
+      "text": {
+        "id": "text",
+        "value": "    private void EnsureLayerKindAvailable(LayerKind kind, string layerId)\n    {\n        if (kind == LayerKind.Regular)\n        {\n            return;\n        }\n\n        if (_layers.Any(item => item.Id != layerId && item.Kind == kind))\n        {\n            throw new InvalidOperationException(\n                $\"Module '{Id}' already has a {kind.ToDisplay()} layer.\");\n        }\n    }\n\n"
+      }
+    },
+    {
+      "kind": {
+        "id": "kind",
+        "value": "rule"
+      },
+      "name": {
+        "id": "name",
+        "value": "ValidateLayerDependencies"
+      },
+      "description": {
+        "id": "description",
+        "value": ""
+      },
+      "text": {
+        "id": "text",
+        "value": "    private void ValidateLayerDependencies(\n        string layerId,\n        LayerKind kind,\n        IReadOnlyList<string> dependencies)\n    {\n        if (kind != LayerKind.Regular)\n        {\n            if (dependencies.Count > 0)\n            {\n                throw new InvalidOperationException(\n                    $\"A {kind.ToDisplay()} layer cannot declare dependencies; its dependencies are contractual.\");\n            }\n\n            return;\n        }\n\n        var seen = new HashSet<string>(StringComparer.Ordinal);\n        foreach (var dependencyId in dependencies)\n        {\n            if (string.IsNullOrWhiteSpace(dependencyId))\n            {\n                throw new ArgumentException(\"A layer dependency id cannot be empty.\", nameof(dependencies));\n            }\n\n            if (dependencyId == layerId)\n            {\n                throw new InvalidOperationException($\"Layer '{layerId}' cannot depend on itself.\");\n            }\n\n            if (!seen.Add(dependencyId))\n            {\n                throw new InvalidOperationException(\n                    $\"Layer '{layerId}' declares dependency '{dependencyId}' more than once.\");\n            }\n\n            var dependency = FindLayer(dependencyId);\n            if (dependency.Kind == LayerKind.Bottom)\n            {\n                throw new InvalidOperationException(\n                    $\"Layer '{layerId}' cannot declare Bottom layer '{dependencyId}'; Bottom is implicit.\");\n            }\n\n            if (dependency.Kind == LayerKind.Top)\n            {\n                throw new InvalidOperationException(\n                    $\"Layer '{layerId}' cannot depend on Top layer '{dependencyId}'.\");\n            }\n        }\n\n        EnsureNoLayerDependencyCycle(layerId, dependencies);\n    }\n\n"
+      }
+    },
+    {
+      "kind": {
+        "id": "kind",
+        "value": "rule"
+      },
+      "name": {
+        "id": "name",
+        "value": "EnsureNoLayerDependencyCycle"
+      },
+      "description": {
+        "id": "description",
+        "value": ""
+      },
+      "text": {
+        "id": "text",
+        "value": "    private void EnsureNoLayerDependencyCycle(string layerId, IReadOnlyList<string> dependencies)\n    {\n        var visited = new HashSet<string>(StringComparer.Ordinal);\n        var pending = new Stack<string>(dependencies);\n        while (pending.Count > 0)\n        {\n            var current = pending.Pop();\n            if (current == layerId)\n            {\n                throw new InvalidOperationException(\n                    $\"Layer dependencies for '{layerId}' contain a cycle.\");\n            }\n\n            if (!visited.Add(current))\n            {\n                continue;\n            }\n\n            foreach (var next in FindLayer(current).Dependencies)\n            {\n                pending.Push(next);\n            }\n        }\n    }\n\n"
+      }
+    },
+    {
+      "kind": {
+        "id": "kind",
+        "value": "operation"
+      },
+      "name": {
+        "id": "name",
+        "value": "AddBoundary"
+      },
+      "description": {
+        "id": "description",
+        "value": ""
+      },
+      "text": {
+        "id": "text",
+        "value": "    internal void AddBoundary(Boundary boundary)\n    {\n        if (_boundaries.Any(item => item.Id == boundary.Id))\n        {\n            throw new InvalidOperationException($\"Boundary '{boundary.Id}' already exists in module '{Id}'.\");\n        }\n\n        EnsureBoundaryKindAvailable(boundary.Kind, boundary.Id);\n        _boundaries.Add(boundary);\n    }\n\n"
+      }
+    },
+    {
+      "kind": {
+        "id": "kind",
+        "value": "operation"
+      },
+      "name": {
+        "id": "name",
+        "value": "UpdateBoundary"
+      },
+      "description": {
+        "id": "description",
+        "value": ""
+      },
+      "text": {
+        "id": "text",
+        "value": "    internal void UpdateBoundary(\n        string boundaryId,\n        string name,\n        BoundaryKind kind,\n        IReadOnlyList<string> dependencies)\n    {\n        var boundary = FindBoundary(boundaryId);\n        EnsureBoundaryKindAvailable(kind, boundaryId);\n        if (kind != BoundaryKind.Regular\n            && _boundaries.Any(item => item.Id != boundaryId && item.Dependencies.Contains(boundaryId)))\n        {\n            throw new InvalidOperationException(\n                $\"Boundary '{boundaryId}' cannot become {kind.ToDisplay()} because other boundaries depend on it.\");\n        }\n\n        ValidateBoundaryDependencies(boundaryId, kind, dependencies);\n        boundary.Update(name, kind, kind == BoundaryKind.Regular ? dependencies : []);\n    }\n\n"
+      }
+    },
+    {
+      "kind": {
+        "id": "kind",
+        "value": "rule"
+      },
+      "name": {
+        "id": "name",
+        "value": "EnsureBoundaryKindAvailable"
+      },
+      "description": {
+        "id": "description",
+        "value": ""
+      },
+      "text": {
+        "id": "text",
+        "value": "    private void EnsureBoundaryKindAvailable(BoundaryKind kind, string boundaryId)\n    {\n        if (kind == BoundaryKind.Regular)\n        {\n            return;\n        }\n\n        if (_boundaries.Any(item => item.Id != boundaryId && item.Kind == kind))\n        {\n            throw new InvalidOperationException(\n                $\"Module '{Id}' already has a {kind.ToDisplay()} boundary.\");\n        }\n    }\n\n"
+      }
+    },
+    {
+      "kind": {
+        "id": "kind",
+        "value": "rule"
+      },
+      "name": {
+        "id": "name",
+        "value": "ValidateBoundaryDependencies"
+      },
+      "description": {
+        "id": "description",
+        "value": ""
+      },
+      "text": {
+        "id": "text",
+        "value": "    private void ValidateBoundaryDependencies(\n        string boundaryId,\n        BoundaryKind kind,\n        IReadOnlyList<string> dependencies)\n    {\n        if (kind != BoundaryKind.Regular)\n        {\n            if (dependencies.Count > 0)\n            {\n                throw new InvalidOperationException(\n                    $\"A {kind.ToDisplay()} boundary cannot declare dependencies; its dependencies are contractual.\");\n            }\n\n            return;\n        }\n\n        var seen = new HashSet<string>(StringComparer.Ordinal);\n        foreach (var dependencyId in dependencies)\n        {\n            if (string.IsNullOrWhiteSpace(dependencyId))\n            {\n                throw new ArgumentException(\"A boundary dependency id cannot be empty.\", nameof(dependencies));\n            }\n\n            if (dependencyId == boundaryId)\n            {\n                throw new InvalidOperationException($\"Boundary '{boundaryId}' cannot depend on itself.\");\n            }\n\n            if (!seen.Add(dependencyId))\n            {\n                throw new InvalidOperationException(\n                    $\"Boundary '{boundaryId}' declares dependency '{dependencyId}' more than once.\");\n            }\n\n            var dependency = FindBoundary(dependencyId);\n            if (dependency.Kind == BoundaryKind.Shared)\n            {\n                throw new InvalidOperationException(\n                    $\"Boundary '{boundaryId}' cannot declare Shared boundary '{dependencyId}'; Shared is implicit.\");\n            }\n\n            if (dependency.Kind == BoundaryKind.Root)\n            {\n                throw new InvalidOperationException(\n                    $\"Boundary '{boundaryId}' cannot depend on Root boundary '{dependencyId}'.\");\n            }\n        }\n\n        EnsureNoBoundaryDependencyCycle(boundaryId, dependencies);\n    }\n\n"
+      }
+    },
+    {
+      "kind": {
+        "id": "kind",
+        "value": "rule"
+      },
+      "name": {
+        "id": "name",
+        "value": "EnsureNoBoundaryDependencyCycle"
+      },
+      "description": {
+        "id": "description",
+        "value": ""
+      },
+      "text": {
+        "id": "text",
+        "value": "    private void EnsureNoBoundaryDependencyCycle(string boundaryId, IReadOnlyList<string> dependencies)\n    {\n        var visited = new HashSet<string>(StringComparer.Ordinal);\n        var pending = new Stack<string>(dependencies);\n        while (pending.Count > 0)\n        {\n            var current = pending.Pop();\n            if (current == boundaryId)\n            {\n                throw new InvalidOperationException(\n                    $\"Boundary dependencies for '{boundaryId}' contain a cycle.\");\n            }\n\n            if (!visited.Add(current))\n            {\n                continue;\n            }\n\n            foreach (var next in FindBoundary(current).Dependencies)\n            {\n                pending.Push(next);\n            }\n        }\n    }\n\n"
+      }
+    },
+    {
+      "kind": {
+        "id": "kind",
+        "value": "operation"
+      },
+      "name": {
+        "id": "name",
+        "value": "AddCapabilityType"
+      },
+      "description": {
+        "id": "description",
+        "value": ""
+      },
+      "text": {
+        "id": "text",
+        "value": "    internal void AddCapabilityType(CapabilityType capabilityType)\n    {\n        if (_capabilityTypes.Any(item => item.Id == capabilityType.Id))\n        {\n            throw new InvalidOperationException(\n                $\"Capability type '{capabilityType.Id}' already exists in module '{Id}'.\");\n        }\n\n        _capabilityTypes.Add(capabilityType);\n    }\n\n"
+      }
+    },
+    {
+      "kind": {
+        "id": "kind",
+        "value": "rule"
+      },
+      "name": {
+        "id": "name",
+        "value": "Validate"
+      },
+      "description": {
+        "id": "description",
+        "value": ""
+      },
+      "text": {
+        "id": "text",
+        "value": "    internal void Validate()\n    {\n        if (_layers.Select(layer => layer.Id).Distinct(StringComparer.Ordinal).Count()\n            != _layers.Count)\n        {\n            throw new InvalidOperationException($\"Layer ids are not unique in module '{Id}'.\");\n        }\n\n        foreach (var kind in new[] { LayerKind.Bottom, LayerKind.Top })\n        {\n            if (_layers.Count(layer => layer.Kind == kind) > 1)\n            {\n                throw new InvalidOperationException(\n                    $\"Module '{Id}' can contain at most one {kind.ToDisplay()} layer.\");\n            }\n        }\n\n        foreach (var layer in _layers)\n        {\n            ValidateLayerDependencies(layer.Id, layer.Kind, layer.Dependencies);\n        }\n\n        if (_boundaries.Select(boundary => boundary.Id).Distinct(StringComparer.Ordinal).Count()\n            != _boundaries.Count)\n        {\n            throw new InvalidOperationException($\"Boundary ids are not unique in module '{Id}'.\");\n        }\n\n        foreach (var kind in new[] { BoundaryKind.Shared, BoundaryKind.Root })\n        {\n            if (_boundaries.Count(boundary => boundary.Kind == kind) > 1)\n            {\n                throw new InvalidOperationException(\n                    $\"Module '{Id}' can contain at most one {kind.ToDisplay()} boundary.\");\n            }\n        }\n\n        foreach (var boundary in _boundaries)\n        {\n            ValidateBoundaryDependencies(boundary.Id, boundary.Kind, boundary.Dependencies);\n        }\n\n        var components = _layers.SelectMany(layer => layer.ComponentTypes)\n            .SelectMany(type => type.Components)\n            .ToArray();\n        foreach (var component in components)\n        {\n            if (!_boundaries.Any(boundary => boundary.Id == component.BoundaryId))\n            {\n                throw new KeyNotFoundException(\n                    $\"Boundary '{component.BoundaryId}' was not found in module '{Id}'.\");\n            }\n        }\n\n        if (components.Select(component => component.Id).Distinct(StringComparer.Ordinal).Count()\n            != components.Length)\n        {\n            throw new InvalidOperationException($\"Component ids are not unique in module '{Id}'.\");\n        }\n\n        foreach (var layer in _layers)\n        {\n            layer.Validate(Id);\n        }\n\n        foreach (var capabilityType in _capabilityTypes)\n        {\n            capabilityType.Validate(this);\n        }\n    }\n"
+      }
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 2,
+  "boundaries": [
+    {
+      "id": "shared",
+      "name": "Shared",
+      "dependencies": []
+    },
+    {
+      "id": "composition",
+      "name": "Composition",
+      "dependencies": []
+    },
+    {
+      "id": "software-architecture",
+      "name": "Software Architecture",
+      "dependencies": []
+    },
+    {
+      "id": "system-design",
+      "name": "System Design",
+      "dependencies": []
+    },
+    {
+      "id": "development",
+      "name": "Development",
+      "dependencies": []
+    },
+    {
+      "id": "workspace",
+      "name": "Workspace",
+      "dependencies": []
+    },
+    {
+      "id": "read-model",
+      "name": "Read Model",
+      "dependencies": []
+    }
+  ]
+}

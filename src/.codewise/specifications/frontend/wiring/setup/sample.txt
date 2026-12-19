@@ -1,0 +1,53 @@
+/**
+ * SAMPLE — component type: wiring/setup (Composition root)
+ * Target path: Codewise.Ui/src/wiring/setupApp.ts
+ *
+ * The composition root chooses one adapter per port, creates stores once, and
+ * returns lazy route modules. No React markup and no feature logic here.
+ */
+import { createElement, lazy } from "react";
+
+import type { WorkspaceApis } from "@/shared/application/abstractions/api/workspace-apis";
+import { createWorkspaceStore } from "@/shared/application/stores/workspace-logic";
+import { InMemoryWorkspaceApis } from "@/shared/infrastructure/in-memory-apis/inMemoryWorkspaceApis";
+import { HttpWorkspaceApis } from "@/shared/infrastructure/http-apis/httpWorkspaceApis";
+import { HttpClient } from "@/shared/infrastructure/http/httpClient";
+import { AppLayout } from "@/shared/presentation/components/layout/AppLayout";
+import type { MyApis } from "@/my-boundary/application/abstractions/api/my-apis";
+import { createMyStore } from "@/my-boundary/application/stores/my-logic";
+import { InMemoryMyApis } from "@/my-boundary/infrastructure/in-memory-apis/inMemoryMyApis";
+import { HttpMyApis } from "@/my-boundary/infrastructure/http-apis/httpMyApis";
+import config from "./config";
+
+const useFixtures = import.meta.env.VITE_USE_FIXTURES === "true";
+
+export async function setupApp() {
+  const httpClient = new HttpClient(config.apiUrl);
+
+  // Exactly one adapter per port; fixtures are an offline alternative only.
+  const workspaceApis: WorkspaceApis = useFixtures
+    ? new InMemoryWorkspaceApis()
+    : new HttpWorkspaceApis(httpClient);
+  const workspaceStore = createWorkspaceStore(workspaceApis);
+
+  const myApis: MyApis = useFixtures
+    ? new InMemoryMyApis()
+    : new HttpMyApis(httpClient);
+  const myStore = createMyStore(myApis);
+
+  // Route modules stay lazy; each setup function receives its stores.
+  const MyRoutes = lazy(async () => {
+    const module = await import("./modules/my-boundary/setup-my-boundary");
+    return { default: () => module.setupMyBoundary(myStore) };
+  });
+
+  const AppLayoutWithWorkspace = () =>
+    createElement(AppLayout, { workspaceStore });
+
+  return {
+    appLayout: AppLayoutWithWorkspace,
+    MyRoutes,
+  };
+}
+
+export type AppModules = Awaited<ReturnType<typeof setupApp>>;

@@ -1,0 +1,16 @@
+/**
+ * SAMPLE — component type: wiring/moduleSetup (Boundary setup)
+ * Target path: Codewise.Ui/src/wiring/modules/{{ kebab boundaryId }}/setup-{{ kebab componentId }}.tsx
+ *
+ * The only bridge between the app shell and a boundary: accept the stores and
+ * return the boundary's route element. No UI and no business logic.
+ */
+import type { ReactElement } from "react";
+import type { StoreApi } from "zustand/vanilla";
+
+import type { MyStore } from "@/my-boundary";
+import { MyRoutes } from "@/my-boundary";
+
+export function setupMyBoundary(store: StoreApi<MyStore>): ReactElement {
+  return <MyRoutes store={store} />;
+}

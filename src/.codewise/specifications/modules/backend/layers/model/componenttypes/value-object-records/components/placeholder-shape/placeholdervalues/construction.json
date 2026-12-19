@@ -1,0 +1,9 @@
+{
+  "id": "construction",
+  "value": {
+    "parameters": {
+      "id": "parameters",
+      "value": "\n    PlaceholderValueKind Kind,\n    bool Many,\n    IReadOnlyList<PlaceholderField> Fields"
+    }
+  }
+}

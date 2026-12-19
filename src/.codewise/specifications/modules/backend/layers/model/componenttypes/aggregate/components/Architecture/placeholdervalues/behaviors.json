@@ -1,0 +1,581 @@
+{
+  "id": "behaviors",
+  "value": [
+    {
+      "kind": {
+        "id": "kind",
+        "value": "operation"
+      },
+      "name": {
+        "id": "name",
+        "value": "AddModule"
+      },
+      "description": {
+        "id": "description",
+        "value": ""
+      },
+      "text": {
+        "id": "text",
+        "value": "    internal void AddModule(Module module) => _modules.Add(module);\n"
+      }
+    },
+    {
+      "kind": {
+        "id": "kind",
+        "value": "operation"
+      },
+      "name": {
+        "id": "name",
+        "value": "AddFeature"
+      },
+      "description": {
+        "id": "description",
+        "value": ""
+      },
+      "text": {
+        "id": "text",
+        "value": "    internal void AddFeature(Feature feature) => _features.Add(feature);\n\n"
+      }
+    },
+    {
+      "kind": {
+        "id": "kind",
+        "value": "query"
+      },
+      "name": {
+        "id": "name",
+        "value": "FindModule"
+      },
+      "description": {
+        "id": "description",
+        "value": ""
+      },
+      "text": {
+        "id": "text",
+        "value": "    public Module FindModule(string moduleId) =>\n        _modules.SingleOrDefault(item => item.Id == moduleId)\n        ?? throw new KeyNotFoundException($\"Module '{moduleId}' was not found.\");\n\n"
+      }
+    },
+    {
+      "kind": {
+        "id": "kind",
+        "value": "query"
+      },
+      "name": {
+        "id": "name",
+        "value": "FindComponentType"
+      },
+      "description": {
+        "id": "description",
+        "value": ""
+      },
+      "text": {
+        "id": "text",
+        "value": "    public ComponentType FindComponentType(string moduleId, string layerId, string componentTypeId) =>\n        FindModule(moduleId).FindComponentType(layerId, componentTypeId);\n\n"
+      }
+    },
+    {
+      "kind": {
+        "id": "kind",
+        "value": "query"
+      },
+      "name": {
+        "id": "name",
+        "value": "FindComponentType"
+      },
+      "description": {
+        "id": "description",
+        "value": ""
+      },
+      "text": {
+        "id": "text",
+        "value": "    public ComponentType FindComponentType(ComponentTypeUri componentTypeUri) =>\n        FindComponentType(componentTypeUri.ModuleId, componentTypeUri.LayerId, componentTypeUri.ComponentTypeId);\n\n"
+      }
+    },
+    {
+      "kind": {
+        "id": "kind",
+        "value": "query"
+      },
+      "name": {
+        "id": "name",
+        "value": "FindComponent"
+      },
+      "description": {
+        "id": "description",
+        "value": ""
+      },
+      "text": {
+        "id": "text",
+        "value": "    public Component FindComponent(string moduleId, string componentId) =>\n        FindModule(moduleId).FindComponent(componentId);\n\n"
+      }
+    },
+    {
+      "kind": {
+        "id": "kind",
+        "value": "query"
+      },
+      "name": {
+        "id": "name",
+        "value": "FindBoundary"
+      },
+      "description": {
+        "id": "description",
+        "value": ""
+      },
+      "text": {
+        "id": "text",
+        "value": "    public Boundary FindBoundary(string moduleId, string boundaryId) =>\n        FindModule(moduleId).FindBoundary(boundaryId);\n\n"
+      }
+    },
+    {
+      "kind": {
+        "id": "kind",
+        "value": "operation"
+      },
+      "name": {
+        "id": "name",
+        "value": "AddLayer"
+      },
+      "description": {
+        "id": "description",
+        "value": ""
+      },
+      "text": {
+        "id": "text",
+        "value": "    public Layer AddLayer(string moduleId, string layerId, string name, LayerKind kind)\n    {\n        ArgumentException.ThrowIfNullOrWhiteSpace(name);\n        var layer = new Layer(layerId, name, kind);\n        FindModule(moduleId).AddLayer(layer);\n        return layer;\n    }\n\n"
+      }
+    },
+    {
+      "kind": {
+        "id": "kind",
+        "value": "operation"
+      },
+      "name": {
+        "id": "name",
+        "value": "UpdateLayer"
+      },
+      "description": {
+        "id": "description",
+        "value": ""
+      },
+      "text": {
+        "id": "text",
+        "value": "    public Layer UpdateLayer(\n        string moduleId,\n        string layerId,\n        string name,\n        LayerKind kind,\n        IReadOnlyList<string>? dependencies = null)\n    {\n        ArgumentException.ThrowIfNullOrWhiteSpace(name);\n        var module = FindModule(moduleId);\n        module.UpdateLayer(layerId, name, kind, dependencies ?? []);\n        return module.FindLayer(layerId);\n    }\n\n"
+      }
+    },
+    {
+      "kind": {
+        "id": "kind",
+        "value": "operation"
+      },
+      "name": {
+        "id": "name",
+        "value": "AddBoundary"
+      },
+      "description": {
+        "id": "description",
+        "value": ""
+      },
+      "text": {
+        "id": "text",
+        "value": "    public Boundary AddBoundary(string moduleId, string boundaryId, string name, BoundaryKind kind)\n    {\n        ArgumentException.ThrowIfNullOrWhiteSpace(name);\n        var boundary = new Boundary(boundaryId, name, kind);\n        FindModule(moduleId).AddBoundary(boundary);\n        return boundary;\n    }\n\n"
+      }
+    },
+    {
+      "kind": {
+        "id": "kind",
+        "value": "operation"
+      },
+      "name": {
+        "id": "name",
+        "value": "UpdateBoundary"
+      },
+      "description": {
+        "id": "description",
+        "value": ""
+      },
+      "text": {
+        "id": "text",
+        "value": "    public Boundary UpdateBoundary(\n        string moduleId,\n        string boundaryId,\n        string name,\n        BoundaryKind kind,\n        IReadOnlyList<string>? dependencies = null)\n    {\n        ArgumentException.ThrowIfNullOrWhiteSpace(name);\n        var module = FindModule(moduleId);\n        module.UpdateBoundary(boundaryId, name, kind, dependencies ?? []);\n        return module.FindBoundary(boundaryId);\n    }\n\n"
+      }
+    },
+    {
+      "kind": {
+        "id": "kind",
+        "value": "query"
+      },
+      "name": {
+        "id": "name",
+        "value": "FindCapability"
+      },
+      "description": {
+        "id": "description",
+        "value": ""
+      },
+      "text": {
+        "id": "text",
+        "value": "    public Capability FindCapability(CapabilityReference reference) =>\n        FindCapabilityOrNull(reference) ?? throw new KeyNotFoundException($\"Capability '{reference}' was not found.\");\n\n"
+      }
+    },
+    {
+      "kind": {
+        "id": "kind",
+        "value": "query"
+      },
+      "name": {
+        "id": "name",
+        "value": "GetComponentTypeUri"
+      },
+      "description": {
+        "id": "description",
+        "value": ""
+      },
+      "text": {
+        "id": "text",
+        "value": "    public ComponentTypeUri GetComponentTypeUri(ComponentType componentType)\n    {\n        var location = _modules\n            .SelectMany(module => module.Layers.Select(layer => (Module: module, Layer: layer)))\n            .FirstOrDefault(item => item.Layer.ComponentTypes.Contains(componentType));\n        return location.Module is null\n            ? throw new InvalidOperationException($\"Component type '{componentType.Id}' is outside the architecture.\")\n            : ComponentTypeUri.Create(location.Module.Id, location.Layer.Id, componentType.Id);\n    }\n\n"
+      }
+    },
+    {
+      "kind": {
+        "id": "kind",
+        "value": "rule"
+      },
+      "name": {
+        "id": "name",
+        "value": "Validate"
+      },
+      "description": {
+        "id": "description",
+        "value": ""
+      },
+      "text": {
+        "id": "text",
+        "value": "    public void Validate()\n    {\n        foreach (var module in _modules) module.Validate();\n        var sourcePaths = new HashSet<string>(StringComparer.OrdinalIgnoreCase);\n        foreach (var component in AllComponents)\n        {\n            if (component.SourceFile is not null && !sourcePaths.Add(component.SourceFile.RelativePath))\n            {\n                throw new InvalidOperationException(\n                    $\"Source path '{component.SourceFile.RelativePath}' is already registered to another component.\");\n            }\n        }\n\n        foreach (var feature in _features) feature.Validate(FindCapabilityOrNull);\n    }\n\n"
+      }
+    },
+    {
+      "kind": {
+        "id": "kind",
+        "value": "operation"
+      },
+      "name": {
+        "id": "name",
+        "value": "AddComponentType"
+      },
+      "description": {
+        "id": "description",
+        "value": ""
+      },
+      "text": {
+        "id": "text",
+        "value": "    public ComponentType AddComponentType(string moduleId, string layerId, string componentTypeId, string name,\n        string kind, string? filePathTemplate, string? baseComponentTypeUri,\n        IReadOnlyList<ComponentPlaceholder>? placeholders)\n    {\n        ValidateComponentTypeInput(name, kind, filePathTemplate);\n        var layer = FindModule(moduleId).FindLayer(layerId);\n        layer.EnsureComponentTypeIdAvailable(componentTypeId);\n        var componentType = new ComponentType(\n            componentTypeId, name, kind, filePathTemplate, ResolveBaseComponentType(baseComponentTypeUri));\n        componentType.ReplacePlaceholders(placeholders);\n        layer.AddComponentType(componentType);\n        return componentType;\n    }\n\n"
+      }
+    },
+    {
+      "kind": {
+        "id": "kind",
+        "value": "operation"
+      },
+      "name": {
+        "id": "name",
+        "value": "UpdateComponentType"
+      },
+      "description": {
+        "id": "description",
+        "value": ""
+      },
+      "text": {
+        "id": "text",
+        "value": "    public void UpdateComponentType(string moduleId, string layerId, string componentTypeId, string name,\n        string kind, string? filePathTemplate, string? baseComponentTypeUri,\n        IReadOnlyList<ComponentPlaceholder>? placeholders)\n    {\n        ValidateComponentTypeInput(name, kind, filePathTemplate);\n        var componentType = FindComponentType(moduleId, layerId, componentTypeId);\n        var baseComponentType = ResolveBaseComponentType(baseComponentTypeUri);\n        EnsureNoInheritanceCycle(\n            ComponentTypeUri.Create(moduleId, layerId, componentTypeId), baseComponentType,\n            $\"Component type '{componentTypeId}' cannot inherit from itself or one of its descendants.\");\n        componentType.Update(name, kind, filePathTemplate, baseComponentType);\n        componentType.ReplacePlaceholders(placeholders);\n    }\n\n"
+      }
+    },
+    {
+      "kind": {
+        "id": "kind",
+        "value": "operation"
+      },
+      "name": {
+        "id": "name",
+        "value": "UpdateComponentTypePathTemplate"
+      },
+      "description": {
+        "id": "description",
+        "value": ""
+      },
+      "text": {
+        "id": "text",
+        "value": "    public void UpdateComponentTypePathTemplate(string moduleId, string layerId, string componentTypeId, string content) =>\n        FindComponentType(moduleId, layerId, componentTypeId).SetFilePathTemplate(content);\n\n"
+      }
+    },
+    {
+      "kind": {
+        "id": "kind",
+        "value": "operation"
+      },
+      "name": {
+        "id": "name",
+        "value": "SetComponentTypeIncomplete"
+      },
+      "description": {
+        "id": "description",
+        "value": ""
+      },
+      "text": {
+        "id": "text",
+        "value": "    public void SetComponentTypeIncomplete(string moduleId, string layerId, string componentTypeId, bool isIncomplete) =>\n        FindComponentType(moduleId, layerId, componentTypeId).SetIncomplete(isIncomplete);\n\n"
+      }
+    },
+    {
+      "kind": {
+        "id": "kind",
+        "value": "operation"
+      },
+      "name": {
+        "id": "name",
+        "value": "RegisterComponent"
+      },
+      "description": {
+        "id": "description",
+        "value": ""
+      },
+      "text": {
+        "id": "text",
+        "value": "    public void RegisterComponent(string moduleId, string layerId, string componentTypeId, string componentId,\n        string name, string boundaryId, SourceFile sourceFile)\n    {\n        FindModule(moduleId).EnsureComponentIdAvailable(componentId);\n        _ = WriteComponent(moduleId, layerId, componentTypeId, componentId, name, boundaryId, sourceFile);\n    }\n\n"
+      }
+    },
+    {
+      "kind": {
+        "id": "kind",
+        "value": "operation"
+      },
+      "name": {
+        "id": "name",
+        "value": "WriteComponent"
+      },
+      "description": {
+        "id": "description",
+        "value": ""
+      },
+      "text": {
+        "id": "text",
+        "value": "    public bool WriteComponent(string moduleId, string layerId, string componentTypeId, string componentId,\n        string name, string boundaryId, SourceFile sourceFile)\n    {\n        ArgumentException.ThrowIfNullOrWhiteSpace(name);\n        ArgumentNullException.ThrowIfNull(sourceFile);\n        var module = FindModule(moduleId);\n        var componentType = module.FindComponentType(layerId, componentTypeId);\n        module.FindBoundary(boundaryId);\n        var component = componentType.Components.SingleOrDefault(item => item.Id == componentId);\n        module.EnsureComponentIdAvailable(componentId, component);\n        EnsureSourcePathAvailable(sourceFile.RelativePath, component);\n        if (component is null)\n        {\n            componentType.AddComponent(new Component(componentId, name, boundaryId, sourceFile));\n            return true;\n        }\n\n        component.Update(name, boundaryId, sourceFile);\n        return false;\n    }\n\n"
+      }
+    },
+    {
+      "kind": {
+        "id": "kind",
+        "value": "operation"
+      },
+      "name": {
+        "id": "name",
+        "value": "WriteCapability"
+      },
+      "description": {
+        "id": "description",
+        "value": ""
+      },
+      "text": {
+        "id": "text",
+        "value": "    public bool WriteCapability(string moduleId, string capabilityTypeId, string capabilityId, string name,\n        string slotId, string componentId)\n    {\n        ArgumentException.ThrowIfNullOrWhiteSpace(name);\n        return FindModule(moduleId).WriteCapability(capabilityTypeId, capabilityId, name, slotId, componentId);\n    }\n\n"
+      }
+    },
+    {
+      "kind": {
+        "id": "kind",
+        "value": "operation"
+      },
+      "name": {
+        "id": "name",
+        "value": "WriteFeature"
+      },
+      "description": {
+        "id": "description",
+        "value": ""
+      },
+      "text": {
+        "id": "text",
+        "value": "    public bool WriteFeature(string featureId, string name, IReadOnlyList<string> capabilityIds)\n    {\n        ArgumentException.ThrowIfNullOrWhiteSpace(name);\n        var references = (capabilityIds ?? []).Select(ResolveCapability).Distinct().ToList();\n        var feature = _features.SingleOrDefault(item => item.Id == featureId);\n        if (feature is null)\n        {\n            AddFeature(new Feature(featureId, name, references));\n            return true;\n        }\n\n        feature.Update(name, references);\n        return false;\n    }\n\n"
+      }
+    },
+    {
+      "kind": {
+        "id": "kind",
+        "value": "query"
+      },
+      "name": {
+        "id": "name",
+        "value": "GetComponentTypeHierarchy"
+      },
+      "description": {
+        "id": "description",
+        "value": ""
+      },
+      "text": {
+        "id": "text",
+        "value": "    public IReadOnlyList<ComponentType> GetComponentTypeHierarchy(\n        string moduleId, string layerId, string componentTypeId)\n    {\n        var current = FindComponentType(moduleId, layerId, componentTypeId);\n        var hierarchy = new List<ComponentType>();\n        var visited = new HashSet<ComponentTypeUri>();\n        while (true)\n        {\n            if (!visited.Add(GetComponentTypeUri(current)))\n            {\n                throw new InvalidOperationException(\"The component type inheritance chain contains a cycle.\");\n            }\n\n            hierarchy.Add(current);\n            if (current.BaseComponentType is null) return hierarchy;\n            current = FindBaseComponentType(current.BaseComponentType);\n        }\n    }\n\n"
+      }
+    },
+    {
+      "kind": {
+        "id": "kind",
+        "value": "query"
+      },
+      "name": {
+        "id": "name",
+        "value": "ResolveCapability"
+      },
+      "description": {
+        "id": "description",
+        "value": ""
+      },
+      "text": {
+        "id": "text",
+        "value": "    public CapabilityReference ResolveCapability(string reference)\n    {\n        ArgumentException.ThrowIfNullOrWhiteSpace(reference);\n        var segments = reference.Split('/', StringSplitOptions.TrimEntries);\n        if (segments.Length is not (1 or 3))\n        {\n            throw new ArgumentException(\n                $\"Capability reference '{reference}' must be 'capabilityId' or 'moduleId/capabilityTypeId/capabilityId'.\",\n                nameof(reference));\n        }\n\n        var matches = _modules.SelectMany(module => module.CapabilityTypes\n                .SelectMany(type => type.Capabilities.Select(capability =>\n                    (Module: module, Type: type, Capability: capability))))\n            .Where(candidate => segments.Length == 1\n                ? candidate.Capability.Id == reference\n                : candidate.Module.Id == segments[0]\n                  && candidate.Type.Id == segments[1]\n                  && candidate.Capability.Id == segments[2])\n            .ToArray();\n        return matches.Length switch\n        {\n            1 => new CapabilityReference(\n                matches[0].Module.Id, matches[0].Type.Id, matches[0].Capability.Id),\n            0 => throw new KeyNotFoundException($\"Capability '{reference}' was not found.\"),\n            _ => throw new InvalidOperationException(\n                $\"Capability '{reference}' is ambiguous; use one of: \"\n                + string.Join(\", \", matches.Select(candidate =>\n                    $\"{candidate.Module.Id}/{candidate.Type.Id}/{candidate.Capability.Id}\")) + \".\")\n        };\n    }\n\n"
+      }
+    },
+    {
+      "kind": {
+        "id": "kind",
+        "value": "query"
+      },
+      "name": {
+        "id": "name",
+        "value": "AllComponentTypes"
+      },
+      "description": {
+        "id": "description",
+        "value": ""
+      },
+      "text": {
+        "id": "text",
+        "value": "    private IEnumerable<ComponentType> AllComponentTypes =>\n        _modules.SelectMany(module => module.Layers).SelectMany(layer => layer.ComponentTypes);\n\n"
+      }
+    },
+    {
+      "kind": {
+        "id": "kind",
+        "value": "query"
+      },
+      "name": {
+        "id": "name",
+        "value": "AllComponents"
+      },
+      "description": {
+        "id": "description",
+        "value": ""
+      },
+      "text": {
+        "id": "text",
+        "value": "    private IEnumerable<Component> AllComponents => AllComponentTypes.SelectMany(type => type.Components);\n\n"
+      }
+    },
+    {
+      "kind": {
+        "id": "kind",
+        "value": "rule"
+      },
+      "name": {
+        "id": "name",
+        "value": "ValidateComponentTypeInput"
+      },
+      "description": {
+        "id": "description",
+        "value": ""
+      },
+      "text": {
+        "id": "text",
+        "value": "    private static void ValidateComponentTypeInput(string name, string kind, string? filePathTemplate)\n    {\n        ArgumentException.ThrowIfNullOrWhiteSpace(name);\n        ArgumentException.ThrowIfNullOrWhiteSpace(kind);\n        if (filePathTemplate is not null) ArgumentException.ThrowIfNullOrWhiteSpace(filePathTemplate);\n    }\n\n"
+      }
+    },
+    {
+      "kind": {
+        "id": "kind",
+        "value": "query"
+      },
+      "name": {
+        "id": "name",
+        "value": "ResolveBaseComponentType"
+      },
+      "description": {
+        "id": "description",
+        "value": ""
+      },
+      "text": {
+        "id": "text",
+        "value": "    private ComponentTypeUri? ResolveBaseComponentType(string? baseComponentTypeUri)\n    {\n        if (string.IsNullOrWhiteSpace(baseComponentTypeUri)) return null;\n        var baseComponentType = ComponentTypeUri.Parse(baseComponentTypeUri, nameof(baseComponentTypeUri));\n        _ = FindBaseComponentType(baseComponentType);\n        return baseComponentType;\n    }\n\n"
+      }
+    },
+    {
+      "kind": {
+        "id": "kind",
+        "value": "query"
+      },
+      "name": {
+        "id": "name",
+        "value": "FindBaseComponentType"
+      },
+      "description": {
+        "id": "description",
+        "value": ""
+      },
+      "text": {
+        "id": "text",
+        "value": "    private ComponentType FindBaseComponentType(ComponentTypeUri componentTypeUri)\n    {\n        var module = _modules.SingleOrDefault(item => item.Id == componentTypeUri.ModuleId)\n            ?? throw new KeyNotFoundException(\n                $\"Base component type module '{componentTypeUri.ModuleId}' was not found.\");\n        var layer = module.Layers.SingleOrDefault(item => item.Id == componentTypeUri.LayerId)\n            ?? throw new KeyNotFoundException(\n                $\"Layer in module '{componentTypeUri.ModuleId}' '{componentTypeUri.LayerId}' was not found.\");\n        return layer.ComponentTypes.SingleOrDefault(item => item.Id == componentTypeUri.ComponentTypeId)\n            ?? throw new KeyNotFoundException(\n                $\"Base component type '{componentTypeUri.ComponentTypeId}' was not found.\");\n    }\n\n"
+      }
+    },
+    {
+      "kind": {
+        "id": "kind",
+        "value": "rule"
+      },
+      "name": {
+        "id": "name",
+        "value": "EnsureNoInheritanceCycle"
+      },
+      "description": {
+        "id": "description",
+        "value": ""
+      },
+      "text": {
+        "id": "text",
+        "value": "    private void EnsureNoInheritanceCycle(\n        ComponentTypeUri self, ComponentTypeUri? baseComponentType, string selfOrDescendantMessage)\n    {\n        var candidate = baseComponentType;\n        var visited = new HashSet<ComponentTypeUri>();\n        while (candidate is not null)\n        {\n            if (candidate == self) throw new InvalidOperationException(selfOrDescendantMessage);\n            if (!visited.Add(candidate))\n            {\n                throw new InvalidOperationException(\"The component type inheritance chain contains a cycle.\");\n            }\n\n            candidate = FindBaseComponentType(candidate).BaseComponentType;\n        }\n    }\n\n"
+      }
+    },
+    {
+      "kind": {
+        "id": "kind",
+        "value": "rule"
+      },
+      "name": {
+        "id": "name",
+        "value": "EnsureSourcePathAvailable"
+      },
+      "description": {
+        "id": "description",
+        "value": ""
+      },
+      "text": {
+        "id": "text",
+        "value": "    private void EnsureSourcePathAvailable(string relativePath, Component? except)\n    {\n        if (AllComponents.Any(component => !ReferenceEquals(component, except)\n                && string.Equals(component.SourceFile?.RelativePath ?? string.Empty,\n                    relativePath, StringComparison.OrdinalIgnoreCase)))\n        {\n            throw new InvalidOperationException(\n                $\"Source path '{relativePath}' is already registered to another component.\");\n        }\n    }\n\n"
+      }
+    },
+    {
+      "kind": {
+        "id": "kind",
+        "value": "query"
+      },
+      "name": {
+        "id": "name",
+        "value": "FindCapabilityOrNull"
+      },
+      "description": {
+        "id": "description",
+        "value": ""
+      },
+      "text": {
+        "id": "text",
+        "value": "    private Capability? FindCapabilityOrNull(CapabilityReference reference) =>\n        _modules.SingleOrDefault(module => module.Id == reference.ModuleId)?.CapabilityTypes\n            .SingleOrDefault(type => type.Id == reference.CapabilityTypeId)?.Capabilities\n            .SingleOrDefault(item => item.Id == reference.CapabilityId);\n"
+      }
+    }
+  ]
+}

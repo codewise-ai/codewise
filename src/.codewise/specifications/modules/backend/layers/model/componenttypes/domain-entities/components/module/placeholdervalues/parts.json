@@ -1,0 +1,71 @@
+{
+  "id": "parts",
+  "value": [
+    {
+      "kind": {
+        "id": "kind",
+        "value": "owned"
+      },
+      "name": {
+        "id": "name",
+        "value": "layers"
+      },
+      "element-type": {
+        "id": "element-type",
+        "value": "Layer"
+      },
+      "initializer": {
+        "id": "initializer",
+        "value": "[]"
+      },
+      "description": {
+        "id": "description",
+        "value": ""
+      }
+    },
+    {
+      "kind": {
+        "id": "kind",
+        "value": "owned"
+      },
+      "name": {
+        "id": "name",
+        "value": "boundaries"
+      },
+      "element-type": {
+        "id": "element-type",
+        "value": "Boundary"
+      },
+      "initializer": {
+        "id": "initializer",
+        "value": "[]"
+      },
+      "description": {
+        "id": "description",
+        "value": ""
+      }
+    },
+    {
+      "kind": {
+        "id": "kind",
+        "value": "owned"
+      },
+      "name": {
+        "id": "name",
+        "value": "capabilityTypes"
+      },
+      "element-type": {
+        "id": "element-type",
+        "value": "CapabilityType"
+      },
+      "initializer": {
+        "id": "initializer",
+        "value": "[]"
+      },
+      "description": {
+        "id": "description",
+        "value": ""
+      }
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="{{ placeholders["language"] }}" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="dark light" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="{{ placeholders["theme-color-light"] }}" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="{{ placeholders["theme-color-dark"] }}" />
+    <title>{{ placeholders["title"] }}</title>
+    <script>
+      (function () {
+        try {
+          var stored = localStorage.getItem("codewise.theme");
+          document.documentElement.dataset.theme =
+            stored === "light" ? "light" : "dark";
+        } catch (error) {
+          document.documentElement.dataset.theme = "dark";
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/wiring/main.tsx"></script>
+  </body>
+</html>

@@ -1,0 +1,31 @@
+{
+  "id": "attributes",
+  "value": [
+    {
+      "kind": {
+        "id": "kind",
+        "value": "state"
+      },
+      "name": {
+        "id": "name",
+        "value": "Kind"
+      },
+      "type": {
+        "id": "type",
+        "value": "BoundaryKind"
+      },
+      "setter": {
+        "id": "setter",
+        "value": "private set"
+      },
+      "initializer": {
+        "id": "initializer",
+        "value": "kind"
+      },
+      "description": {
+        "id": "description",
+        "value": ""
+      }
+    }
+  ]
+}

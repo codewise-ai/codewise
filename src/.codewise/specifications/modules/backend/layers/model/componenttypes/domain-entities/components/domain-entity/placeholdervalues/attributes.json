@@ -1,0 +1,57 @@
+{
+  "id": "attributes",
+  "value": [
+    {
+      "kind": {
+        "id": "kind",
+        "value": "identity"
+      },
+      "name": {
+        "id": "name",
+        "value": "Id"
+      },
+      "type": {
+        "id": "type",
+        "value": "string"
+      },
+      "setter": {
+        "id": "setter",
+        "value": ""
+      },
+      "initializer": {
+        "id": "initializer",
+        "value": "IdentifierSegment.Create(id, nameof(id)).Value"
+      },
+      "description": {
+        "id": "description",
+        "value": ""
+      }
+    },
+    {
+      "kind": {
+        "id": "kind",
+        "value": "identity"
+      },
+      "name": {
+        "id": "name",
+        "value": "Name"
+      },
+      "type": {
+        "id": "type",
+        "value": "string"
+      },
+      "setter": {
+        "id": "setter",
+        "value": "private set"
+      },
+      "initializer": {
+        "id": "initializer",
+        "value": "name"
+      },
+      "description": {
+        "id": "description",
+        "value": ""
+      }
+    }
+  ]
+}

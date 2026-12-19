@@ -1,0 +1,27 @@
+{
+  "id": "parts",
+  "value": [
+    {
+      "kind": {
+        "id": "kind",
+        "value": "relation"
+      },
+      "name": {
+        "id": "name",
+        "value": "capabilities"
+      },
+      "element-type": {
+        "id": "element-type",
+        "value": "CapabilityReference"
+      },
+      "initializer": {
+        "id": "initializer",
+        "value": "capabilities"
+      },
+      "description": {
+        "id": "description",
+        "value": ""
+      }
+    }
+  ]
+}

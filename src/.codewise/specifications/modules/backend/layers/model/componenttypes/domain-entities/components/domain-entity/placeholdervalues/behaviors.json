@@ -1,0 +1,23 @@
+{
+  "id": "behaviors",
+  "value": [
+    {
+      "kind": {
+        "id": "kind",
+        "value": "operation"
+      },
+      "name": {
+        "id": "name",
+        "value": "Rename"
+      },
+      "description": {
+        "id": "description",
+        "value": ""
+      },
+      "text": {
+        "id": "text",
+        "value": "    protected void Rename(string name)\n    {\n        ArgumentException.ThrowIfNullOrWhiteSpace(name);\n        Name = name;\n    }\n"
+      }
+    }
+  ]
+}

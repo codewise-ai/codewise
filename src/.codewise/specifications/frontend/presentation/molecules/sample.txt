@@ -1,0 +1,47 @@
+/**
+ * SAMPLE — component type: presentation/molecules (Molecules)
+ * Target path: Codewise.Ui/src/{{ boundaryId }}/presentation/components/ui/molecules/{{ componentId }}.tsx
+ *
+ * A molecule composes atoms and accepts slots (`actions`, `children`). It stays
+ * presentational: no store, no HTTP and no routing decisions.
+ */
+import type { ReactNode } from "react";
+
+import { cn } from "@/shared/presentation/utils/cn";
+
+export interface MyPanelProps {
+  title?: string;
+  description?: string;
+  actions?: ReactNode;
+  children: ReactNode;
+  className?: string;
+}
+
+export function MyPanel({
+  title,
+  description,
+  actions,
+  children,
+  className,
+}: MyPanelProps) {
+  return (
+    <section className={cn("rounded-xl border border-line bg-panel", className)}>
+      <div className="p-4">
+        {title || actions ? (
+          <div className="mb-3 flex items-center justify-between gap-3">
+            <div className="min-w-0">
+              <h2 className="text-[12px] font-semibold text-ink">{title}</h2>
+              {description ? (
+                <p className="mt-0.5 text-[10.5px] text-dim">{description}</p>
+              ) : null}
+            </div>
+            {actions ? (
+              <div className="flex shrink-0 items-center gap-2">{actions}</div>
+            ) : null}
+          </div>
+        ) : null}
+        {children}
+      </div>
+    </section>
+  );
+}

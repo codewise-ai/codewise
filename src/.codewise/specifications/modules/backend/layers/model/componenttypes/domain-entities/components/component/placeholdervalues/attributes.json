@@ -1,0 +1,57 @@
+{
+  "id": "attributes",
+  "value": [
+    {
+      "kind": {
+        "id": "kind",
+        "value": "relation"
+      },
+      "name": {
+        "id": "name",
+        "value": "BoundaryId"
+      },
+      "type": {
+        "id": "type",
+        "value": "string"
+      },
+      "setter": {
+        "id": "setter",
+        "value": "private set"
+      },
+      "initializer": {
+        "id": "initializer",
+        "value": "boundaryId"
+      },
+      "description": {
+        "id": "description",
+        "value": ""
+      }
+    },
+    {
+      "kind": {
+        "id": "kind",
+        "value": "relation"
+      },
+      "name": {
+        "id": "name",
+        "value": "SourceFile"
+      },
+      "type": {
+        "id": "type",
+        "value": "SourceFile?"
+      },
+      "setter": {
+        "id": "setter",
+        "value": "private set"
+      },
+      "initializer": {
+        "id": "initializer",
+        "value": "sourceFile"
+      },
+      "description": {
+        "id": "description",
+        "value": ""
+      }
+    }
+  ]
+}

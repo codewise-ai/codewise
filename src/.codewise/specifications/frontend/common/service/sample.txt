@@ -1,0 +1,46 @@
+/**
+ * SAMPLE — component type: common/service (Service)
+ * Target path: Codewise.Ui/src/{{ boundaryId }}/common/services/{{ componentId }}.ts
+ *
+ * Pure application logic: no React, no store, no HTTP. Export one function or
+ * class with a typed options object and a typed result. Never mutate the input.
+ */
+import type { PageResult } from "../model/types/paging";
+
+export interface PaginateOptions<T> {
+  pageIndex: number;
+  pageSize: number;
+  sortField?: keyof T;
+  sortDir?: "asc" | "desc";
+}
+
+/** Returns a sorted and paginated copy; the input array is never mutated. */
+export function paginate<T extends Record<string, unknown>>(
+  items: T[],
+  options: PaginateOptions<T>,
+): PageResult<T> {
+  const { pageIndex, pageSize, sortField, sortDir = "asc" } = options;
+  const processed = [...items];
+
+  if (sortField) {
+    processed.sort((left, right) => {
+      const a = left[sortField];
+      const b = right[sortField];
+
+      if (a == null && b == null) return 0;
+      if (a == null) return 1;
+      if (b == null) return -1;
+      if (a < b) return sortDir === "desc" ? 1 : -1;
+      if (a > b) return sortDir === "desc" ? -1 : 1;
+      return 0;
+    });
+  }
+
+  const start = (pageIndex - 1) * pageSize;
+  return {
+    items: processed.slice(start, start + pageSize),
+    totalItemsCount: processed.length,
+    pageIndex,
+    pageSize,
+  };
+}

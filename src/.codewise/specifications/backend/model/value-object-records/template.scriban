@@ -1,0 +1,5 @@
+namespace {{ placeholders["namespace"] }};
+
+{{ if placeholders["summary"] != "" }}{{ placeholders["summary"] }}{{ end }}public sealed record {{ cw.pascal_case componentId }}({{ placeholders["construction"].parameters }}){{ if placeholders["behaviors"].size == 0 }};{{ else }}
+{
+{{ for behavior in placeholders["behaviors"] }}{{ behavior.text }}{{ end }}{{ "}" }}{{ end }}

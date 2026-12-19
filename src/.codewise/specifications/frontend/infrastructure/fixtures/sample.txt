@@ -1,0 +1,27 @@
+/**
+ * SAMPLE — component type: infrastructure/fixtures (Fixtures)
+ * Target path: Codewise.Ui/src/{{ boundaryId }}/infrastructure/in-memory-apis/fixtures/{{ componentId }}.ts
+ *
+ * Typed, plain data for `VITE_USE_FIXTURES=true`. No functions, no network and
+ * no values created at import time; clone before returning if a caller mutates.
+ */
+import type { MyThingDto } from "../../../application/model/dtos/my-thing";
+
+export const myThingFixtures: MyThingDto[] = [
+  {
+    id: "example-1",
+    name: "Example one",
+    status: "ready",
+    ownerId: "example-owner",
+    items: [
+      { id: "item-1", label: "First item", count: 2 },
+      { id: "item-2", label: "Second item", count: 1 },
+    ],
+  },
+];
+
+export const myThingSummaryFixture = {
+  total: myThingFixtures.length,
+  ready: myThingFixtures.filter((item) => item.status === "ready").length,
+  draft: myThingFixtures.filter((item) => item.status === "draft").length,
+};

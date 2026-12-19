@@ -1,0 +1,45 @@
+{
+  "id": "scripts",
+  "value": [
+    {
+      "name": {
+        "id": "name",
+        "value": "dev"
+      },
+      "command": {
+        "id": "command",
+        "value": "vite"
+      }
+    },
+    {
+      "name": {
+        "id": "name",
+        "value": "build"
+      },
+      "command": {
+        "id": "command",
+        "value": "tsc --noEmit && vite build"
+      }
+    },
+    {
+      "name": {
+        "id": "name",
+        "value": "typecheck"
+      },
+      "command": {
+        "id": "command",
+        "value": "tsc --noEmit"
+      }
+    },
+    {
+      "name": {
+        "id": "name",
+        "value": "preview"
+      },
+      "command": {
+        "id": "command",
+        "value": "vite preview"
+      }
+    }
+  ]
+}

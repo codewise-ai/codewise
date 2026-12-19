@@ -1,0 +1,95 @@
+{
+  "id": "dev-dependencies",
+  "value": [
+    {
+      "name": {
+        "id": "name",
+        "value": "@tailwindcss/vite"
+      },
+      "version": {
+        "id": "version",
+        "value": "^4.1.6"
+      }
+    },
+    {
+      "name": {
+        "id": "name",
+        "value": "@types/node"
+      },
+      "version": {
+        "id": "version",
+        "value": "^22.15.18"
+      }
+    },
+    {
+      "name": {
+        "id": "name",
+        "value": "@types/react"
+      },
+      "version": {
+        "id": "version",
+        "value": "^19.1.2"
+      }
+    },
+    {
+      "name": {
+        "id": "name",
+        "value": "@types/react-dom"
+      },
+      "version": {
+        "id": "version",
+        "value": "^19.1.2"
+      }
+    },
+    {
+      "name": {
+        "id": "name",
+        "value": "@vitejs/plugin-react-swc"
+      },
+      "version": {
+        "id": "version",
+        "value": "^3.9.0"
+      }
+    },
+    {
+      "name": {
+        "id": "name",
+        "value": "daisyui"
+      },
+      "version": {
+        "id": "version",
+        "value": "^5.0.35"
+      }
+    },
+    {
+      "name": {
+        "id": "name",
+        "value": "tailwindcss"
+      },
+      "version": {
+        "id": "version",
+        "value": "^4.1.6"
+      }
+    },
+    {
+      "name": {
+        "id": "name",
+        "value": "typescript"
+      },
+      "version": {
+        "id": "version",
+        "value": "~5.8.3"
+      }
+    },
+    {
+      "name": {
+        "id": "name",
+        "value": "vite"
+      },
+      "version": {
+        "id": "version",
+        "value": "^6.3.5"
+      }
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+# Source files that Codewise does not need to control.
+# Patterns use gitignore syntax and are relative to codewise.yaml.
+.codewise/
+.git/
+.vs/
+node_modules/
+bin/
+obj/
+dist/
+build/
+TestResults/
+
+# Temporary: the frontend module's components are not registered yet.
+Codewise.Ui/
+
+# Workspace configuration and package/build metadata are never source components.
+codewise.yaml
+Codewise.Ui/package-lock.json
+Codewise.Ui/.env.example
+Codewise.Ui/Codewise.Ui.esproj
+

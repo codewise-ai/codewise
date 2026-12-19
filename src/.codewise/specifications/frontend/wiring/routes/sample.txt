@@ -1,0 +1,42 @@
+/**
+ * SAMPLE — component type: wiring/routes (Routes)
+ * Target path: Codewise.Ui/src/wiring/routes.tsx
+ *
+ * Top-level route table: one layout route, one wildcard per area, lazy modules
+ * provided by the composition root, and a catch-all NotFoundPage.
+ */
+import { Suspense } from "react";
+import { Navigate, Route, Routes } from "react-router-dom";
+
+import { NotFoundPage } from "@/shared/presentation/components/pages/NotFoundPage";
+import { LoadingPanel } from "@/shared/presentation/components/ui";
+import type { AppModules } from "./setupApp";
+
+function RouteFallback() {
+  return (
+    <div className="flex min-h-screen items-center justify-center bg-canvas p-6">
+      <LoadingPanel label="Loading page" className="w-full max-w-md" />
+    </div>
+  );
+}
+
+export default function AppRoutes({ modules }: { modules: AppModules }) {
+  const Layout = modules.appLayout;
+
+  return (
+    <Suspense fallback={<RouteFallback />}>
+      <Routes>
+        <Route element={<Layout />}>
+          <Route index element={<modules.WorkspaceRoutes />} />
+          <Route path="product/*" element={<modules.ProductRoutes />} />
+          <Route path="architecture/*" element={<modules.CatalogRoutes />} />
+          <Route path="system/*" element={<modules.ArchitectureRoutes />} />
+          <Route path="development/*" element={<modules.DevelopmentRoutes />} />
+          <Route path="assets/*" element={<modules.AssetsRoutes />} />
+          <Route path="software/*" element={<Navigate to="/system" replace />} />
+          <Route path="*" element={<NotFoundPage />} />
+        </Route>
+      </Routes>
+    </Suspense>
+  );
+}

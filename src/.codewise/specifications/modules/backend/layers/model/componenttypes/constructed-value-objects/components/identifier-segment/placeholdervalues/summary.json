@@ -1,0 +1,4 @@
+{
+  "id": "summary",
+  "value": "/// <summary>\n/// One segment of a model identity or path. A valid segment is non-empty, is not \".\" or \"..\",\n/// contains no path separators, control characters, or characters that invalidate a path.\n/// </summary>\n"
+}

@@ -1,0 +1,46 @@
+/**
+ * SAMPLE — component type: infrastructure/inMemoryAdapters (In-memory adapters)
+ * Target path: Codewise.Ui/src/{{ boundaryId }}/infrastructure/in-memory-apis/inMemory{{ Pascal componentId }}Apis.ts
+ *
+ * Fixture-mode implementation of the same application port. No network and no
+ * HttpClient; return clones so callers cannot mutate module state.
+ */
+import type { MyThingApis } from "../../application/abstractions/api/my-thing-apis";
+import type { MyThingDto } from "../../application/model/dtos/my-thing";
+import type { UpdateMyThingRequest } from "../../application/model/vms/my-thing";
+import { myThingFixtures } from "./fixtures/my-thing";
+
+export class InMemoryMyThingApis implements MyThingApis {
+  private readonly items = new Map(
+    myThingFixtures.map((item) => [item.id, item]),
+  );
+
+  async listMyThings(): Promise<MyThingDto[]> {
+    return [...this.items.values()].map((item) => structuredClone(item));
+  }
+
+  async getMyThing(_ownerId: string, id: string): Promise<MyThingDto | null> {
+    const item = this.items.get(id);
+    return item ? structuredClone(item) : null;
+  }
+
+  async saveMyThing(
+    ownerId: string,
+    id: string,
+    input: UpdateMyThingRequest,
+  ): Promise<MyThingDto> {
+    const item: MyThingDto = {
+      id,
+      name: input.name,
+      status: input.status,
+      ownerId,
+      items: input.items.map((entry) => ({ ...entry, count: 0 })),
+    };
+    this.items.set(id, item);
+    return structuredClone(item);
+  }
+
+  async deleteMyThing(_ownerId: string, id: string): Promise<void> {
+    this.items.delete(id);
+  }
+}

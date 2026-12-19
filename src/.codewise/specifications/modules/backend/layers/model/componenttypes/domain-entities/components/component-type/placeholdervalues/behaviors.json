@@ -1,0 +1,239 @@
+{
+  "id": "behaviors",
+  "value": [
+    {
+      "kind": {
+        "id": "kind",
+        "value": "rule"
+      },
+      "name": {
+        "id": "name",
+        "value": "MaxPlaceholderFieldDepth"
+      },
+      "description": {
+        "id": "description",
+        "value": ""
+      },
+      "text": {
+        "id": "text",
+        "value": "    private const int MaxPlaceholderFieldDepth = 8;\n\n"
+      }
+    },
+    {
+      "kind": {
+        "id": "kind",
+        "value": "query"
+      },
+      "name": {
+        "id": "name",
+        "value": "FindComponent"
+      },
+      "description": {
+        "id": "description",
+        "value": ""
+      },
+      "text": {
+        "id": "text",
+        "value": "    public Component FindComponent(string componentId) =>\n        _components.SingleOrDefault(item => item.Id == componentId)\n        ?? throw new KeyNotFoundException(\n            $\"Component in component type '{Id}' '{componentId}' was not found.\");\n\n"
+      }
+    },
+    {
+      "kind": {
+        "id": "kind",
+        "value": "query"
+      },
+      "name": {
+        "id": "name",
+        "value": "EffectivePlaceholders"
+      },
+      "description": {
+        "id": "description",
+        "value": ""
+      },
+      "text": {
+        "id": "text",
+        "value": "    public IReadOnlyList<ComponentPlaceholder> EffectivePlaceholders(IReadOnlyList<ComponentType> hierarchy) =>\n        hierarchy.Reverse()\n            .SelectMany(type => type.Placeholders)\n            .GroupBy(placeholder => placeholder.Id, StringComparer.Ordinal)\n            .Select(group => group.Last())\n            .ToArray();\n\n"
+      }
+    },
+    {
+      "kind": {
+        "id": "kind",
+        "value": "query"
+      },
+      "name": {
+        "id": "name",
+        "value": "EffectiveFilePathTemplate"
+      },
+      "description": {
+        "id": "description",
+        "value": ""
+      },
+      "text": {
+        "id": "text",
+        "value": "    public string? EffectiveFilePathTemplate(IReadOnlyList<ComponentType> hierarchy) =>\n        hierarchy.Select(type => type.FilePathTemplate)\n            .FirstOrDefault(value => !string.IsNullOrWhiteSpace(value));\n\n"
+      }
+    },
+    {
+      "kind": {
+        "id": "kind",
+        "value": "operation"
+      },
+      "name": {
+        "id": "name",
+        "value": "SetIncomplete"
+      },
+      "description": {
+        "id": "description",
+        "value": ""
+      },
+      "text": {
+        "id": "text",
+        "value": "    internal void SetIncomplete(bool isIncomplete) => IsIncomplete = isIncomplete;\n\n"
+      }
+    },
+    {
+      "kind": {
+        "id": "kind",
+        "value": "operation"
+      },
+      "name": {
+        "id": "name",
+        "value": "SetFilePathTemplate"
+      },
+      "description": {
+        "id": "description",
+        "value": ""
+      },
+      "text": {
+        "id": "text",
+        "value": "    internal void SetFilePathTemplate(string? filePathTemplate)\n    {\n        if (filePathTemplate is not null)\n        {\n            ArgumentException.ThrowIfNullOrWhiteSpace(filePathTemplate);\n        }\n\n        FilePathTemplate = filePathTemplate;\n    }\n\n"
+      }
+    },
+    {
+      "kind": {
+        "id": "kind",
+        "value": "operation"
+      },
+      "name": {
+        "id": "name",
+        "value": "Update"
+      },
+      "description": {
+        "id": "description",
+        "value": ""
+      },
+      "text": {
+        "id": "text",
+        "value": "    internal void Update(string name, string kind, string? filePathTemplate, ComponentTypeUri? baseComponentType)\n    {\n        Rename(name);\n        ArgumentException.ThrowIfNullOrWhiteSpace(kind);\n        Kind = kind;\n        SetFilePathTemplate(filePathTemplate);\n        BaseComponentType = baseComponentType;\n    }\n\n"
+      }
+    },
+    {
+      "kind": {
+        "id": "kind",
+        "value": "operation"
+      },
+      "name": {
+        "id": "name",
+        "value": "AddPlaceholder"
+      },
+      "description": {
+        "id": "description",
+        "value": ""
+      },
+      "text": {
+        "id": "text",
+        "value": "    internal void AddPlaceholder(ComponentPlaceholder placeholder) => _placeholders.Add(placeholder);\n\n"
+      }
+    },
+    {
+      "kind": {
+        "id": "kind",
+        "value": "operation"
+      },
+      "name": {
+        "id": "name",
+        "value": "ReplacePlaceholders"
+      },
+      "description": {
+        "id": "description",
+        "value": ""
+      },
+      "text": {
+        "id": "text",
+        "value": "    internal void ReplacePlaceholders(IReadOnlyList<ComponentPlaceholder>? placeholders)\n    {\n        var resolved = new List<ComponentPlaceholder>();\n        foreach (var placeholder in placeholders ?? [])\n        {\n            if (resolved.Any(item => item.Id == placeholder.Id))\n            {\n                throw new InvalidOperationException(\n                    $\"Placeholder '{placeholder.Id}' is declared more than once for component type '{Id}'.\");\n            }\n\n            ValidatePlaceholderShape(placeholder);\n            resolved.Add(placeholder);\n        }\n\n        _placeholders.Clear();\n        _placeholders.AddRange(resolved);\n    }\n\n"
+      }
+    },
+    {
+      "kind": {
+        "id": "kind",
+        "value": "rule"
+      },
+      "name": {
+        "id": "name",
+        "value": "ValidatePlaceholderShape"
+      },
+      "description": {
+        "id": "description",
+        "value": ""
+      },
+      "text": {
+        "id": "text",
+        "value": "    private static void ValidatePlaceholderShape(ComponentPlaceholder placeholder)\n    {\n        var shape = placeholder.Shape\n            ?? throw new InvalidOperationException($\"Placeholder '{placeholder.Id}' has no value shape.\");\n        var path = $\"Placeholder '{placeholder.Id}'\";\n        var fields = shape.Fields ?? [];\n        if (shape.Kind == PlaceholderValueKind.Record && fields.Count == 0)\n        {\n            throw new InvalidOperationException($\"{path} is a record and must declare at least one field.\");\n        }\n\n        if (shape.Kind != PlaceholderValueKind.Record && fields.Count > 0)\n        {\n            throw new InvalidOperationException(\n                $\"{path} has the value type '{shape.Kind.ToWireValue()}' and cannot declare fields.\");\n        }\n\n        ValidateFields(fields, path, depth: 1);\n    }\n\n"
+      }
+    },
+    {
+      "kind": {
+        "id": "kind",
+        "value": "rule"
+      },
+      "name": {
+        "id": "name",
+        "value": "ValidateFields"
+      },
+      "description": {
+        "id": "description",
+        "value": ""
+      },
+      "text": {
+        "id": "text",
+        "value": "    private static void ValidateFields(IReadOnlyList<PlaceholderField> fields, string path, int depth)\n    {\n        if (depth > MaxPlaceholderFieldDepth)\n        {\n            throw new InvalidOperationException(\n                $\"{path} nests more than {MaxPlaceholderFieldDepth} levels of fields.\");\n        }\n\n        var seen = new HashSet<string>(StringComparer.Ordinal);\n        foreach (var field in fields)\n        {\n            if (!seen.Add(field.Id))\n            {\n                throw new InvalidOperationException($\"{path} declares the field '{field.Id}' more than once.\");\n            }\n\n            var fieldPath = $\"{path}.{field.Id}\";\n            var nested = field.Fields ?? [];\n            if (field.Kind == PlaceholderValueKind.Record && nested.Count == 0)\n            {\n                throw new InvalidOperationException($\"{fieldPath} is a record and must declare at least one field.\");\n            }\n\n            if (field.Kind != PlaceholderValueKind.Record && nested.Count > 0)\n            {\n                throw new InvalidOperationException(\n                    $\"{fieldPath} has the value type '{field.Kind.ToWireValue()}' and cannot declare fields.\");\n            }\n\n            if (nested.Count > 0)\n            {\n                ValidateFields(nested, fieldPath, depth + 1);\n            }\n        }\n    }\n\n"
+      }
+    },
+    {
+      "kind": {
+        "id": "kind",
+        "value": "operation"
+      },
+      "name": {
+        "id": "name",
+        "value": "AddComponent"
+      },
+      "description": {
+        "id": "description",
+        "value": ""
+      },
+      "text": {
+        "id": "text",
+        "value": "    internal void AddComponent(Component component) => _components.Add(component);\n\n"
+      }
+    },
+    {
+      "kind": {
+        "id": "kind",
+        "value": "rule"
+      },
+      "name": {
+        "id": "name",
+        "value": "Validate"
+      },
+      "description": {
+        "id": "description",
+        "value": ""
+      },
+      "text": {
+        "id": "text",
+        "value": "    internal void Validate(string moduleId)\n    {\n        foreach (var placeholder in _placeholders)\n        {\n            ValidatePlaceholderShape(placeholder);\n        }\n\n        if (_placeholders.Select(placeholder => placeholder.Id).Distinct(StringComparer.Ordinal).Count()\n            != _placeholders.Count)\n        {\n            throw new InvalidOperationException(\n                $\"Placeholder '{_placeholders.GroupBy(item => item.Id, StringComparer.Ordinal).First(group => group.Count() > 1).Key}' \"\n                + $\"is declared more than once for component type '{Id}'.\");\n        }\n\n        if (_components.Select(component => component.Id).Distinct(StringComparer.Ordinal).Count()\n            != _components.Count)\n        {\n            throw new InvalidOperationException($\"Component ids are not unique in module '{moduleId}'.\");\n        }\n    }\n"
+      }
+    }
+  ]
+}

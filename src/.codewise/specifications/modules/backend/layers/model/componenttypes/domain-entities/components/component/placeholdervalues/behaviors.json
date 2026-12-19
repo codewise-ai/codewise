@@ -1,0 +1,59 @@
+{
+  "id": "behaviors",
+  "value": [
+    {
+      "kind": {
+        "id": "kind",
+        "value": "operation"
+      },
+      "name": {
+        "id": "name",
+        "value": "Update"
+      },
+      "description": {
+        "id": "description",
+        "value": ""
+      },
+      "text": {
+        "id": "text",
+        "value": "    internal void Update(string name, string boundaryId, SourceFile sourceFile)\n    {\n        Rename(name);\n        BoundaryId = boundaryId;\n        SourceFile = sourceFile;\n    }\n\n"
+      }
+    },
+    {
+      "kind": {
+        "id": "kind",
+        "value": "operation"
+      },
+      "name": {
+        "id": "name",
+        "value": "SetPlaceholderValue"
+      },
+      "description": {
+        "id": "description",
+        "value": ""
+      },
+      "text": {
+        "id": "text",
+        "value": "    public void SetPlaceholderValue(PlaceholderValue value)\n    {\n        _placeholderValues.RemoveAll(item => item.Id == value.Id);\n        _placeholderValues.Add(value);\n    }\n\n"
+      }
+    },
+    {
+      "kind": {
+        "id": "kind",
+        "value": "operation"
+      },
+      "name": {
+        "id": "name",
+        "value": "RemovePlaceholderValue"
+      },
+      "description": {
+        "id": "description",
+        "value": ""
+      },
+      "text": {
+        "id": "text",
+        "value": "    public void RemovePlaceholderValue(string id) =>\n        _placeholderValues.RemoveAll(item => item.Id == id);\n"
+      }
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+<Solution>
+	<Folder Name="/src/">
+		<Project Path="src/Codewise.Ui/Codewise.Ui.esproj">
+			<Build />
+			<Deploy />
+		</Project>
+	</Folder>
+	<Project Path="src/Codewise.Application/Codewise.Application.csproj" />
+	<Project Path="src/Codewise.Cli/Codewise.Cli.csproj" />
+	<Project Path="src/Codewise.Infrastructure/Codewise.Infrastructure.csproj" />
+	<Project Path="src/Codewise.Model/Codewise.Model.csproj" />
+	<Project Path="tests/Codewise.Application.Tests/Codewise.Application.Tests.csproj" />
+</Solution>

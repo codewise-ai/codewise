@@ -1,0 +1,4 @@
+{
+  "id": "summary",
+  "value": "/// <summary>\n/// The architectural role of a layer inside a module. Regular layers are ordinary\n/// horizontal slices; a module may also declare at most one Bottom and one Top layer.\n/// </summary>\n"
+}

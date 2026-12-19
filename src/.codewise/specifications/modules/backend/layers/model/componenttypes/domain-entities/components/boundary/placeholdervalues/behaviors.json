@@ -1,0 +1,41 @@
+{
+  "id": "behaviors",
+  "value": [
+    {
+      "kind": {
+        "id": "kind",
+        "value": "operation"
+      },
+      "name": {
+        "id": "name",
+        "value": "Update"
+      },
+      "description": {
+        "id": "description",
+        "value": ""
+      },
+      "text": {
+        "id": "text",
+        "value": "    internal void Update(string name, BoundaryKind kind, IReadOnlyList<string> dependencies)\n    {\n        Rename(name);\n        Kind = kind;\n        _dependencies.Clear();\n        _dependencies.AddRange(dependencies);\n    }\n\n"
+      }
+    },
+    {
+      "kind": {
+        "id": "kind",
+        "value": "operation"
+      },
+      "name": {
+        "id": "name",
+        "value": "AddDependency"
+      },
+      "description": {
+        "id": "description",
+        "value": ""
+      },
+      "text": {
+        "id": "text",
+        "value": "    internal void AddDependency(string dependency) => _dependencies.Add(dependency);\n"
+      }
+    }
+  ]
+}

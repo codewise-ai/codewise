@@ -1,0 +1,21 @@
+{
+  "id": "construction",
+  "value": {
+    "prefix": {
+      "id": "prefix",
+      "value": "\r\n    "
+    },
+    "access": {
+      "id": "access",
+      "value": "public"
+    },
+    "parameters": {
+      "id": "parameters",
+      "value": "\n        string Id,\n        string? Name,\n        PlaceholderValueKind Kind,\n        bool Required,\n        bool Many,\n        IReadOnlyList<PlaceholderField> Fields"
+    },
+    "body": {
+      "id": "body",
+      "value": "\n    {\n        this.Id = TemplateMemberName.Create(\n            Id,\n            nameof(Id),\n            $\"Placeholder field id '{Id}' must be a lowercase identifier: \"\n            + \"a letter followed by letters, digits, or underscores.\").Value;\n        this.Name = Name;\n        this.Kind = Kind;\n        this.Required = Required;\n        this.Many = Many;\n        this.Fields = Fields;\n    }"
+    }
+  }
+}

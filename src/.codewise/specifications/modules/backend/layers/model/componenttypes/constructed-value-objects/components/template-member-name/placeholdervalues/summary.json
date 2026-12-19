@@ -1,0 +1,4 @@
+{
+  "id": "summary",
+  "value": "/// <summary>\n/// A name that can be used as a bare member in a component template, such as a placeholder\n/// field: a lowercase letter followed by lowercase letters, digits, or underscores.\n/// </summary>\n"
+}

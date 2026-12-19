@@ -1,0 +1,96 @@
+/**
+ * SAMPLE — component type: common/store (Store)
+ * Target path: Codewise.Ui/src/{{ boundaryId }}/common/stores/{{ componentId }}-logic.ts
+ *
+ * Vanilla Zustand store: state + actions in one `createStore` call. Do not import
+ * React here; the presentation hook owns the store instance.
+ */
+import { createStore, type StoreApi } from "zustand/vanilla";
+
+import { paginate } from "@/shared/common/services/paginate";
+import type {
+  PageResult,
+  PagingOptions,
+} from "@/shared/common/model/types/paging";
+
+export interface PagedListStore<T extends Record<string, unknown>> {
+  searchTerm: string;
+  pagingOptions: PagingOptions;
+  pageResult: PageResult<T>;
+
+  setItems: (items: T[]) => void;
+  setSearchTerm: (term: string) => void;
+  setPagingOptions: (options: Partial<PagingOptions>) => void;
+}
+
+export const defaultPageSize = 10;
+
+export function createPagedListStore<T extends Record<string, unknown>>(options?: {
+  filter?: (item: T, term: string) => boolean;
+}): StoreApi<PagedListStore<T>> {
+  let items: T[] = [];
+  const matches =
+    options?.filter ??
+    ((item, term) =>
+      String((item as { name?: string }).name ?? "")
+        .toLowerCase()
+        .includes(term));
+
+  return createStore<PagedListStore<T>>((set, get) => {
+    // Private helper: filter -> clamp -> slice.
+    const refreshPage = () => {
+      const { searchTerm, pagingOptions } = get();
+      const needle = searchTerm.trim().toLowerCase();
+      const filtered = needle
+        ? items.filter((item) => matches(item, needle))
+        : items;
+
+      const pageSize = pagingOptions.pageSize ?? defaultPageSize;
+      const pageIndex = Math.max(
+        1,
+        Math.min(
+          pagingOptions.pageIndex ?? 1,
+          Math.max(1, Math.ceil(filtered.length / pageSize)),
+        ),
+      );
+
+      set({ pageResult: paginate(filtered, { pageIndex, pageSize }) });
+    };
+
+    return {
+      searchTerm: "",
+      pagingOptions: { pageIndex: 1, pageSize: defaultPageSize },
+      pageResult: {
+        items: [],
+        totalItemsCount: 0,
+        pageIndex: 1,
+        pageSize: defaultPageSize,
+      },
+
+      setItems: (next) => {
+        items = next;
+        refreshPage();
+      },
+      setSearchTerm: (term) => {
+        set({
+          searchTerm: term,
+          pagingOptions: { ...get().pagingOptions, pageIndex: 1 },
+        });
+        refreshPage();
+      },
+      setPagingOptions: (next) => {
+        set((state) => ({
+          pagingOptions: {
+            ...state.pagingOptions,
+            ...next,
+            pageIndex:
+              next.pageSize !== undefined
+                ? 1
+                : (next.pageIndex ?? state.pagingOptions.pageIndex),
+          },
+        }));
+        refreshPage();
+      },
+    };
+  });
+}

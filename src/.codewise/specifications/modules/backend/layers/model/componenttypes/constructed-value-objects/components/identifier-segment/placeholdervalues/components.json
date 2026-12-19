@@ -1,0 +1,19 @@
+{
+  "id": "components",
+  "value": [
+    {
+      "name": {
+        "id": "name",
+        "value": "Value"
+      },
+      "type": {
+        "id": "type",
+        "value": "string"
+      },
+      "declaration-suffix": {
+        "id": "declaration-suffix",
+        "value": " { get; }"
+      }
+    }
+  ]
+}

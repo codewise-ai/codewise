@@ -1,0 +1,30 @@
+/**
+ * SAMPLE — component type: common/sourceFile (Frontend source file)
+ * Target path: Codewise.Ui/src/{{ placeholders["relativePath"] }}
+ *
+ * A generic source module: imports first, exported types next, implementation
+ * after that, and one named export per public symbol. Keep this file free of
+ * React, store and HTTP concerns unless the target file is an entry point.
+ */
+import type { ApplicationError } from "@/shared/common/model/types/error";
+import { toApplicationErrors } from "@/shared/common/model/types/error";
+
+/** Public options of this module. */
+export interface NormalizeOptions {
+  /** Trim surrounding whitespace before validating. */
+  trim?: boolean;
+}
+
+/** Pure helper: no I/O, no framework imports. */
+export function normalizeInput(
+  value: string,
+  options: NormalizeOptions = {},
+): string {
+  const next = options.trim ? value.trim() : value;
+  return next.length > 0 ? next : "";
+}
+
+/** Converts a thrown value into the shared UI error list. */
+export function normalizeError(error: unknown): ApplicationError[] {
+  return toApplicationErrors(error);
+}

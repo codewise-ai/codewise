@@ -1,0 +1,88 @@
+{
+  "id": "values",
+  "value": [
+    {
+      "name": {
+        "id": "name",
+        "value": "Text"
+      },
+      "wire": {
+        "id": "wire",
+        "value": "text"
+      },
+      "aliases": {
+        "id": "aliases",
+        "value": [
+          "text",
+          "string"
+        ]
+      },
+      "is-default": {
+        "id": "is-default",
+        "value": true
+      }
+    },
+    {
+      "name": {
+        "id": "name",
+        "value": "Number"
+      },
+      "wire": {
+        "id": "wire",
+        "value": "number"
+      },
+      "aliases": {
+        "id": "aliases",
+        "value": [
+          "number"
+        ]
+      },
+      "is-default": {
+        "id": "is-default",
+        "value": false
+      }
+    },
+    {
+      "name": {
+        "id": "name",
+        "value": "Boolean"
+      },
+      "wire": {
+        "id": "wire",
+        "value": "boolean"
+      },
+      "aliases": {
+        "id": "aliases",
+        "value": [
+          "boolean",
+          "bool"
+        ]
+      },
+      "is-default": {
+        "id": "is-default",
+        "value": false
+      }
+    },
+    {
+      "name": {
+        "id": "name",
+        "value": "Record"
+      },
+      "wire": {
+        "id": "wire",
+        "value": "record"
+      },
+      "aliases": {
+        "id": "aliases",
+        "value": [
+          "record",
+          "object"
+        ]
+      },
+      "is-default": {
+        "id": "is-default",
+        "value": false
+      }
+    }
+  ]
+}

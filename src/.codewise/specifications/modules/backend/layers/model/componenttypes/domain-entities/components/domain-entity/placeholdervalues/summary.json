@@ -1,0 +1,4 @@
+{
+  "id": "summary",
+  "value": "/// <summary>\n/// Abstract base class for all domain entities in the Codewise model.\n/// Provides a unique identity (<see cref=\"Id\"/>) and a mutable display name\n/// (<see cref=\"Name\"/>) that can be changed via <see cref=\"Rename\"/>.\n/// Inherit from this class for any domain concept that has identity and a name.\n/// </summary>\n"
+}

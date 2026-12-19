@@ -1,0 +1,24 @@
+{{ if placeholders["imports"].size > 0 }}{{ for directive in placeholders["imports"] }}using {{ directive }};
+{{ end }}
+{{ end }}namespace Codewise.Application.{{ cw.pascal_case boundaryId }}.Usecases;
+
+{{ if placeholders["request"].fields.size == 1 }}public sealed record {{ placeholders["request"].name }}({{ placeholders["request"].fields[0].type }} {{ placeholders["request"].fields[0].name }}{{ placeholders["request"].fields[0].default }});
+{{ else }}public sealed record {{ placeholders["request"].name }}(
+{{ for field in placeholders["request"].fields }}    {{ field.type }} {{ field.name }}{{ field.default }}{{ if for.last }});{{ else }},{{ end }}
+{{ end }}{{ end }}
+{{ for response in placeholders["responses"] }}public sealed record {{ response.name }}(
+{{ for field in response.fields }}    {{ field.type }} {{ field.name }}{{ field.default }}{{ if for.last }});{{ else }},{{ end }}
+{{ end }}
+{{ end }}{{ if placeholders["summary"] != "" }}/// <summary>{{ placeholders["summary"] }}</summary>
+{{ end }}public sealed class {{ placeholders["class-name"] }}{{ if placeholders["ports"].size > 0 }}(
+{{ for port in placeholders["ports"] }}    {{ port.type }} {{ port.name }}{{ if for.last }}){{ else }},{{ end }}
+{{ end }}{{ end }}{{ "{" }}
+    public {{ placeholders["returns"] }} Execute({{ placeholders["request"].name }} request)
+    {
+        ArgumentNullException.ThrowIfNull(request);
+{{ if placeholders["body"] != "" }}
+{{ placeholders["body"] }}
+{{ end }}    }
+
+{{ if placeholders["members"] != "" }}{{ placeholders["members"] }}
+{{ end }}}

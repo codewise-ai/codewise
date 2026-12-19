@@ -1,0 +1,1376 @@
+{
+  "id": "frontend",
+  "name": "Codewise Frontend",
+  "layers": [
+    {
+      "id": "common",
+      "name": "Common",
+      "kind": "bottom",
+      "dependencies": [],
+      "componentTypes": [
+        {
+          "id": "package-manifest",
+          "name": "Package manifest",
+          "kind": "concrete",
+          "filePathTemplate": "Codewise.Ui/package.json",
+          "isIncomplete": false,
+          "requiresTemplate": false,
+          "placeholders": [
+            {
+              "id": "package-name",
+              "name": "Package name",
+              "valueType": "text",
+              "many": false,
+              "fields": []
+            },
+            {
+              "id": "package-version",
+              "name": "Package version",
+              "valueType": "text",
+              "many": false,
+              "fields": []
+            },
+            {
+              "id": "scripts",
+              "name": "Scripts",
+              "valueType": "record",
+              "many": true,
+              "fields": [
+                {
+                  "id": "name",
+                  "valueType": "text",
+                  "required": true,
+                  "many": false,
+                  "fields": []
+                },
+                {
+                  "id": "command",
+                  "valueType": "text",
+                  "required": true,
+                  "many": false,
+                  "fields": []
+                }
+              ]
+            },
+            {
+              "id": "dependencies",
+              "name": "Runtime dependencies",
+              "valueType": "record",
+              "many": true,
+              "fields": [
+                {
+                  "id": "name",
+                  "valueType": "text",
+                  "required": true,
+                  "many": false,
+                  "fields": []
+                },
+                {
+                  "id": "version",
+                  "valueType": "text",
+                  "required": true,
+                  "many": false,
+                  "fields": []
+                }
+              ]
+            },
+            {
+              "id": "dev-dependencies",
+              "name": "Development dependencies",
+              "valueType": "record",
+              "many": true,
+              "fields": [
+                {
+                  "id": "name",
+                  "valueType": "text",
+                  "required": true,
+                  "many": false,
+                  "fields": []
+                },
+                {
+                  "id": "version",
+                  "valueType": "text",
+                  "required": true,
+                  "many": false,
+                  "fields": []
+                }
+              ]
+            }
+          ],
+          "components": []
+        },
+        {
+          "id": "typescript-config",
+          "name": "TypeScript configuration",
+          "kind": "concrete",
+          "filePathTemplate": "Codewise.Ui/tsconfig.json",
+          "isIncomplete": false,
+          "requiresTemplate": false,
+          "placeholders": [],
+          "components": []
+        },
+        {
+          "id": "vite-config",
+          "name": "Vite configuration",
+          "kind": "concrete",
+          "filePathTemplate": "Codewise.Ui/vite.config.ts",
+          "isIncomplete": false,
+          "requiresTemplate": false,
+          "placeholders": [
+            {
+              "id": "host-url",
+              "name": "Default host URL",
+              "valueType": "text",
+              "many": false,
+              "fields": []
+            },
+            {
+              "id": "dev-host",
+              "name": "Dev server host",
+              "valueType": "text",
+              "many": false,
+              "fields": []
+            },
+            {
+              "id": "dev-port",
+              "name": "Dev server port",
+              "valueType": "number",
+              "many": false,
+              "fields": []
+            }
+          ],
+          "components": []
+        },
+        {
+          "id": "html-entry",
+          "name": "HTML entry",
+          "kind": "concrete",
+          "filePathTemplate": "Codewise.Ui/index.html",
+          "isIncomplete": false,
+          "requiresTemplate": false,
+          "placeholders": [
+            {
+              "id": "title",
+              "name": "Page title",
+              "valueType": "text",
+              "many": false,
+              "fields": []
+            },
+            {
+              "id": "language",
+              "name": "Document language",
+              "valueType": "text",
+              "many": false,
+              "fields": []
+            },
+            {
+              "id": "theme-color-dark",
+              "name": "Dark theme color",
+              "valueType": "text",
+              "many": false,
+              "fields": []
+            },
+            {
+              "id": "theme-color-light",
+              "name": "Light theme color",
+              "valueType": "text",
+              "many": false,
+              "fields": []
+            }
+          ],
+          "components": []
+        },
+        {
+          "id": "source-file",
+          "name": "Frontend source file",
+          "kind": "concrete",
+          "filePathTemplate": "Codewise.Ui/src/{{ placeholders[\"relativePath\"] }}",
+          "isIncomplete": false,
+          "requiresTemplate": false,
+          "placeholders": [
+            {
+              "id": "relative-path",
+              "name": "Relative path",
+              "valueType": "text",
+              "many": false,
+              "fields": []
+            }
+          ],
+          "components": []
+        },
+        {
+          "id": "application-error",
+          "name": "Application error model",
+          "kind": "concrete",
+          "filePathTemplate": "Codewise.Ui/src/common/model/types/error.ts",
+          "isIncomplete": false,
+          "requiresTemplate": false,
+          "placeholders": [],
+          "components": []
+        },
+        {
+          "id": "paging-model",
+          "name": "Paging models",
+          "kind": "concrete",
+          "filePathTemplate": "Codewise.Ui/src/common/model/types/paging.ts",
+          "isIncomplete": false,
+          "requiresTemplate": false,
+          "placeholders": [],
+          "components": []
+        },
+        {
+          "id": "sorting-model",
+          "name": "Sorting models",
+          "kind": "concrete",
+          "filePathTemplate": "Codewise.Ui/src/common/model/types/sorting.ts",
+          "isIncomplete": false,
+          "requiresTemplate": false,
+          "placeholders": [],
+          "components": []
+        },
+        {
+          "id": "paginate-service",
+          "name": "Pagination service",
+          "kind": "concrete",
+          "filePathTemplate": "Codewise.Ui/src/common/services/paginate.ts",
+          "isIncomplete": false,
+          "requiresTemplate": false,
+          "placeholders": [
+            {
+              "id": "default-sort-direction",
+              "name": "Default sort direction",
+              "valueType": "text",
+              "many": false,
+              "fields": []
+            }
+          ],
+          "components": []
+        },
+        {
+          "id": "paged-list-store",
+          "name": "Paged list store",
+          "kind": "concrete",
+          "filePathTemplate": "Codewise.Ui/src/common/stores/paged-list-logic.ts",
+          "isIncomplete": false,
+          "requiresTemplate": false,
+          "placeholders": [
+            {
+              "id": "default-page-size",
+              "name": "Default page size",
+              "valueType": "number",
+              "many": false,
+              "fields": []
+            }
+          ],
+          "components": []
+        },
+        {
+          "id": "module-barrel",
+          "name": "Module barrel",
+          "kind": "concrete",
+          "filePathTemplate": "Codewise.Ui/src/modules/{{ cw.kebab_case boundaryId }}/index.ts",
+          "isIncomplete": false,
+          "requiresTemplate": false,
+          "cardinality": "one-per-boundary",
+          "placeholders": [],
+          "components": []
+        }
+      ]
+    },
+    {
+      "id": "application",
+      "name": "Application",
+      "kind": "regular",
+      "dependencies": [],
+      "componentTypes": [
+        {
+          "id": "api-port",
+          "name": "API port",
+          "kind": "concrete",
+          "filePathTemplate": "Codewise.Ui/src/modules/{{ cw.kebab_case boundaryId }}/application/abstractions/api/{{ cw.kebab_case componentId }}-apis.ts",
+          "isIncomplete": false,
+          "requiresTemplate": false,
+          "placeholders": [],
+          "components": []
+        },
+        {
+          "id": "dto",
+          "name": "DTO",
+          "kind": "concrete",
+          "filePathTemplate": "Codewise.Ui/src/modules/{{ cw.kebab_case boundaryId }}/application/model/dtos/{{ cw.kebab_case componentId }}.ts",
+          "isIncomplete": false,
+          "requiresTemplate": false,
+          "placeholders": [],
+          "components": []
+        },
+        {
+          "id": "vm",
+          "name": "Request model",
+          "kind": "concrete",
+          "filePathTemplate": "Codewise.Ui/src/modules/{{ cw.kebab_case boundaryId }}/application/model/vms/{{ cw.kebab_case componentId }}.ts",
+          "isIncomplete": false,
+          "requiresTemplate": false,
+          "placeholders": [],
+          "components": []
+        },
+        {
+          "id": "constants",
+          "name": "Domain constants",
+          "kind": "concrete",
+          "filePathTemplate": "Codewise.Ui/src/modules/{{ cw.kebab_case boundaryId }}/application/constants/{{ cw.pascal_case componentId }}.ts",
+          "isIncomplete": false,
+          "requiresTemplate": false,
+          "placeholders": [],
+          "components": []
+        },
+        {
+          "id": "service",
+          "name": "Application service",
+          "kind": "concrete",
+          "filePathTemplate": "Codewise.Ui/src/modules/{{ cw.kebab_case boundaryId }}/application/services/{{ cw.kebab_case componentId }}.ts",
+          "isIncomplete": false,
+          "requiresTemplate": false,
+          "placeholders": [],
+          "components": []
+        },
+        {
+          "id": "store",
+          "name": "Store",
+          "kind": "concrete",
+          "filePathTemplate": "Codewise.Ui/src/modules/{{ cw.kebab_case boundaryId }}/application/stores/{{ cw.kebab_case componentId }}-logic.ts",
+          "isIncomplete": false,
+          "requiresTemplate": false,
+          "placeholders": [],
+          "components": []
+        },
+        {
+          "id": "store-contract",
+          "name": "Store contract",
+          "kind": "concrete",
+          "filePathTemplate": "Codewise.Ui/src/modules/{{ cw.kebab_case boundaryId }}/application/index.ts",
+          "isIncomplete": false,
+          "requiresTemplate": false,
+          "cardinality": "one-per-boundary",
+          "placeholders": [],
+          "components": []
+        },
+        {
+          "id": "provider",
+          "name": "Cross-boundary provider implementation",
+          "kind": "concrete",
+          "filePathTemplate": "Codewise.Ui/src/modules/{{ cw.kebab_case boundaryId }}/application/providers/{{ cw.kebab_case componentId }}-provider.ts",
+          "isIncomplete": false,
+          "requiresTemplate": false,
+          "placeholders": [],
+          "components": []
+        },
+        {
+          "id": "provider-contract",
+          "name": "Provider contract",
+          "kind": "concrete",
+          "filePathTemplate": "Codewise.Ui/src/modules/{{ cw.kebab_case boundaryId }}/application/abstractions/provider/{{ cw.kebab_case componentId }}-provider.ts",
+          "isIncomplete": false,
+          "requiresTemplate": false,
+          "placeholders": [],
+          "components": []
+        },
+        {
+          "id": "cache-ids",
+          "name": "Cache ids",
+          "kind": "concrete",
+          "filePathTemplate": "Codewise.Ui/src/modules/{{ cw.kebab_case boundaryId }}/application/services/cache-ids.ts",
+          "isIncomplete": false,
+          "requiresTemplate": false,
+          "cardinality": "one-per-boundary",
+          "placeholders": [],
+          "components": []
+        }
+      ]
+    },
+    {
+      "id": "infrastructure",
+      "name": "Infrastructure",
+      "kind": "regular",
+      "dependencies": [
+        "application"
+      ],
+      "componentTypes": [
+        {
+          "id": "http-adapters",
+          "name": "HTTP adapters",
+          "kind": "concrete",
+          "filePathTemplate": "Codewise.Ui/src/modules/{{ cw.kebab_case boundaryId }}/infrastructure/http-apis/http{{ cw.pascal_case componentId }}Apis.ts",
+          "isIncomplete": false,
+          "requiresTemplate": false,
+          "placeholders": [],
+          "components": []
+        },
+        {
+          "id": "in-memory-adapters",
+          "name": "In-memory adapters",
+          "kind": "concrete",
+          "filePathTemplate": "Codewise.Ui/src/modules/{{ cw.kebab_case boundaryId }}/infrastructure/in-memory-apis/inMemory{{ cw.pascal_case componentId }}Apis.ts",
+          "isIncomplete": false,
+          "requiresTemplate": false,
+          "placeholders": [],
+          "components": []
+        },
+        {
+          "id": "fixtures",
+          "name": "Fixtures",
+          "kind": "concrete",
+          "filePathTemplate": "Codewise.Ui/src/modules/{{ cw.kebab_case boundaryId }}/infrastructure/in-memory-apis/fixtures/{{ cw.kebab_case componentId }}.ts",
+          "isIncomplete": false,
+          "requiresTemplate": false,
+          "placeholders": [],
+          "components": []
+        },
+        {
+          "id": "api-endpoints",
+          "name": "API endpoints",
+          "kind": "concrete",
+          "filePathTemplate": "Codewise.Ui/src/modules/{{ cw.kebab_case boundaryId }}/infrastructure/constants/API_ENDPOINTS.ts",
+          "isIncomplete": false,
+          "requiresTemplate": false,
+          "cardinality": "one-per-boundary",
+          "placeholders": [],
+          "components": []
+        },
+        {
+          "id": "shared-http-client",
+          "name": "Shared HTTP client",
+          "kind": "concrete",
+          "filePathTemplate": "Codewise.Ui/src/modules/shared/infrastructure/http/httpClient.ts",
+          "isIncomplete": false,
+          "requiresTemplate": false,
+          "placeholders": [
+            {
+              "id": "timeout-ms",
+              "name": "Request timeout (ms)",
+              "valueType": "number",
+              "many": false,
+              "fields": []
+            }
+          ],
+          "components": []
+        }
+      ]
+    },
+    {
+      "id": "presentation",
+      "name": "Presentation",
+      "kind": "regular",
+      "dependencies": [
+        "application"
+      ],
+      "componentTypes": [
+        {
+          "id": "pages",
+          "name": "Pages",
+          "kind": "concrete",
+          "filePathTemplate": "Codewise.Ui/src/modules/{{ cw.kebab_case boundaryId }}/presentation/components/pages/{{ cw.pascal_case componentId }}.tsx",
+          "isIncomplete": false,
+          "requiresTemplate": false,
+          "placeholders": [],
+          "components": []
+        },
+        {
+          "id": "components",
+          "name": "View components",
+          "kind": "concrete",
+          "filePathTemplate": "Codewise.Ui/src/modules/{{ cw.kebab_case boundaryId }}/presentation/components/organisms/{{ cw.pascal_case componentId }}.tsx",
+          "isIncomplete": false,
+          "requiresTemplate": false,
+          "placeholders": [],
+          "components": []
+        },
+        {
+          "id": "hooks",
+          "name": "Data hooks",
+          "kind": "concrete",
+          "filePathTemplate": "Codewise.Ui/src/modules/{{ cw.kebab_case boundaryId }}/presentation/hooks/{{ cw.camel_case componentId }}.ts",
+          "isIncomplete": false,
+          "requiresTemplate": false,
+          "placeholders": [],
+          "components": []
+        },
+        {
+          "id": "routes",
+          "name": "Routes",
+          "kind": "concrete",
+          "filePathTemplate": "Codewise.Ui/src/modules/{{ cw.kebab_case boundaryId }}/presentation/routes.tsx",
+          "isIncomplete": false,
+          "requiresTemplate": false,
+          "cardinality": "one-per-boundary",
+          "placeholders": [],
+          "components": []
+        },
+        {
+          "id": "templates",
+          "name": "Templates",
+          "kind": "concrete",
+          "filePathTemplate": "Codewise.Ui/src/modules/{{ cw.kebab_case boundaryId }}/presentation/components/templates/{{ cw.pascal_case componentId }}.tsx",
+          "isIncomplete": false,
+          "requiresTemplate": false,
+          "placeholders": [],
+          "components": []
+        },
+        {
+          "id": "badge-atom",
+          "name": "Badge atom",
+          "kind": "concrete",
+          "filePathTemplate": "Codewise.Ui/src/modules/shared/presentation/components/ui/atoms/Badge.tsx",
+          "isIncomplete": false,
+          "requiresTemplate": false,
+          "placeholders": [],
+          "components": []
+        },
+        {
+          "id": "button-atom",
+          "name": "Button atom",
+          "kind": "concrete",
+          "filePathTemplate": "Codewise.Ui/src/modules/shared/presentation/components/ui/atoms/Button.tsx",
+          "isIncomplete": false,
+          "requiresTemplate": false,
+          "placeholders": [],
+          "components": []
+        },
+        {
+          "id": "empty-state",
+          "name": "Empty state",
+          "kind": "concrete",
+          "filePathTemplate": "Codewise.Ui/src/modules/shared/presentation/components/ui/atoms/EmptyState.tsx",
+          "isIncomplete": false,
+          "requiresTemplate": false,
+          "placeholders": [],
+          "components": []
+        },
+        {
+          "id": "error-alert",
+          "name": "Error alert",
+          "kind": "concrete",
+          "filePathTemplate": "Codewise.Ui/src/modules/shared/presentation/components/ui/atoms/ErrorAlert.tsx",
+          "isIncomplete": false,
+          "requiresTemplate": false,
+          "placeholders": [],
+          "components": []
+        },
+        {
+          "id": "loading-spinner",
+          "name": "Loading spinner",
+          "kind": "concrete",
+          "filePathTemplate": "Codewise.Ui/src/modules/shared/presentation/components/ui/atoms/LoadingSpinner.tsx",
+          "isIncomplete": false,
+          "requiresTemplate": false,
+          "placeholders": [],
+          "components": []
+        },
+        {
+          "id": "pagination",
+          "name": "Pagination",
+          "kind": "concrete",
+          "filePathTemplate": "Codewise.Ui/src/modules/shared/presentation/components/ui/atoms/Pagination.tsx",
+          "isIncomplete": false,
+          "requiresTemplate": false,
+          "placeholders": [],
+          "components": []
+        },
+        {
+          "id": "create-dialog",
+          "name": "Create dialog",
+          "kind": "concrete",
+          "filePathTemplate": "Codewise.Ui/src/modules/shared/presentation/components/ui/molecules/CreateDialog.tsx",
+          "isIncomplete": false,
+          "requiresTemplate": false,
+          "placeholders": [],
+          "components": []
+        },
+        {
+          "id": "page-header",
+          "name": "Page header",
+          "kind": "concrete",
+          "filePathTemplate": "Codewise.Ui/src/modules/shared/presentation/components/ui/molecules/PageHeader.tsx",
+          "isIncomplete": false,
+          "requiresTemplate": false,
+          "placeholders": [],
+          "components": []
+        },
+        {
+          "id": "page-size-selector",
+          "name": "Page size selector",
+          "kind": "concrete",
+          "filePathTemplate": "Codewise.Ui/src/modules/shared/presentation/components/ui/molecules/PageSizeSelector.tsx",
+          "isIncomplete": false,
+          "requiresTemplate": false,
+          "placeholders": [
+            {
+              "id": "page-size-options",
+              "name": "Page size options",
+              "valueType": "number",
+              "many": true,
+              "fields": []
+            }
+          ],
+          "components": []
+        },
+        {
+          "id": "section-card",
+          "name": "Section card",
+          "kind": "concrete",
+          "filePathTemplate": "Codewise.Ui/src/modules/shared/presentation/components/ui/molecules/SectionCard.tsx",
+          "isIncomplete": false,
+          "requiresTemplate": false,
+          "placeholders": [],
+          "components": []
+        },
+        {
+          "id": "stat-card",
+          "name": "Stat card",
+          "kind": "concrete",
+          "filePathTemplate": "Codewise.Ui/src/modules/shared/presentation/components/ui/molecules/StatCard.tsx",
+          "isIncomplete": false,
+          "requiresTemplate": false,
+          "placeholders": [],
+          "components": []
+        },
+        {
+          "id": "markdown-view",
+          "name": "Markdown view",
+          "kind": "concrete",
+          "filePathTemplate": "Codewise.Ui/src/modules/shared/presentation/components/ui/organisms/MarkdownView.tsx",
+          "isIncomplete": false,
+          "requiresTemplate": false,
+          "placeholders": [],
+          "components": []
+        },
+        {
+          "id": "search-form",
+          "name": "Search form",
+          "kind": "concrete",
+          "filePathTemplate": "Codewise.Ui/src/modules/shared/presentation/components/ui/organisms/SearchForm.tsx",
+          "isIncomplete": false,
+          "requiresTemplate": false,
+          "placeholders": [
+            {
+              "id": "default-page-size",
+              "name": "Default page size",
+              "valueType": "number",
+              "many": false,
+              "fields": []
+            },
+            {
+              "id": "page-size-options",
+              "name": "Page size options",
+              "valueType": "number",
+              "many": true,
+              "fields": []
+            }
+          ],
+          "components": []
+        },
+        {
+          "id": "specification-editor",
+          "name": "Specification editor",
+          "kind": "concrete",
+          "filePathTemplate": "Codewise.Ui/src/modules/shared/presentation/components/ui/organisms/SpecificationEditor.tsx",
+          "isIncomplete": false,
+          "requiresTemplate": false,
+          "placeholders": [],
+          "components": []
+        },
+        {
+          "id": "theme-toggle",
+          "name": "Theme toggle",
+          "kind": "concrete",
+          "filePathTemplate": "Codewise.Ui/src/modules/shared/presentation/components/ui/organisms/ThemeToggle.tsx",
+          "isIncomplete": false,
+          "requiresTemplate": false,
+          "placeholders": [],
+          "components": []
+        },
+        {
+          "id": "shared-ui-barrel",
+          "name": "Shared UI barrel",
+          "kind": "concrete",
+          "filePathTemplate": "Codewise.Ui/src/modules/shared/presentation/components/ui/index.ts",
+          "isIncomplete": false,
+          "requiresTemplate": false,
+          "placeholders": [],
+          "components": []
+        },
+        {
+          "id": "layout",
+          "name": "Layout",
+          "kind": "concrete",
+          "filePathTemplate": "Codewise.Ui/src/modules/{{ cw.kebab_case boundaryId }}/presentation/components/layout/{{ cw.pascal_case componentId }}.tsx",
+          "isIncomplete": false,
+          "requiresTemplate": false,
+          "placeholders": [],
+          "components": []
+        },
+        {
+          "id": "theme-provider",
+          "name": "Theme provider",
+          "kind": "concrete",
+          "filePathTemplate": "Codewise.Ui/src/modules/shared/presentation/theme/ThemeProvider.tsx",
+          "isIncomplete": false,
+          "requiresTemplate": false,
+          "placeholders": [],
+          "components": []
+        },
+        {
+          "id": "presentation-constants",
+          "name": "Presentation constants",
+          "kind": "concrete",
+          "filePathTemplate": "Codewise.Ui/src/modules/{{ cw.kebab_case boundaryId }}/presentation/constants/{{ cw.pascal_case componentId }}.ts",
+          "isIncomplete": false,
+          "requiresTemplate": false,
+          "placeholders": [],
+          "components": []
+        },
+        {
+          "id": "presentation-types",
+          "name": "Presentation types",
+          "kind": "concrete",
+          "filePathTemplate": "Codewise.Ui/src/modules/{{ cw.kebab_case boundaryId }}/presentation/types/{{ cw.kebab_case componentId }}.ts",
+          "isIncomplete": false,
+          "requiresTemplate": false,
+          "placeholders": [],
+          "components": []
+        },
+        {
+          "id": "utils",
+          "name": "Utilities",
+          "kind": "concrete",
+          "filePathTemplate": "Codewise.Ui/src/modules/{{ cw.kebab_case boundaryId }}/presentation/utils/{{ cw.kebab_case componentId }}.ts",
+          "isIncomplete": false,
+          "requiresTemplate": false,
+          "placeholders": [],
+          "components": []
+        },
+        {
+          "id": "paged-list-hook",
+          "name": "Paged list hook",
+          "kind": "concrete",
+          "filePathTemplate": "Codewise.Ui/src/modules/shared/presentation/hooks/usePagedListLogic.ts",
+          "isIncomplete": false,
+          "requiresTemplate": false,
+          "placeholders": [],
+          "components": []
+        },
+        {
+          "id": "class-name-utility",
+          "name": "Class name utility",
+          "kind": "concrete",
+          "filePathTemplate": "Codewise.Ui/src/modules/shared/presentation/utils/cn.ts",
+          "isIncomplete": false,
+          "requiresTemplate": false,
+          "placeholders": [],
+          "components": []
+        },
+        {
+          "id": "format",
+          "name": "Format",
+          "kind": "concrete",
+          "filePathTemplate": "Codewise.Ui/src/modules/{{ cw.kebab_case boundaryId }}/presentation/utils/format.ts",
+          "isIncomplete": false,
+          "requiresTemplate": false,
+          "cardinality": "one-per-boundary",
+          "placeholders": [],
+          "components": []
+        },
+        {
+          "id": "route-module",
+          "name": "Route module",
+          "kind": "concrete",
+          "filePathTemplate": "Codewise.Ui/src/modules/{{ cw.kebab_case boundaryId }}/presentation/{{ cw.kebab_case componentId }}.tsx",
+          "isIncomplete": false,
+          "requiresTemplate": false,
+          "placeholders": [],
+          "components": []
+        }
+      ]
+    },
+    {
+      "id": "wiring",
+      "name": "Wiring",
+      "kind": "top",
+      "dependencies": [],
+      "componentTypes": [
+        {
+          "id": "entry",
+          "name": "Entry points",
+          "kind": "concrete",
+          "filePathTemplate": "Codewise.Ui/src/wiring/{{ cw.camel_case componentId }}.tsx",
+          "isIncomplete": false,
+          "requiresTemplate": false,
+          "placeholders": [],
+          "components": []
+        },
+        {
+          "id": "routes",
+          "name": "Routes",
+          "kind": "concrete",
+          "filePathTemplate": "Codewise.Ui/src/wiring/routes.tsx",
+          "isIncomplete": false,
+          "requiresTemplate": false,
+          "placeholders": [],
+          "components": []
+        },
+        {
+          "id": "setup",
+          "name": "Composition root",
+          "kind": "concrete",
+          "filePathTemplate": "Codewise.Ui/src/wiring/setupApp.ts",
+          "isIncomplete": false,
+          "requiresTemplate": false,
+          "placeholders": [],
+          "components": []
+        },
+        {
+          "id": "module-setup",
+          "name": "Boundary setup",
+          "kind": "concrete",
+          "filePathTemplate": "Codewise.Ui/src/wiring/modules/{{ cw.kebab_case boundaryId }}/setup-{{ cw.kebab_case componentId }}.tsx",
+          "isIncomplete": false,
+          "requiresTemplate": false,
+          "placeholders": [],
+          "components": []
+        },
+        {
+          "id": "config",
+          "name": "Config",
+          "kind": "concrete",
+          "filePathTemplate": "Codewise.Ui/src/wiring/config.ts",
+          "isIncomplete": false,
+          "requiresTemplate": false,
+          "placeholders": [],
+          "components": []
+        },
+        {
+          "id": "styles",
+          "name": "Stylesheets",
+          "kind": "concrete",
+          "filePathTemplate": "Codewise.Ui/src/wiring/{{ cw.kebab_case componentId }}.css",
+          "isIncomplete": false,
+          "requiresTemplate": false,
+          "placeholders": [
+            {
+              "id": "palette",
+              "name": "Theme palette",
+              "valueType": "record",
+              "many": true,
+              "fields": [
+                {
+                  "id": "theme",
+                  "valueType": "text",
+                  "required": true,
+                  "many": false,
+                  "fields": []
+                },
+                {
+                  "id": "role",
+                  "valueType": "text",
+                  "required": true,
+                  "many": false,
+                  "fields": []
+                },
+                {
+                  "id": "value",
+                  "valueType": "text",
+                  "required": true,
+                  "many": false,
+                  "fields": []
+                }
+              ]
+            },
+            {
+              "id": "shape",
+              "name": "Shape and density",
+              "valueType": "record",
+              "many": true,
+              "fields": [
+                {
+                  "id": "role",
+                  "valueType": "text",
+                  "required": true,
+                  "many": false,
+                  "fields": []
+                },
+                {
+                  "id": "value",
+                  "valueType": "text",
+                  "required": true,
+                  "many": false,
+                  "fields": []
+                }
+              ]
+            },
+            {
+              "id": "typography",
+              "name": "Typography",
+              "valueType": "record",
+              "many": true,
+              "fields": [
+                {
+                  "id": "role",
+                  "valueType": "text",
+                  "required": true,
+                  "many": false,
+                  "fields": []
+                },
+                {
+                  "id": "value",
+                  "valueType": "text",
+                  "required": true,
+                  "many": false,
+                  "fields": []
+                }
+              ]
+            }
+          ],
+          "components": []
+        },
+        {
+          "id": "app",
+          "name": "App",
+          "kind": "concrete",
+          "filePathTemplate": "Codewise.Ui/src/wiring/App.tsx",
+          "isIncomplete": false,
+          "requiresTemplate": false,
+          "cardinality": "one-per-module",
+          "placeholders": [],
+          "components": []
+        }
+      ]
+    }
+  ],
+  "capabilityTypes": [
+    {
+      "id": "frontend-services",
+      "name": "Frontend services",
+      "slots": [
+        {
+          "id": "contracts",
+          "optional": false,
+          "componentTypeId": "frontend/application/store-contract"
+        },
+        {
+          "id": "api-client",
+          "optional": false,
+          "componentTypeId": "frontend/infrastructure/http-adapters"
+        },
+        {
+          "id": "architecture-view",
+          "optional": false,
+          "componentTypeId": "frontend/presentation/pages"
+        }
+      ],
+      "capabilities": []
+    },
+    {
+      "id": "frontend-route",
+      "name": "Frontend route",
+      "slots": [
+        {
+          "id": "route",
+          "optional": false,
+          "componentTypeId": "frontend/presentation/routes"
+        },
+        {
+          "id": "page",
+          "optional": false,
+          "componentTypeId": "frontend/presentation/pages"
+        },
+        {
+          "id": "hook",
+          "optional": false,
+          "componentTypeId": "frontend/presentation/hooks"
+        },
+        {
+          "id": "template",
+          "optional": false,
+          "componentTypeId": "frontend/presentation/templates"
+        },
+        {
+          "id": "components",
+          "optional": true,
+          "componentTypeId": "frontend/presentation/components"
+        },
+        {
+          "id": "store",
+          "optional": true,
+          "componentTypeId": "frontend/application/store"
+        },
+        {
+          "id": "store-contract",
+          "optional": true,
+          "componentTypeId": "frontend/application/store-contract"
+        },
+        {
+          "id": "api-port",
+          "optional": true,
+          "componentTypeId": "frontend/application/api-port"
+        },
+        {
+          "id": "dto",
+          "optional": true,
+          "componentTypeId": "frontend/application/dto"
+        },
+        {
+          "id": "vm",
+          "optional": true,
+          "componentTypeId": "frontend/application/vm"
+        },
+        {
+          "id": "service",
+          "optional": true,
+          "componentTypeId": "frontend/application/service"
+        },
+        {
+          "id": "constants",
+          "optional": true,
+          "componentTypeId": "frontend/application/constants"
+        },
+        {
+          "id": "provider",
+          "optional": true,
+          "componentTypeId": "frontend/application/provider"
+        },
+        {
+          "id": "provider-contract",
+          "optional": true,
+          "componentTypeId": "frontend/application/provider-contract"
+        },
+        {
+          "id": "http-adapter",
+          "optional": true,
+          "componentTypeId": "frontend/infrastructure/http-adapters"
+        },
+        {
+          "id": "api-endpoints",
+          "optional": true,
+          "componentTypeId": "frontend/infrastructure/api-endpoints"
+        },
+        {
+          "id": "in-memory-adapter",
+          "optional": true,
+          "componentTypeId": "frontend/infrastructure/in-memory-adapters"
+        },
+        {
+          "id": "fixtures",
+          "optional": true,
+          "componentTypeId": "frontend/infrastructure/fixtures"
+        },
+        {
+          "id": "setup",
+          "optional": true,
+          "componentTypeId": "frontend/wiring/setup"
+        },
+        {
+          "id": "module-setup",
+          "optional": true,
+          "componentTypeId": "frontend/wiring/module-setup"
+        },
+        {
+          "id": "top-level-route",
+          "optional": true,
+          "componentTypeId": "frontend/wiring/routes"
+        },
+        {
+          "id": "module-barrel",
+          "optional": true,
+          "componentTypeId": "frontend/common/module-barrel"
+        }
+      ],
+      "capabilities": []
+    },
+    {
+      "id": "seed",
+      "name": "Project seed",
+      "cardinality": "one-per-module",
+      "slots": [
+        {
+          "id": "package-json",
+          "optional": false,
+          "componentTypeId": "frontend/common/package-manifest",
+          "placeholderValues": [
+            {
+              "id": "package-name",
+              "sha256": "D71DDCEE045ADA47518110AD524FA1ED4F7E97E7DCB098D061D61DD0E0962244"
+            },
+            {
+              "id": "package-version",
+              "sha256": "A242F526FEC89968232DB85B7E60B99A9CDDE36FEA6B0F313A7EA902A08974F7"
+            },
+            {
+              "id": "scripts",
+              "sha256": "4C9E1B637BAA8B8C495989376276714FCDBB408E22B1EA0E0CA995C26D8CD98C"
+            },
+            {
+              "id": "dependencies",
+              "sha256": "49F80C75A01B2CE2EFEEC00BE286D1107DDE42311C4A25C9F581557A8262A84A"
+            },
+            {
+              "id": "dev-dependencies",
+              "sha256": "552752E2D1BF66EE241DB53A297A66F4B74A349BC09074E7285C94F022AE803C"
+            }
+          ]
+        },
+        {
+          "id": "tsconfig",
+          "optional": false,
+          "componentTypeId": "frontend/common/typescript-config",
+          "placeholderValues": []
+        },
+        {
+          "id": "vite-config",
+          "optional": false,
+          "componentTypeId": "frontend/common/vite-config",
+          "placeholderValues": [
+            {
+              "id": "host-url",
+              "sha256": "8CE0137E8B6549CC738B97CEAA2A533E612009608E85EF6F8DA23D02765990EA"
+            },
+            {
+              "id": "dev-host",
+              "sha256": "90FF5AAE93AA9CFCF625F15021AC3F7968E73F55AE3BE2F536B1D0BDC424452C"
+            },
+            {
+              "id": "dev-port",
+              "sha256": "E91961D52447B36073CC87EFF4FAFEED5D3EBEA5F3EFE8166FA71FD63A57A78C"
+            }
+          ]
+        },
+        {
+          "id": "index-html",
+          "optional": false,
+          "componentTypeId": "frontend/common/html-entry",
+          "placeholderValues": [
+            {
+              "id": "title",
+              "sha256": "AFDED460DD2A9B72B47D265747415754EB297C5CED7E7EB8524CBF709AF0F58D"
+            },
+            {
+              "id": "language",
+              "sha256": "F2249562F3FFE06EBC3AB9385D2740D74E0E9DFFBF2A92D6C9D8D1F1CB23215F"
+            },
+            {
+              "id": "theme-color-dark",
+              "sha256": "7657934DD436A26D56720C561AB106F27E33B64566E81BE9407156CB032E4AC4"
+            },
+            {
+              "id": "theme-color-light",
+              "sha256": "CA3F30A5C4A962105A21B5636258303505FB93AB9DC3F31C8F29EB84E289CD34"
+            }
+          ]
+        },
+        {
+          "id": "entry",
+          "optional": false,
+          "componentTypeId": "frontend/wiring/entry",
+          "placeholderValues": []
+        },
+        {
+          "id": "styles",
+          "optional": false,
+          "componentTypeId": "frontend/wiring/styles",
+          "placeholderValues": [
+            {
+              "id": "palette",
+              "sha256": "EA326F8B79193C833C492CD8F6BFF351663524EFA107495D6C59028BDFE6E7BA"
+            },
+            {
+              "id": "shape",
+              "sha256": "644AAE9B62ACA31203EB9C8A0E972C0B4FDEA3182909B142B93FA716DFBF589B"
+            },
+            {
+              "id": "typography",
+              "sha256": "6BBAD597FF7857A02AB107A4C11B3847C2C424D020328C1690E66A3B648E21C9"
+            }
+          ]
+        },
+        {
+          "id": "application-error",
+          "optional": false,
+          "componentTypeId": "frontend/common/application-error",
+          "placeholderValues": []
+        },
+        {
+          "id": "paging-model",
+          "optional": false,
+          "componentTypeId": "frontend/common/paging-model",
+          "placeholderValues": []
+        },
+        {
+          "id": "sorting-model",
+          "optional": false,
+          "componentTypeId": "frontend/common/sorting-model",
+          "placeholderValues": []
+        },
+        {
+          "id": "paginate-service",
+          "optional": false,
+          "componentTypeId": "frontend/common/paginate-service",
+          "placeholderValues": [
+            {
+              "id": "default-sort-direction",
+              "sha256": "CE36093FFBDC68DC495EEC8836EB9579F5D0711D83D349097D6ABE97F9C8B95A"
+            }
+          ]
+        },
+        {
+          "id": "paged-list-store",
+          "optional": false,
+          "componentTypeId": "frontend/common/paged-list-store",
+          "placeholderValues": [
+            {
+              "id": "default-page-size",
+              "sha256": "6D3551799FABEEA8A0B7E2FFBE34D4D94E09B5B8A1D5300A83B47EC480A3C0D1"
+            }
+          ]
+        },
+        {
+          "id": "http-client",
+          "optional": false,
+          "componentTypeId": "frontend/infrastructure/shared-http-client",
+          "placeholderValues": [
+            {
+              "id": "timeout-ms",
+              "sha256": "7FCA7BCAC15B59D4CB9F232BBAF4B21280431D8C2458A2AC0F62633BFD86FE16"
+            }
+          ]
+        },
+        {
+          "id": "badge-atom",
+          "optional": false,
+          "componentTypeId": "frontend/presentation/badge-atom",
+          "placeholderValues": []
+        },
+        {
+          "id": "button-atom",
+          "optional": false,
+          "componentTypeId": "frontend/presentation/button-atom",
+          "placeholderValues": []
+        },
+        {
+          "id": "empty-state",
+          "optional": false,
+          "componentTypeId": "frontend/presentation/empty-state",
+          "placeholderValues": []
+        },
+        {
+          "id": "error-alert",
+          "optional": false,
+          "componentTypeId": "frontend/presentation/error-alert",
+          "placeholderValues": []
+        },
+        {
+          "id": "loading-spinner",
+          "optional": false,
+          "componentTypeId": "frontend/presentation/loading-spinner",
+          "placeholderValues": []
+        },
+        {
+          "id": "pagination",
+          "optional": false,
+          "componentTypeId": "frontend/presentation/pagination",
+          "placeholderValues": []
+        },
+        {
+          "id": "create-dialog",
+          "optional": false,
+          "componentTypeId": "frontend/presentation/create-dialog",
+          "placeholderValues": []
+        },
+        {
+          "id": "page-header",
+          "optional": false,
+          "componentTypeId": "frontend/presentation/page-header",
+          "placeholderValues": []
+        },
+        {
+          "id": "page-size-selector",
+          "optional": false,
+          "componentTypeId": "frontend/presentation/page-size-selector",
+          "placeholderValues": [
+            {
+              "id": "page-size-options",
+              "sha256": "F54D0086B6208A454229566E8F26B8F8DE6CCC8F634B704C80A9AC1026F8958D"
+            }
+          ]
+        },
+        {
+          "id": "section-card",
+          "optional": false,
+          "componentTypeId": "frontend/presentation/section-card",
+          "placeholderValues": []
+        },
+        {
+          "id": "stat-card",
+          "optional": false,
+          "componentTypeId": "frontend/presentation/stat-card",
+          "placeholderValues": []
+        },
+        {
+          "id": "markdown-view",
+          "optional": false,
+          "componentTypeId": "frontend/presentation/markdown-view",
+          "placeholderValues": []
+        },
+        {
+          "id": "search-form",
+          "optional": false,
+          "componentTypeId": "frontend/presentation/search-form",
+          "placeholderValues": [
+            {
+              "id": "default-page-size",
+              "sha256": "6D3551799FABEEA8A0B7E2FFBE34D4D94E09B5B8A1D5300A83B47EC480A3C0D1"
+            },
+            {
+              "id": "page-size-options",
+              "sha256": "F54D0086B6208A454229566E8F26B8F8DE6CCC8F634B704C80A9AC1026F8958D"
+            }
+          ]
+        },
+        {
+          "id": "specification-editor",
+          "optional": false,
+          "componentTypeId": "frontend/presentation/specification-editor",
+          "placeholderValues": []
+        },
+        {
+          "id": "theme-toggle",
+          "optional": false,
+          "componentTypeId": "frontend/presentation/theme-toggle",
+          "placeholderValues": []
+        },
+        {
+          "id": "ui-barrel",
+          "optional": false,
+          "componentTypeId": "frontend/presentation/shared-ui-barrel",
+          "placeholderValues": []
+        },
+        {
+          "id": "paged-list-hook",
+          "optional": false,
+          "componentTypeId": "frontend/presentation/paged-list-hook",
+          "placeholderValues": []
+        },
+        {
+          "id": "theme-provider",
+          "optional": false,
+          "componentTypeId": "frontend/presentation/theme-provider",
+          "placeholderValues": []
+        },
+        {
+          "id": "class-name-utility",
+          "optional": false,
+          "componentTypeId": "frontend/presentation/class-name-utility",
+          "placeholderValues": []
+        }
+      ],
+      "capabilities": []
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+/**
+ * SAMPLE — component type: presentation/routes (Routes)
+ * Target path: Codewise.Ui/src/{{ boundaryId }}/presentation/{{ kebab componentId }}.tsx
+ *
+ * A nested route table: <Routes> with index/detail paths and a catch-all
+ * NotFoundPage. Receive stores as props; never create them here.
+ */
+import { Route, Routes } from "react-router-dom";
+import type { StoreApi } from "zustand/vanilla";
+
+import { NotFoundPage } from "@/shared/presentation/components/pages/NotFoundPage";
+import type { MyStore } from "../application/stores/my-logic";
+import { MyDetailPage } from "./components/pages/MyDetailPage";
+import { MyListPage } from "./components/pages/MyListPage";
+
+export function MyRoutes({ store }: { store: StoreApi<MyStore> }) {
+  return (
+    <Routes>
+      <Route index element={<MyListPage store={store} />} />
+      <Route path=":itemId" element={<MyDetailPage store={store} />} />
+      <Route path="*" element={<NotFoundPage />} />
+    </Routes>
+  );
+}

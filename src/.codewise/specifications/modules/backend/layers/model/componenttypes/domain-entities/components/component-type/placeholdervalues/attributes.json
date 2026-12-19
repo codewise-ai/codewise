@@ -1,0 +1,109 @@
+{
+  "id": "attributes",
+  "value": [
+    {
+      "kind": {
+        "id": "kind",
+        "value": "state"
+      },
+      "name": {
+        "id": "name",
+        "value": "Kind"
+      },
+      "type": {
+        "id": "type",
+        "value": "string"
+      },
+      "setter": {
+        "id": "setter",
+        "value": "private set"
+      },
+      "initializer": {
+        "id": "initializer",
+        "value": "kind"
+      },
+      "description": {
+        "id": "description",
+        "value": ""
+      }
+    },
+    {
+      "kind": {
+        "id": "kind",
+        "value": "state"
+      },
+      "name": {
+        "id": "name",
+        "value": "FilePathTemplate"
+      },
+      "type": {
+        "id": "type",
+        "value": "string?"
+      },
+      "setter": {
+        "id": "setter",
+        "value": "private set"
+      },
+      "initializer": {
+        "id": "initializer",
+        "value": "filePathTemplate"
+      },
+      "description": {
+        "id": "description",
+        "value": ""
+      }
+    },
+    {
+      "kind": {
+        "id": "kind",
+        "value": "relation"
+      },
+      "name": {
+        "id": "name",
+        "value": "BaseComponentType"
+      },
+      "type": {
+        "id": "type",
+        "value": "ComponentTypeUri?"
+      },
+      "setter": {
+        "id": "setter",
+        "value": "private set"
+      },
+      "initializer": {
+        "id": "initializer",
+        "value": "baseComponentType"
+      },
+      "description": {
+        "id": "description",
+        "value": ""
+      }
+    },
+    {
+      "kind": {
+        "id": "kind",
+        "value": "state"
+      },
+      "name": {
+        "id": "name",
+        "value": "IsIncomplete"
+      },
+      "type": {
+        "id": "type",
+        "value": "bool"
+      },
+      "setter": {
+        "id": "setter",
+        "value": "private set"
+      },
+      "initializer": {
+        "id": "initializer",
+        "value": "isIncomplete"
+      },
+      "description": {
+        "id": "description",
+        "value": ""
+      }
+    }
+  ]
+}

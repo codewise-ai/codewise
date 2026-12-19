@@ -1,0 +1,77 @@
+{
+  "id": "behaviors",
+  "value": [
+    {
+      "kind": {
+        "id": "kind",
+        "value": "operation"
+      },
+      "name": {
+        "id": "name",
+        "value": "Create"
+      },
+      "description": {
+        "id": "description",
+        "value": ""
+      },
+      "text": {
+        "id": "text",
+        "value": "    public static IdentifierSegment Create(string? value, string parameterName, string? message = null) =>\n        TryCreate(value, out var segment)\n            ? segment\n            : throw new ArgumentException(\n                message ?? \"Value must be a safe, non-empty identifier.\", parameterName);\n\n"
+      }
+    },
+    {
+      "kind": {
+        "id": "kind",
+        "value": "operation"
+      },
+      "name": {
+        "id": "name",
+        "value": "TryCreate"
+      },
+      "description": {
+        "id": "description",
+        "value": ""
+      },
+      "text": {
+        "id": "text",
+        "value": "    public static bool TryCreate(string? value, out IdentifierSegment segment)\n    {\n        if (!IsValid(value))\n        {\n            segment = default;\n            return false;\n        }\n\n        segment = new IdentifierSegment(value!);\n        return true;\n    }\n\n"
+      }
+    },
+    {
+      "kind": {
+        "id": "kind",
+        "value": "query"
+      },
+      "name": {
+        "id": "name",
+        "value": "ToString"
+      },
+      "description": {
+        "id": "description",
+        "value": ""
+      },
+      "text": {
+        "id": "text",
+        "value": "    public override string ToString() => Value;\n\n"
+      }
+    },
+    {
+      "kind": {
+        "id": "kind",
+        "value": "rule"
+      },
+      "name": {
+        "id": "name",
+        "value": "IsValid"
+      },
+      "description": {
+        "id": "description",
+        "value": ""
+      },
+      "text": {
+        "id": "text",
+        "value": "    private static bool IsValid(string? value) =>\n        !string.IsNullOrWhiteSpace(value)\n        && value != \".\"\n        && value != \"..\"\n        && value.IndexOf('/') < 0\n        && value.IndexOf('\\\\') < 0\n        && value.IndexOfAny(InvalidCharacters) < 0\n        && !value.Any(char.IsControl);\n"
+      }
+    }
+  ]
+}

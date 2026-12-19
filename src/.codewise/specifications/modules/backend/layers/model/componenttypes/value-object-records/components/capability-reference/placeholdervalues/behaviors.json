@@ -1,0 +1,23 @@
+{
+  "id": "behaviors",
+  "value": [
+    {
+      "kind": {
+        "id": "kind",
+        "value": "query"
+      },
+      "name": {
+        "id": "name",
+        "value": "ToString"
+      },
+      "description": {
+        "id": "description",
+        "value": ""
+      },
+      "text": {
+        "id": "text",
+        "value": "    public override string ToString() => $\"{ModuleId}/{CapabilityTypeId}/{CapabilityId}\";\n"
+      }
+    }
+  ]
+}

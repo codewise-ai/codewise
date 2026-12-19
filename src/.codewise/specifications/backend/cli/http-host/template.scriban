@@ -1,0 +1,10 @@
+namespace {{ moduleName | string.capitalize }};
+
+public sealed class {{ componentName }}
+{
+    public static Task RunAsync(CancellationToken cancellationToken = default)
+    {
+        // Compose local endpoints and workspace-backed application services.
+        return Task.CompletedTask;
+    }
+}

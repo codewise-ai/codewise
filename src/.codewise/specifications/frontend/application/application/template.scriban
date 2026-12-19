@@ -1,0 +1,4 @@
+export async function {{ componentName }}() {
+  // Coordinate this UI operation through the application API contract.
+  return undefined;
+}

@@ -1,0 +1,35 @@
+{
+  "id": "typography",
+  "value": [
+    {
+      "role": {
+        "id": "role",
+        "value": "font-sans"
+      },
+      "value": {
+        "id": "value",
+        "value": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", system-ui, Roboto, \"Helvetica Neue\", Arial, sans-serif"
+      }
+    },
+    {
+      "role": {
+        "id": "role",
+        "value": "font-mono"
+      },
+      "value": {
+        "id": "value",
+        "value": "ui-monospace, SFMono-Regular, Menlo, Consolas, \"Liberation Mono\", monospace"
+      }
+    },
+    {
+      "role": {
+        "id": "role",
+        "value": "base-size"
+      },
+      "value": {
+        "id": "value",
+        "value": "14px"
+      }
+    }
+  ]
+}

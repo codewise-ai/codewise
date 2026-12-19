@@ -1,0 +1,57 @@
+{
+  "id": "attributes",
+  "value": [
+    {
+      "kind": {
+        "id": "kind",
+        "value": "relation"
+      },
+      "name": {
+        "id": "name",
+        "value": "ComponentId"
+      },
+      "type": {
+        "id": "type",
+        "value": "string"
+      },
+      "setter": {
+        "id": "setter",
+        "value": "private set"
+      },
+      "initializer": {
+        "id": "initializer",
+        "value": "componentId"
+      },
+      "description": {
+        "id": "description",
+        "value": ""
+      }
+    },
+    {
+      "kind": {
+        "id": "kind",
+        "value": "relation"
+      },
+      "name": {
+        "id": "name",
+        "value": "SlotId"
+      },
+      "type": {
+        "id": "type",
+        "value": "string"
+      },
+      "setter": {
+        "id": "setter",
+        "value": "private set"
+      },
+      "initializer": {
+        "id": "initializer",
+        "value": "slotId"
+      },
+      "description": {
+        "id": "description",
+        "value": ""
+      }
+    }
+  ]
+}

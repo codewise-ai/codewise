@@ -1,0 +1,9 @@
+{
+  "id": "construction",
+  "value": {
+    "parameters": {
+      "id": "parameters",
+      "value": "string ModuleId, string CapabilityTypeId, string CapabilityId"
+    }
+  }
+}

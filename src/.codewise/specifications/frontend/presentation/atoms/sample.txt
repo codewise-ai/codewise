@@ -1,0 +1,41 @@
+/**
+ * SAMPLE — component type: presentation/atoms (Atoms)
+ * Target path: Codewise.Ui/src/{{ boundaryId }}/presentation/components/ui/atoms/{{ componentId }}.tsx
+ *
+ * An atom renders one element, exports its props, and uses `cn` for class
+ * merging. No data, no store and no callbacks other than DOM events.
+ */
+import type { ReactNode } from "react";
+
+import { cn } from "@/shared/presentation/utils/cn";
+
+export type MyTagVariant = "primary" | "secondary";
+
+export interface MyTagProps {
+  children: ReactNode;
+  variant?: MyTagVariant;
+  className?: string;
+}
+
+const VARIANT_CLASS: Record<MyTagVariant, string> = {
+  primary: "bg-brand-soft text-brand",
+  secondary: "bg-violet/10 text-violet",
+};
+
+export function MyTag({
+  children,
+  variant = "primary",
+  className,
+}: MyTagProps) {
+  return (
+    <span
+      className={cn(
+        "inline-flex items-center rounded-[5px] px-1.5 py-0.5 text-[9px] font-semibold",
+        VARIANT_CLASS[variant],
+        className,
+      )}
+    >
+      {children}
+    </span>
+  );
+}

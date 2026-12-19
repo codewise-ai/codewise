@@ -1,0 +1,38 @@
+/**
+ * SAMPLE — component type: presentation/components (View components)
+ * Target path: Codewise.Ui/src/{{ boundaryId }}/presentation/components/organisms/{{ componentId }}.tsx
+ *
+ * An organism receives one typed DTO + callbacks as props. It never reads a
+ * store and never calls an API. Compose shared atoms/molecules and local utils.
+ */
+import { ChevronRight } from "lucide-react";
+import { Link } from "react-router-dom";
+
+import { Badge } from "@/shared/presentation/components/ui";
+import type { MyThingDto } from "../../../application/model/dtos/my-thing";
+import { myThingHref } from "../../utils/format";
+
+export function MyThingCard({ item }: { item: MyThingDto }) {
+  return (
+    <article className="flex flex-col rounded-xl border border-line bg-panel p-4">
+      <header className="flex items-start justify-between gap-2">
+        <h3 className="truncate text-[13px] font-semibold">{item.name}</h3>
+        <Badge color="secondary" variant="soft">
+          {item.status}
+        </Badge>
+      </header>
+
+      <p className="mt-2 text-[10.5px] text-dim">
+        {item.items.length} items · {item.ownerId}
+      </p>
+
+      <Link
+        to={myThingHref(item.id)}
+        className="mt-3 flex items-center gap-1 text-[10.5px] font-semibold text-brand"
+      >
+        Open
+        <ChevronRight aria-hidden="true" className="size-3" />
+      </Link>
+    </article>
+  );
+}

@@ -1,0 +1,16 @@
+namespace {{ placeholders["namespace"] }};
+
+{{ if placeholders["summary"] != "" }}{{ placeholders["summary"] }}{{ end }}{{ if placeholders["role"] == "base" }}public abstract{{ else }}public sealed{{ end }} class {{ cw.pascal_case componentId }}{{ if placeholders["construction"].parameters != "" }}({{ placeholders["construction"].parameters }}){{ end }}{{ if placeholders["base"] != "" }} : {{ placeholders["base"] }}({{ placeholders["construction"]["base-arguments"] }}){{ end }}
+{
+{{ for part in placeholders["parts"] }}    private readonly List<{{ part["element-type"] }}> _{{ part.name }} = {{ part.initializer }};
+{{ end ~}}
+{{ if placeholders["parts"].size > 0 }}
+{{ end ~}}
+{{ for attribute in placeholders["attributes"] }}    public {{ attribute.type }} {{ attribute.name }} { get;{{ if attribute.setter != "" }} {{ attribute.setter }};{{ end }} }{{ if attribute.initializer != "" }} = {{ attribute.initializer }};{{ end }}
+{{ end ~}}
+{{ for part in placeholders["parts"] }}    public IReadOnlyList<{{ part["element-type"] }}> {{ cw.pascal_case part.name }} => _{{ part.name }};
+{{ end ~}}
+{{ if placeholders["attributes"].size > 0 || placeholders["parts"].size > 0 }}
+{{ end ~}}
+{{ for behavior in placeholders["behaviors"] }}{{ behavior.text }}{{ end ~}}
+}

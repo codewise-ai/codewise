@@ -1,0 +1,28 @@
+/**
+ * SAMPLE — component type: application/provider (Cross-boundary provider)
+ * Target path: Codewise.Ui/src/{{ boundaryId }}/application/providers/{{ componentId }}-provider.ts
+ *
+ * Implements a shared provider contract for this boundary. The consumer imports
+ * only the shared contract; the composition root injects this class.
+ */
+import type {
+  MyProvider,
+  MyProviderView,
+} from "@/shared/application/abstractions/provider/my-provider";
+import type { MyApis } from "../abstractions/api/my-apis";
+
+export class MyProviderImpl implements MyProvider {
+  constructor(private readonly apis: MyApis) {}
+
+  async listForOwner(ownerId: string): Promise<MyProviderView[]> {
+    const items = await this.apis.listMyThings(ownerId);
+
+    return items
+      .filter((item) => item.ownerId === ownerId)
+      .map((item) => ({
+        id: item.id,
+        title: item.name,
+        itemCount: item.items.length,
+      }));
+  }
+}

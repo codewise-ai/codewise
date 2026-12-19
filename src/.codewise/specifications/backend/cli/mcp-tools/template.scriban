@@ -1,0 +1,14 @@
+namespace Codewise.Mcp;
+
+[McpServerToolType]
+public static class {{ componentName }}
+{
+    [McpServerTool]
+    [Description("Perform one focused operation on the Codewise architecture model.")]
+    public static string Execute(string input)
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace(input);
+        // Validate input, call an application service, and return a compact result.
+        throw new NotImplementedException();
+    }
+}

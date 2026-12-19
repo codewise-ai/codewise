@@ -1,0 +1,21 @@
+{
+  "id": "construction",
+  "value": {
+    "prefix": {
+      "id": "prefix",
+      "value": "\r\n    private readonly string _relativePath;\r\n\r\n    "
+    },
+    "access": {
+      "id": "access",
+      "value": "public"
+    },
+    "parameters": {
+      "id": "parameters",
+      "value": "string relativePath, string? sha256"
+    },
+    "body": {
+      "id": "body",
+      "value": "\n    {\n        ArgumentNullException.ThrowIfNull(relativePath);\n        _relativePath = Normalize(relativePath);\n        Sha256 = sha256;\n    }"
+    }
+  }
+}

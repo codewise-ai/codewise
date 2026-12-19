@@ -1,0 +1,15 @@
+{
+  "name": {{ cw.json(placeholders["package-name"]) }},
+  "private": true,
+  "version": {{ cw.json(placeholders["package-version"]) }},
+  "type": "module",
+  "scripts": {
+{{ for script in placeholders["scripts"] }}    {{ cw.json(script.name) }}: {{ cw.json(script.command) }}{{ if !for.last }},{{ end }}
+{{ end }}  },
+  "dependencies": {
+{{ for dependency in placeholders["dependencies"] }}    {{ cw.json(dependency.name) }}: {{ cw.json(dependency.version) }}{{ if !for.last }},{{ end }}
+{{ end }}  },
+  "devDependencies": {
+{{ for dependency in placeholders["dev-dependencies"] }}    {{ cw.json(dependency.name) }}: {{ cw.json(dependency.version) }}{{ if !for.last }},{{ end }}
+{{ end }}  }
+}

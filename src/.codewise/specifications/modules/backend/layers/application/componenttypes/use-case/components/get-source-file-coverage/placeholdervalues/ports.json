@@ -1,0 +1,45 @@
+{
+  "id": "ports",
+  "value": [
+    {
+      "type": {
+        "id": "type",
+        "value": "IModuleRepository"
+      },
+      "name": {
+        "id": "name",
+        "value": "modules"
+      }
+    },
+    {
+      "type": {
+        "id": "type",
+        "value": "IProjectFileInventory"
+      },
+      "name": {
+        "id": "name",
+        "value": "inventory"
+      }
+    },
+    {
+      "type": {
+        "id": "type",
+        "value": "IProjectSourceFileReader"
+      },
+      "name": {
+        "id": "name",
+        "value": "sourceFiles"
+      }
+    },
+    {
+      "type": {
+        "id": "type",
+        "value": "IWorkspaceStore"
+      },
+      "name": {
+        "id": "name",
+        "value": "workspaces"
+      }
+    }
+  ]
+}

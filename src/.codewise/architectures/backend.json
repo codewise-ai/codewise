@@ -1,0 +1,1398 @@
+{
+  "id": "backend",
+  "name": "Codewise Backend",
+  "layers": [
+    {
+      "id": "model",
+      "name": "Model",
+      "kind": "bottom",
+      "dependencies": [],
+      "componentTypes": [
+        {
+          "id": "aggregate",
+          "name": "Aggregate root",
+          "kind": "concrete",
+          "filePathTemplate": "Codewise.Model/{{ cw.pascal_case boundaryId }}/Aggregates/{{ cw.pascal_case componentId }}.cs",
+          "isIncomplete": false,
+          "requiresTemplate": false,
+          "placeholders": [
+            {
+              "id": "summary",
+              "name": "Class summary",
+              "valueType": "text",
+              "many": false,
+              "fields": []
+            },
+            {
+              "id": "namespace",
+              "name": "Target namespace",
+              "valueType": "text",
+              "many": false,
+              "fields": []
+            },
+            {
+              "id": "role",
+              "name": "Entity role",
+              "valueType": "text",
+              "many": false,
+              "fields": []
+            },
+            {
+              "id": "base",
+              "name": "Base type",
+              "valueType": "text",
+              "many": false,
+              "fields": []
+            },
+            {
+              "id": "construction",
+              "name": "Construction",
+              "valueType": "record",
+              "many": false,
+              "fields": [
+                {
+                  "id": "parameters",
+                  "valueType": "text",
+                  "required": true,
+                  "many": false,
+                  "fields": []
+                },
+                {
+                  "id": "base-arguments",
+                  "valueType": "text",
+                  "required": true,
+                  "many": false,
+                  "fields": []
+                }
+              ]
+            },
+            {
+              "id": "attributes",
+              "name": "Semantic attributes",
+              "valueType": "record",
+              "many": true,
+              "fields": [
+                {
+                  "id": "kind",
+                  "valueType": "text",
+                  "required": true,
+                  "many": false,
+                  "fields": []
+                },
+                {
+                  "id": "name",
+                  "valueType": "text",
+                  "required": true,
+                  "many": false,
+                  "fields": []
+                },
+                {
+                  "id": "type",
+                  "valueType": "text",
+                  "required": true,
+                  "many": false,
+                  "fields": []
+                },
+                {
+                  "id": "setter",
+                  "valueType": "text",
+                  "required": false,
+                  "many": false,
+                  "fields": []
+                },
+                {
+                  "id": "initializer",
+                  "valueType": "text",
+                  "required": false,
+                  "many": false,
+                  "fields": []
+                },
+                {
+                  "id": "description",
+                  "valueType": "text",
+                  "required": false,
+                  "many": false,
+                  "fields": []
+                }
+              ]
+            },
+            {
+              "id": "parts",
+              "name": "Owned and referenced parts",
+              "valueType": "record",
+              "many": true,
+              "fields": [
+                {
+                  "id": "kind",
+                  "valueType": "text",
+                  "required": true,
+                  "many": false,
+                  "fields": []
+                },
+                {
+                  "id": "name",
+                  "valueType": "text",
+                  "required": true,
+                  "many": false,
+                  "fields": []
+                },
+                {
+                  "id": "element-type",
+                  "valueType": "text",
+                  "required": true,
+                  "many": false,
+                  "fields": []
+                },
+                {
+                  "id": "initializer",
+                  "valueType": "text",
+                  "required": true,
+                  "many": false,
+                  "fields": []
+                },
+                {
+                  "id": "description",
+                  "valueType": "text",
+                  "required": false,
+                  "many": false,
+                  "fields": []
+                }
+              ]
+            },
+            {
+              "id": "behaviors",
+              "name": "Domain behaviors",
+              "valueType": "record",
+              "many": true,
+              "fields": [
+                {
+                  "id": "kind",
+                  "valueType": "text",
+                  "required": true,
+                  "many": false,
+                  "fields": []
+                },
+                {
+                  "id": "name",
+                  "valueType": "text",
+                  "required": true,
+                  "many": false,
+                  "fields": []
+                },
+                {
+                  "id": "description",
+                  "valueType": "text",
+                  "required": false,
+                  "many": false,
+                  "fields": []
+                },
+                {
+                  "id": "text",
+                  "valueType": "text",
+                  "required": true,
+                  "many": false,
+                  "fields": []
+                }
+              ]
+            }
+          ],
+          "components": []
+        },
+        {
+          "id": "domain-entities",
+          "name": "Domain entities",
+          "kind": "concrete",
+          "filePathTemplate": "Codewise.Model/{{ cw.pascal_case boundaryId }}/Entities/{{ cw.pascal_case componentId }}.cs",
+          "isIncomplete": false,
+          "requiresTemplate": false,
+          "placeholders": [
+            {
+              "id": "summary",
+              "name": "Class summary",
+              "valueType": "text",
+              "many": false,
+              "fields": []
+            },
+            {
+              "id": "namespace",
+              "name": "Target namespace",
+              "valueType": "text",
+              "many": false,
+              "fields": []
+            },
+            {
+              "id": "role",
+              "name": "Entity role",
+              "valueType": "text",
+              "many": false,
+              "fields": []
+            },
+            {
+              "id": "base",
+              "name": "Base type",
+              "valueType": "text",
+              "many": false,
+              "fields": []
+            },
+            {
+              "id": "construction",
+              "name": "Construction",
+              "valueType": "record",
+              "many": false,
+              "fields": [
+                {
+                  "id": "parameters",
+                  "valueType": "text",
+                  "required": true,
+                  "many": false,
+                  "fields": []
+                },
+                {
+                  "id": "base-arguments",
+                  "valueType": "text",
+                  "required": true,
+                  "many": false,
+                  "fields": []
+                }
+              ]
+            },
+            {
+              "id": "attributes",
+              "name": "Semantic attributes",
+              "valueType": "record",
+              "many": true,
+              "fields": [
+                {
+                  "id": "kind",
+                  "valueType": "text",
+                  "required": true,
+                  "many": false,
+                  "fields": []
+                },
+                {
+                  "id": "name",
+                  "valueType": "text",
+                  "required": true,
+                  "many": false,
+                  "fields": []
+                },
+                {
+                  "id": "type",
+                  "valueType": "text",
+                  "required": true,
+                  "many": false,
+                  "fields": []
+                },
+                {
+                  "id": "setter",
+                  "valueType": "text",
+                  "required": false,
+                  "many": false,
+                  "fields": []
+                },
+                {
+                  "id": "initializer",
+                  "valueType": "text",
+                  "required": false,
+                  "many": false,
+                  "fields": []
+                },
+                {
+                  "id": "description",
+                  "valueType": "text",
+                  "required": false,
+                  "many": false,
+                  "fields": []
+                }
+              ]
+            },
+            {
+              "id": "parts",
+              "name": "Owned and referenced parts",
+              "valueType": "record",
+              "many": true,
+              "fields": [
+                {
+                  "id": "kind",
+                  "valueType": "text",
+                  "required": true,
+                  "many": false,
+                  "fields": []
+                },
+                {
+                  "id": "name",
+                  "valueType": "text",
+                  "required": true,
+                  "many": false,
+                  "fields": []
+                },
+                {
+                  "id": "element-type",
+                  "valueType": "text",
+                  "required": true,
+                  "many": false,
+                  "fields": []
+                },
+                {
+                  "id": "initializer",
+                  "valueType": "text",
+                  "required": true,
+                  "many": false,
+                  "fields": []
+                },
+                {
+                  "id": "description",
+                  "valueType": "text",
+                  "required": false,
+                  "many": false,
+                  "fields": []
+                }
+              ]
+            },
+            {
+              "id": "behaviors",
+              "name": "Domain behaviors",
+              "valueType": "record",
+              "many": true,
+              "fields": [
+                {
+                  "id": "kind",
+                  "valueType": "text",
+                  "required": true,
+                  "many": false,
+                  "fields": []
+                },
+                {
+                  "id": "name",
+                  "valueType": "text",
+                  "required": true,
+                  "many": false,
+                  "fields": []
+                },
+                {
+                  "id": "description",
+                  "valueType": "text",
+                  "required": false,
+                  "many": false,
+                  "fields": []
+                },
+                {
+                  "id": "text",
+                  "valueType": "text",
+                  "required": true,
+                  "many": false,
+                  "fields": []
+                }
+              ]
+            }
+          ],
+          "components": []
+        },
+        {
+          "id": "domain-enums",
+          "name": "Domain enums",
+          "kind": "concrete",
+          "filePathTemplate": "Codewise.Model/{{ cw.pascal_case boundaryId }}/Enums/{{ cw.pascal_case componentId }}.cs",
+          "isIncomplete": false,
+          "requiresTemplate": false,
+          "placeholders": [
+            {
+              "id": "summary",
+              "name": "Enum summary",
+              "valueType": "text",
+              "many": false,
+              "fields": []
+            },
+            {
+              "id": "namespace",
+              "name": "Target namespace",
+              "valueType": "text",
+              "many": false,
+              "fields": []
+            },
+            {
+              "id": "values",
+              "name": "Enum values",
+              "valueType": "record",
+              "many": true,
+              "fields": [
+                {
+                  "id": "name",
+                  "valueType": "text",
+                  "required": true,
+                  "many": false,
+                  "fields": []
+                },
+                {
+                  "id": "const",
+                  "valueType": "text",
+                  "required": true,
+                  "many": false,
+                  "fields": []
+                },
+                {
+                  "id": "wire",
+                  "valueType": "text",
+                  "required": true,
+                  "many": false,
+                  "fields": []
+                },
+                {
+                  "id": "display",
+                  "valueType": "text",
+                  "required": true,
+                  "many": false,
+                  "fields": []
+                }
+              ]
+            }
+          ],
+          "components": []
+        },
+        {
+          "id": "value-object-records",
+          "name": "Value object records",
+          "kind": "concrete",
+          "filePathTemplate": "Codewise.Model/{{ cw.pascal_case boundaryId }}/ValueObjects/{{ cw.pascal_case componentId }}.cs",
+          "isIncomplete": false,
+          "requiresTemplate": false,
+          "placeholders": [
+            {
+              "id": "summary",
+              "name": "Class summary",
+              "valueType": "text",
+              "many": false,
+              "fields": []
+            },
+            {
+              "id": "namespace",
+              "name": "Target namespace",
+              "valueType": "text",
+              "many": false,
+              "fields": []
+            },
+            {
+              "id": "construction",
+              "name": "Construction",
+              "valueType": "record",
+              "many": false,
+              "fields": [
+                {
+                  "id": "parameters",
+                  "valueType": "text",
+                  "required": true,
+                  "many": false,
+                  "fields": []
+                }
+              ]
+            },
+            {
+              "id": "behaviors",
+              "name": "Domain behaviors",
+              "valueType": "record",
+              "many": true,
+              "fields": [
+                {
+                  "id": "kind",
+                  "valueType": "text",
+                  "required": true,
+                  "many": false,
+                  "fields": []
+                },
+                {
+                  "id": "name",
+                  "valueType": "text",
+                  "required": true,
+                  "many": false,
+                  "fields": []
+                },
+                {
+                  "id": "description",
+                  "valueType": "text",
+                  "required": false,
+                  "many": false,
+                  "fields": []
+                },
+                {
+                  "id": "text",
+                  "valueType": "text",
+                  "required": true,
+                  "many": false,
+                  "fields": []
+                }
+              ]
+            }
+          ],
+          "components": []
+        },
+        {
+          "id": "constructed-value-objects",
+          "name": "Constructed value objects",
+          "kind": "concrete",
+          "filePathTemplate": "Codewise.Model/{{ cw.pascal_case boundaryId }}/ValueObjects/{{ cw.pascal_case componentId }}.cs",
+          "isIncomplete": false,
+          "requiresTemplate": false,
+          "placeholders": [
+            {
+              "id": "usings",
+              "name": "Using directives",
+              "valueType": "text",
+              "many": false,
+              "fields": []
+            },
+            {
+              "id": "summary",
+              "name": "Class summary",
+              "valueType": "text",
+              "many": false,
+              "fields": []
+            },
+            {
+              "id": "namespace",
+              "name": "Target namespace",
+              "valueType": "text",
+              "many": false,
+              "fields": []
+            },
+            {
+              "id": "shape",
+              "name": "Value object shape",
+              "valueType": "text",
+              "many": false,
+              "fields": []
+            },
+            {
+              "id": "construction",
+              "name": "Construction",
+              "valueType": "record",
+              "many": false,
+              "fields": [
+                {
+                  "id": "prefix",
+                  "valueType": "text",
+                  "required": true,
+                  "many": false,
+                  "fields": []
+                },
+                {
+                  "id": "access",
+                  "valueType": "text",
+                  "required": true,
+                  "many": false,
+                  "fields": []
+                },
+                {
+                  "id": "parameters",
+                  "valueType": "text",
+                  "required": true,
+                  "many": false,
+                  "fields": []
+                },
+                {
+                  "id": "body",
+                  "valueType": "text",
+                  "required": true,
+                  "many": false,
+                  "fields": []
+                }
+              ]
+            },
+            {
+              "id": "components",
+              "name": "Value components",
+              "valueType": "record",
+              "many": true,
+              "fields": [
+                {
+                  "id": "name",
+                  "valueType": "text",
+                  "required": true,
+                  "many": false,
+                  "fields": []
+                },
+                {
+                  "id": "type",
+                  "valueType": "text",
+                  "required": true,
+                  "many": false,
+                  "fields": []
+                },
+                {
+                  "id": "declaration-suffix",
+                  "valueType": "text",
+                  "required": true,
+                  "many": false,
+                  "fields": []
+                }
+              ]
+            },
+            {
+              "id": "behaviors",
+              "name": "Domain behaviors",
+              "valueType": "record",
+              "many": true,
+              "fields": [
+                {
+                  "id": "kind",
+                  "valueType": "text",
+                  "required": true,
+                  "many": false,
+                  "fields": []
+                },
+                {
+                  "id": "name",
+                  "valueType": "text",
+                  "required": true,
+                  "many": false,
+                  "fields": []
+                },
+                {
+                  "id": "description",
+                  "valueType": "text",
+                  "required": false,
+                  "many": false,
+                  "fields": []
+                },
+                {
+                  "id": "text",
+                  "valueType": "text",
+                  "required": true,
+                  "many": false,
+                  "fields": []
+                }
+              ]
+            }
+          ],
+          "components": []
+        },
+        {
+          "id": "value-object-vocabulary",
+          "name": "Value object vocabulary",
+          "kind": "concrete",
+          "filePathTemplate": "Codewise.Model/{{ cw.pascal_case boundaryId }}/Enums/{{ cw.pascal_case componentId }}.cs",
+          "isIncomplete": false,
+          "requiresTemplate": false,
+          "placeholders": [
+            {
+              "id": "summary",
+              "name": "Enum summary",
+              "valueType": "text",
+              "many": false,
+              "fields": []
+            },
+            {
+              "id": "helper-summary",
+              "name": "Helper summary",
+              "valueType": "text",
+              "many": false,
+              "fields": []
+            },
+            {
+              "id": "namespace",
+              "name": "Target namespace",
+              "valueType": "text",
+              "many": false,
+              "fields": []
+            },
+            {
+              "id": "values",
+              "name": "Vocabulary values",
+              "valueType": "record",
+              "many": true,
+              "fields": [
+                {
+                  "id": "name",
+                  "valueType": "text",
+                  "required": true,
+                  "many": false,
+                  "fields": []
+                },
+                {
+                  "id": "wire",
+                  "valueType": "text",
+                  "required": true,
+                  "many": false,
+                  "fields": []
+                },
+                {
+                  "id": "aliases",
+                  "valueType": "text",
+                  "required": true,
+                  "many": true,
+                  "fields": []
+                },
+                {
+                  "id": "is-default",
+                  "valueType": "boolean",
+                  "required": true,
+                  "many": false,
+                  "fields": []
+                }
+              ]
+            }
+          ],
+          "components": []
+        },
+        {
+          "id": "domain-services",
+          "name": "Domain services",
+          "kind": "concrete",
+          "filePathTemplate": "Codewise.Model/{{ cw.pascal_case boundaryId }}/Services/{{ cw.pascal_case componentId }}.cs",
+          "isIncomplete": false,
+          "requiresTemplate": false,
+          "placeholders": [
+            {
+              "id": "summary",
+              "name": "Summary",
+              "valueType": "text",
+              "many": false,
+              "fields": []
+            },
+            {
+              "id": "operations",
+              "name": "Operations",
+              "valueType": "record",
+              "many": true,
+              "fields": [
+                {
+                  "id": "name",
+                  "valueType": "text",
+                  "required": true,
+                  "many": false,
+                  "fields": []
+                },
+                {
+                  "id": "description",
+                  "valueType": "text",
+                  "required": true,
+                  "many": false,
+                  "fields": []
+                },
+                {
+                  "id": "input",
+                  "valueType": "text",
+                  "required": true,
+                  "many": false,
+                  "fields": []
+                },
+                {
+                  "id": "result",
+                  "valueType": "text",
+                  "required": true,
+                  "many": false,
+                  "fields": []
+                },
+                {
+                  "id": "text",
+                  "valueType": "text",
+                  "required": true,
+                  "many": false,
+                  "fields": []
+                }
+              ]
+            },
+            {
+              "id": "rules",
+              "name": "Rules",
+              "valueType": "record",
+              "many": true,
+              "fields": [
+                {
+                  "id": "name",
+                  "valueType": "text",
+                  "required": true,
+                  "many": false,
+                  "fields": []
+                },
+                {
+                  "id": "description",
+                  "valueType": "text",
+                  "required": true,
+                  "many": false,
+                  "fields": []
+                },
+                {
+                  "id": "input",
+                  "valueType": "text",
+                  "required": true,
+                  "many": false,
+                  "fields": []
+                },
+                {
+                  "id": "text",
+                  "valueType": "text",
+                  "required": true,
+                  "many": false,
+                  "fields": []
+                }
+              ]
+            }
+          ],
+          "components": []
+        },
+        {
+          "id": "domain-vocabulary",
+          "name": "Domain vocabulary",
+          "kind": "concrete",
+          "filePathTemplate": "Codewise.Model/{{ cw.pascal_case boundaryId }}/Enums/{{ cw.pascal_case componentId }}.cs",
+          "isIncomplete": false,
+          "requiresTemplate": false,
+          "placeholders": [
+            {
+              "id": "summary",
+              "name": "Summary",
+              "valueType": "text",
+              "many": false,
+              "fields": []
+            },
+            {
+              "id": "values",
+              "name": "Values",
+              "valueType": "record",
+              "many": true,
+              "fields": [
+                {
+                  "id": "name",
+                  "valueType": "text",
+                  "required": true,
+                  "many": false,
+                  "fields": []
+                },
+                {
+                  "id": "wire",
+                  "valueType": "text",
+                  "required": true,
+                  "many": false,
+                  "fields": []
+                },
+                {
+                  "id": "aliases",
+                  "valueType": "text",
+                  "required": true,
+                  "many": true,
+                  "fields": []
+                },
+                {
+                  "id": "is-default",
+                  "valueType": "boolean",
+                  "required": true,
+                  "many": false,
+                  "fields": []
+                },
+                {
+                  "id": "description",
+                  "valueType": "text",
+                  "required": true,
+                  "many": false,
+                  "fields": []
+                }
+              ]
+            }
+          ],
+          "components": []
+        }
+      ]
+    },
+    {
+      "id": "application",
+      "name": "Application",
+      "kind": "regular",
+      "dependencies": [],
+      "componentTypes": [
+        {
+          "id": "use-case",
+          "name": "Use cases",
+          "kind": "concrete",
+          "filePathTemplate": "Codewise.Application/{{ cw.pascal_case boundaryId }}/Usecases/{{ cw.pascal_case componentId }}.cs",
+          "isIncomplete": false,
+          "requiresTemplate": false,
+          "placeholders": [
+            {
+              "id": "summary",
+              "name": "Summary",
+              "valueType": "text",
+              "many": false,
+              "fields": []
+            },
+            {
+              "id": "imports",
+              "name": "Imports",
+              "valueType": "text",
+              "many": true,
+              "fields": []
+            },
+            {
+              "id": "class-name",
+              "name": "Class name",
+              "valueType": "text",
+              "many": false,
+              "fields": []
+            },
+            {
+              "id": "request",
+              "name": "Request",
+              "valueType": "record",
+              "many": false,
+              "fields": [
+                {
+                  "id": "name",
+                  "valueType": "text",
+                  "required": true,
+                  "many": false,
+                  "fields": []
+                },
+                {
+                  "id": "fields",
+                  "valueType": "record",
+                  "required": true,
+                  "many": true,
+                  "fields": [
+                    {
+                      "id": "type",
+                      "valueType": "text",
+                      "required": true,
+                      "many": false,
+                      "fields": []
+                    },
+                    {
+                      "id": "name",
+                      "valueType": "text",
+                      "required": true,
+                      "many": false,
+                      "fields": []
+                    },
+                    {
+                      "id": "default",
+                      "valueType": "text",
+                      "required": false,
+                      "many": false,
+                      "fields": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "responses",
+              "name": "Responses",
+              "valueType": "record",
+              "many": true,
+              "fields": [
+                {
+                  "id": "name",
+                  "valueType": "text",
+                  "required": true,
+                  "many": false,
+                  "fields": []
+                },
+                {
+                  "id": "fields",
+                  "valueType": "record",
+                  "required": true,
+                  "many": true,
+                  "fields": [
+                    {
+                      "id": "type",
+                      "valueType": "text",
+                      "required": true,
+                      "many": false,
+                      "fields": []
+                    },
+                    {
+                      "id": "name",
+                      "valueType": "text",
+                      "required": true,
+                      "many": false,
+                      "fields": []
+                    },
+                    {
+                      "id": "default",
+                      "valueType": "text",
+                      "required": false,
+                      "many": false,
+                      "fields": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "ports",
+              "name": "Ports",
+              "valueType": "record",
+              "many": true,
+              "fields": [
+                {
+                  "id": "type",
+                  "valueType": "text",
+                  "required": true,
+                  "many": false,
+                  "fields": []
+                },
+                {
+                  "id": "name",
+                  "valueType": "text",
+                  "required": true,
+                  "many": false,
+                  "fields": []
+                }
+              ]
+            },
+            {
+              "id": "returns",
+              "name": "Returns",
+              "valueType": "text",
+              "many": false,
+              "fields": []
+            },
+            {
+              "id": "body",
+              "name": "Body",
+              "valueType": "text",
+              "many": false,
+              "fields": []
+            },
+            {
+              "id": "members",
+              "name": "Members",
+              "valueType": "text",
+              "many": false,
+              "fields": []
+            }
+          ],
+          "components": []
+        },
+        {
+          "id": "contract",
+          "name": "Contracts",
+          "kind": "concrete",
+          "filePathTemplate": "Codewise.Application/{{ cw.pascal_case boundaryId }}/Contracts/{{ cw.pascal_case componentId }}.cs",
+          "isIncomplete": false,
+          "requiresTemplate": false,
+          "placeholders": [
+            {
+              "id": "summary",
+              "name": "Summary",
+              "valueType": "text",
+              "many": false,
+              "fields": []
+            },
+            {
+              "id": "imports",
+              "name": "Imports",
+              "valueType": "text",
+              "many": true,
+              "fields": []
+            },
+            {
+              "id": "name",
+              "name": "Name",
+              "valueType": "text",
+              "many": false,
+              "fields": []
+            },
+            {
+              "id": "fields",
+              "name": "Fields",
+              "valueType": "record",
+              "many": true,
+              "fields": [
+                {
+                  "id": "name",
+                  "valueType": "text",
+                  "required": true,
+                  "many": false,
+                  "fields": []
+                },
+                {
+                  "id": "type",
+                  "valueType": "text",
+                  "required": true,
+                  "many": false,
+                  "fields": []
+                },
+                {
+                  "id": "many",
+                  "valueType": "boolean",
+                  "required": true,
+                  "many": false,
+                  "fields": []
+                },
+                {
+                  "id": "meaning",
+                  "valueType": "text",
+                  "required": true,
+                  "many": false,
+                  "fields": []
+                },
+                {
+                  "id": "value",
+                  "valueType": "text",
+                  "required": false,
+                  "many": false,
+                  "fields": []
+                }
+              ]
+            },
+            {
+              "id": "mapper",
+              "name": "Mapper",
+              "valueType": "record",
+              "many": false,
+              "fields": [
+                {
+                  "id": "name",
+                  "valueType": "text",
+                  "required": true,
+                  "many": false,
+                  "fields": []
+                },
+                {
+                  "id": "source",
+                  "valueType": "text",
+                  "required": true,
+                  "many": false,
+                  "fields": []
+                },
+                {
+                  "id": "result",
+                  "valueType": "text",
+                  "required": true,
+                  "many": false,
+                  "fields": []
+                },
+                {
+                  "id": "fields",
+                  "valueType": "record",
+                  "required": true,
+                  "many": true,
+                  "fields": [
+                    {
+                      "id": "target",
+                      "valueType": "text",
+                      "required": true,
+                      "many": false,
+                      "fields": []
+                    },
+                    {
+                      "id": "source",
+                      "valueType": "text",
+                      "required": true,
+                      "many": false,
+                      "fields": []
+                    },
+                    {
+                      "id": "convert",
+                      "valueType": "text",
+                      "required": false,
+                      "many": false,
+                      "fields": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "shape",
+              "name": "Shape",
+              "valueType": "text",
+              "many": false,
+              "fields": []
+            }
+          ],
+          "components": []
+        }
+      ]
+    },
+    {
+      "id": "infrastructure",
+      "name": "Infrastructure",
+      "kind": "regular",
+      "dependencies": [
+        "application"
+      ],
+      "componentTypes": [
+        {
+          "id": "file-adapters",
+          "name": "Filesystem adapters",
+          "kind": "concrete",
+          "filePathTemplate": "Codewise.Infrastructure/{{ cw.pascal_case boundaryId }}/{{ cw.pascal_case componentId }}.cs",
+          "isIncomplete": false,
+          "requiresTemplate": false,
+          "placeholders": [],
+          "components": []
+        },
+        {
+          "id": "model-adapters",
+          "name": "Architecture persistence adapters",
+          "kind": "concrete",
+          "filePathTemplate": "Codewise.Infrastructure/{{ cw.pascal_case boundaryId }}/Json/{{ cw.pascal_case componentId }}.cs",
+          "isIncomplete": false,
+          "requiresTemplate": false,
+          "placeholders": [],
+          "components": []
+        },
+        {
+          "id": "format-adapters",
+          "name": "Value format adapters",
+          "kind": "concrete",
+          "filePathTemplate": "Codewise.Infrastructure/{{ cw.pascal_case boundaryId }}/{{ cw.pascal_case componentId }}.cs",
+          "isIncomplete": false,
+          "requiresTemplate": false,
+          "placeholders": [
+            {
+              "id": "summary",
+              "name": "Summary",
+              "valueType": "text",
+              "many": false,
+              "fields": []
+            },
+            {
+              "id": "format",
+              "name": "Format name",
+              "valueType": "text",
+              "many": false,
+              "fields": []
+            },
+            {
+              "id": "operations",
+              "name": "Operations",
+              "valueType": "record",
+              "many": true,
+              "fields": [
+                {
+                  "id": "name",
+                  "valueType": "text",
+                  "required": true,
+                  "many": false,
+                  "fields": []
+                },
+                {
+                  "id": "description",
+                  "valueType": "text",
+                  "required": true,
+                  "many": false,
+                  "fields": []
+                },
+                {
+                  "id": "request",
+                  "valueType": "text",
+                  "required": true,
+                  "many": false,
+                  "fields": []
+                },
+                {
+                  "id": "result",
+                  "valueType": "text",
+                  "required": true,
+                  "many": false,
+                  "fields": []
+                },
+                {
+                  "id": "text",
+                  "valueType": "text",
+                  "required": true,
+                  "many": false,
+                  "fields": []
+                }
+              ]
+            }
+          ],
+          "components": []
+        }
+      ]
+    },
+    {
+      "id": "cli",
+      "name": "CLI",
+      "kind": "top",
+      "dependencies": [],
+      "componentTypes": [
+        {
+          "id": "command-entry",
+          "name": "Command entry points",
+          "kind": "concrete",
+          "filePathTemplate": "Codewise.Cli/{{ cw.pascal_case componentId }}.cs",
+          "isIncomplete": false,
+          "requiresTemplate": false,
+          "placeholders": [],
+          "components": []
+        },
+        {
+          "id": "workspace-setup",
+          "name": "Workspace initialization",
+          "kind": "concrete",
+          "filePathTemplate": "Codewise.Cli/{{ cw.pascal_case componentId }}.cs",
+          "isIncomplete": false,
+          "requiresTemplate": false,
+          "placeholders": [],
+          "components": []
+        },
+        {
+          "id": "http-host",
+          "name": "HTTP host composition",
+          "kind": "concrete",
+          "filePathTemplate": "Codewise.Cli/{{ cw.pascal_case componentId }}.cs",
+          "isIncomplete": false,
+          "requiresTemplate": false,
+          "placeholders": [],
+          "components": []
+        },
+        {
+          "id": "mcp-entry",
+          "name": "MCP server entry point",
+          "kind": "concrete",
+          "filePathTemplate": "Codewise.Cli/Mcp/{{ cw.pascal_case componentId }}.cs",
+          "isIncomplete": false,
+          "requiresTemplate": false,
+          "placeholders": [],
+          "components": []
+        },
+        {
+          "id": "mcp-tools",
+          "name": "MCP tools",
+          "kind": "concrete",
+          "filePathTemplate": "Codewise.Cli/Mcp/{{ cw.pascal_case componentId }}.cs",
+          "isIncomplete": false,
+          "requiresTemplate": false,
+          "placeholders": [],
+          "components": []
+        }
+      ]
+    }
+  ],
+  "capabilityTypes": [
+    {
+      "id": "backend-services",
+      "name": "Backend services",
+      "slots": [
+        {
+          "id": "component-workflow",
+          "optional": false,
+          "componentTypeId": "backend/application/use-case"
+        },
+        {
+          "id": "architecture-queries",
+          "optional": false,
+          "componentTypeId": "backend/application/use-case"
+        },
+        {
+          "id": "persistence",
+          "optional": false,
+          "componentTypeId": "backend/infrastructure/model-adapters"
+        },
+        {
+          "id": "workspace-host",
+          "optional": false,
+          "componentTypeId": "backend/cli/http-host"
+        },
+        {
+          "id": "mcp-host",
+          "optional": false,
+          "componentTypeId": "backend/cli/mcp-entry"
+        }
+      ],
+      "capabilities": []
+    }
+  ]
+}

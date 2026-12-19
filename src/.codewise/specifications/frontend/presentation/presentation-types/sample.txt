@@ -1,0 +1,36 @@
+/**
+ * SAMPLE — component type: presentation/presentationTypes (Presentation types)
+ * Target path: Codewise.Ui/src/{{ boundaryId }}/presentation/types/{{ componentId }}.ts
+ *
+ * Type-only file for the presentation layer: interfaces + typed constants that
+ * depend on presentation constants (e.g. ROUTES). No runtime logic.
+ */
+import type { LucideIcon } from "lucide-react";
+import { Boxes, LayoutDashboard } from "lucide-react";
+
+import { ROUTES } from "../constants/ROUTES";
+
+export interface NavigationItem {
+  id: string;
+  label: string;
+  to: string;
+  icon: LucideIcon;
+  phase: number;
+}
+
+export const NAVIGATION_ITEMS: NavigationItem[] = [
+  {
+    id: "overview",
+    label: "Overview",
+    to: ROUTES.OVERVIEW,
+    icon: LayoutDashboard,
+    phase: 1,
+  },
+  {
+    id: "architecture",
+    label: "Architecture",
+    to: ROUTES.ARCHITECTURE,
+    icon: Boxes,
+    phase: 2,
+  },
+];

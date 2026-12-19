@@ -1,0 +1,89 @@
+{
+  "id": "components",
+  "value": [
+    {
+      "name": {
+        "id": "name",
+        "value": "Id"
+      },
+      "type": {
+        "id": "type",
+        "value": "string"
+      },
+      "declaration-suffix": {
+        "id": "declaration-suffix",
+        "value": " { get; }"
+      }
+    },
+    {
+      "name": {
+        "id": "name",
+        "value": "Name"
+      },
+      "type": {
+        "id": "type",
+        "value": "string?"
+      },
+      "declaration-suffix": {
+        "id": "declaration-suffix",
+        "value": " { get; }"
+      }
+    },
+    {
+      "name": {
+        "id": "name",
+        "value": "Kind"
+      },
+      "type": {
+        "id": "type",
+        "value": "PlaceholderValueKind"
+      },
+      "declaration-suffix": {
+        "id": "declaration-suffix",
+        "value": " { get; }"
+      }
+    },
+    {
+      "name": {
+        "id": "name",
+        "value": "Required"
+      },
+      "type": {
+        "id": "type",
+        "value": "bool"
+      },
+      "declaration-suffix": {
+        "id": "declaration-suffix",
+        "value": " { get; }"
+      }
+    },
+    {
+      "name": {
+        "id": "name",
+        "value": "Many"
+      },
+      "type": {
+        "id": "type",
+        "value": "bool"
+      },
+      "declaration-suffix": {
+        "id": "declaration-suffix",
+        "value": " { get; }"
+      }
+    },
+    {
+      "name": {
+        "id": "name",
+        "value": "Fields"
+      },
+      "type": {
+        "id": "type",
+        "value": "IReadOnlyList<PlaceholderField>"
+      },
+      "declaration-suffix": {
+        "id": "declaration-suffix",
+        "value": " { get; }"
+      }
+    }
+  ]
+}

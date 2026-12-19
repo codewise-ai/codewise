@@ -1,0 +1,19 @@
+/**
+ * SAMPLE — component type: presentation/presentationConstants (Presentation constants)
+ * Target path: Codewise.Ui/src/{{ boundaryId }}/presentation/constants/{{ componentId }}.ts
+ *
+ * One `as const` object; no functions, no derived state and no imports from
+ * stores. Consumers read the values directly.
+ */
+export const ROUTES = {
+  OVERVIEW: "/",
+  PRODUCT: "/product",
+  ARCHITECTURE: "/architecture",
+  DEVELOPMENT: "/development",
+  WORKSPACE: {
+    ROOT: "/workspace",
+    FILES: "/workspace/files",
+    VERIFY: "/workspace/verify",
+  },
+  ASSETS: "/assets",
+} as const;

@@ -1,0 +1,131 @@
+{
+  "id": "behaviors",
+  "value": [
+    {
+      "kind": {
+        "id": "kind",
+        "value": "query"
+      },
+      "name": {
+        "id": "name",
+        "value": "FindSlot"
+      },
+      "description": {
+        "id": "description",
+        "value": ""
+      },
+      "text": {
+        "id": "text",
+        "value": "    public CapabilitySlot FindSlot(string slotId) =>\n        _slots.SingleOrDefault(item => item.Id == slotId)\n        ?? throw new KeyNotFoundException(\n            $\"Slot '{slotId}' was not found in capability type '{Id}'.\");\n\n"
+      }
+    },
+    {
+      "kind": {
+        "id": "kind",
+        "value": "query"
+      },
+      "name": {
+        "id": "name",
+        "value": "FindCapability"
+      },
+      "description": {
+        "id": "description",
+        "value": ""
+      },
+      "text": {
+        "id": "text",
+        "value": "    public Capability? FindCapability(string capabilityId) =>\n        _capabilities.SingleOrDefault(item => item.Id == capabilityId);\n\n"
+      }
+    },
+    {
+      "kind": {
+        "id": "kind",
+        "value": "operation"
+      },
+      "name": {
+        "id": "name",
+        "value": "WriteCapability"
+      },
+      "description": {
+        "id": "description",
+        "value": ""
+      },
+      "text": {
+        "id": "text",
+        "value": "    internal bool WriteCapability(\n        Module module,\n        string capabilityId,\n        string name,\n        string slotId,\n        string componentId)\n    {\n        var slot = FindSlot(slotId);\n        var (_, componentTypeUri) = module.FindComponentWithType(componentId);\n        if (slot.ComponentTypeId is null || slot.ComponentTypeId != componentTypeUri.ToString())\n        {\n            throw new InvalidOperationException(\n                $\"Slot '{slotId}' requires a component of type '{RequiredTypeId(slot.ComponentTypeId)}', \"\n                + $\"but component '{componentId}' is of type '{componentTypeUri.ComponentTypeId}'.\");\n        }\n\n        var capability = FindCapability(capabilityId);\n        if (capability is null)\n        {\n            AddCapability(new Capability(capabilityId, name, componentId, slotId));\n            return true;\n        }\n\n        capability.Update(name, componentId, slotId);\n        return false;\n    }\n\n"
+      }
+    },
+    {
+      "kind": {
+        "id": "kind",
+        "value": "rule"
+      },
+      "name": {
+        "id": "name",
+        "value": "Validate"
+      },
+      "description": {
+        "id": "description",
+        "value": ""
+      },
+      "text": {
+        "id": "text",
+        "value": "    internal void Validate(Module module)\n    {\n        var slots = _slots.ToDictionary(slot => slot.Id, StringComparer.Ordinal);\n        foreach (var capability in _capabilities)\n        {\n            if (!slots.TryGetValue(capability.SlotId, out var slot))\n            {\n                throw new InvalidOperationException(\n                    $\"Capability '{capability.Id}' references a slot outside its CapabilityType.\");\n            }\n\n            var (_, componentTypeUri) = module.FindComponentWithType(capability.ComponentId);\n            if (!string.Equals(slot.ComponentTypeId, componentTypeUri.ToString(), StringComparison.Ordinal))\n            {\n                throw new InvalidOperationException(\n                    $\"Slot '{slot.Id}' requires a component of type '{RequiredTypeId(slot.ComponentTypeId)}', \"\n                    + $\"but component '{capability.ComponentId}' is of type '{componentTypeUri.ComponentTypeId}'.\");\n            }\n        }\n    }\n\n"
+      }
+    },
+    {
+      "kind": {
+        "id": "kind",
+        "value": "operation"
+      },
+      "name": {
+        "id": "name",
+        "value": "AddSlot"
+      },
+      "description": {
+        "id": "description",
+        "value": ""
+      },
+      "text": {
+        "id": "text",
+        "value": "    internal void AddSlot(CapabilitySlot slot) => _slots.Add(slot);\n\n"
+      }
+    },
+    {
+      "kind": {
+        "id": "kind",
+        "value": "operation"
+      },
+      "name": {
+        "id": "name",
+        "value": "AddCapability"
+      },
+      "description": {
+        "id": "description",
+        "value": ""
+      },
+      "text": {
+        "id": "text",
+        "value": "    internal void AddCapability(Capability capability) => _capabilities.Add(capability);\n\n"
+      }
+    },
+    {
+      "kind": {
+        "id": "kind",
+        "value": "operation"
+      },
+      "name": {
+        "id": "name",
+        "value": "RequiredTypeId"
+      },
+      "description": {
+        "id": "description",
+        "value": ""
+      },
+      "text": {
+        "id": "text",
+        "value": "    private static string RequiredTypeId(string? componentTypeId) =>\n        ComponentTypeUri.TryParse(componentTypeId, out var componentTypeUri)\n            ? componentTypeUri!.ComponentTypeId\n            : \"unknown\";\n"
+      }
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+/**
+ * SAMPLE — component type: infrastructure/httpAdapters (HTTP adapters)
+ * Target path: Codewise.Ui/src/{{ boundaryId }}/infrastructure/http-apis/http{{ Pascal componentId }}Apis.ts
+ *
+ * Implements the application port using only the shared HttpClient. URL building
+ * stays in API_ENDPOINTS; transport errors are normalized by HttpClient.
+ */
+import type { HttpClient } from "@/shared/infrastructure/http/httpClient";
+import type { MyThingApis } from "../../application/abstractions/api/my-thing-apis";
+import type { MyThingDto } from "../../application/model/dtos/my-thing";
+import type { UpdateMyThingRequest } from "../../application/model/vms/my-thing";
+import { API_ENDPOINTS } from "../constants/API_ENDPOINTS";
+
+export class HttpMyThingApis implements MyThingApis {
+  constructor(private readonly httpClient: HttpClient) {}
+
+  listMyThings(ownerId: string): Promise<MyThingDto[]> {
+    return this.httpClient.get<MyThingDto[]>(
+      API_ENDPOINTS.myThings(ownerId),
+    );
+  }
+
+  async getMyThing(ownerId: string, id: string): Promise<MyThingDto | null> {
+    try {
+      return await this.httpClient.get<MyThingDto>(
+        API_ENDPOINTS.myThing(ownerId, id),
+      );
+    } catch {
+      // The port treats a missing item as null, not as a UI error.
+      return null;
+    }
+  }
+
+  saveMyThing(
+    ownerId: string,
+    id: string,
+    input: UpdateMyThingRequest,
+  ): Promise<MyThingDto> {
+    return this.httpClient.put<MyThingDto>(
+      API_ENDPOINTS.myThing(ownerId, id),
+      input,
+    );
+  }
+
+  async deleteMyThing(ownerId: string, id: string): Promise<void> {
+    await this.httpClient.delete<void>(API_ENDPOINTS.myThing(ownerId, id));
+  }
+}

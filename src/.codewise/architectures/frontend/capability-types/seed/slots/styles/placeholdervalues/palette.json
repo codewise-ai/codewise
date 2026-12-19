@@ -1,0 +1,1041 @@
+{
+  "id": "palette",
+  "value": [
+    {
+      "theme": {
+        "id": "theme",
+        "value": "dark"
+      },
+      "role": {
+        "id": "role",
+        "value": "color-base-100"
+      },
+      "value": {
+        "id": "value",
+        "value": "#161b26"
+      }
+    },
+    {
+      "theme": {
+        "id": "theme",
+        "value": "dark"
+      },
+      "role": {
+        "id": "role",
+        "value": "color-base-200"
+      },
+      "value": {
+        "id": "value",
+        "value": "#0b0e15"
+      }
+    },
+    {
+      "theme": {
+        "id": "theme",
+        "value": "dark"
+      },
+      "role": {
+        "id": "role",
+        "value": "color-base-300"
+      },
+      "value": {
+        "id": "value",
+        "value": "#1c2230"
+      }
+    },
+    {
+      "theme": {
+        "id": "theme",
+        "value": "dark"
+      },
+      "role": {
+        "id": "role",
+        "value": "color-base-content"
+      },
+      "value": {
+        "id": "value",
+        "value": "#eef0f5"
+      }
+    },
+    {
+      "theme": {
+        "id": "theme",
+        "value": "dark"
+      },
+      "role": {
+        "id": "role",
+        "value": "color-primary"
+      },
+      "value": {
+        "id": "value",
+        "value": "#a6f07b"
+      }
+    },
+    {
+      "theme": {
+        "id": "theme",
+        "value": "dark"
+      },
+      "role": {
+        "id": "role",
+        "value": "color-primary-content"
+      },
+      "value": {
+        "id": "value",
+        "value": "#111522"
+      }
+    },
+    {
+      "theme": {
+        "id": "theme",
+        "value": "dark"
+      },
+      "role": {
+        "id": "role",
+        "value": "color-secondary"
+      },
+      "value": {
+        "id": "value",
+        "value": "#a99cff"
+      }
+    },
+    {
+      "theme": {
+        "id": "theme",
+        "value": "dark"
+      },
+      "role": {
+        "id": "role",
+        "value": "color-secondary-content"
+      },
+      "value": {
+        "id": "value",
+        "value": "#111522"
+      }
+    },
+    {
+      "theme": {
+        "id": "theme",
+        "value": "dark"
+      },
+      "role": {
+        "id": "role",
+        "value": "color-accent"
+      },
+      "value": {
+        "id": "value",
+        "value": "#f0c184"
+      }
+    },
+    {
+      "theme": {
+        "id": "theme",
+        "value": "dark"
+      },
+      "role": {
+        "id": "role",
+        "value": "color-accent-content"
+      },
+      "value": {
+        "id": "value",
+        "value": "#111522"
+      }
+    },
+    {
+      "theme": {
+        "id": "theme",
+        "value": "dark"
+      },
+      "role": {
+        "id": "role",
+        "value": "color-neutral"
+      },
+      "value": {
+        "id": "value",
+        "value": "#232a38"
+      }
+    },
+    {
+      "theme": {
+        "id": "theme",
+        "value": "dark"
+      },
+      "role": {
+        "id": "role",
+        "value": "color-neutral-content"
+      },
+      "value": {
+        "id": "value",
+        "value": "#eef0f5"
+      }
+    },
+    {
+      "theme": {
+        "id": "theme",
+        "value": "dark"
+      },
+      "role": {
+        "id": "role",
+        "value": "color-info"
+      },
+      "value": {
+        "id": "value",
+        "value": "#a99cff"
+      }
+    },
+    {
+      "theme": {
+        "id": "theme",
+        "value": "dark"
+      },
+      "role": {
+        "id": "role",
+        "value": "color-info-content"
+      },
+      "value": {
+        "id": "value",
+        "value": "#111522"
+      }
+    },
+    {
+      "theme": {
+        "id": "theme",
+        "value": "dark"
+      },
+      "role": {
+        "id": "role",
+        "value": "color-success"
+      },
+      "value": {
+        "id": "value",
+        "value": "#a6f07b"
+      }
+    },
+    {
+      "theme": {
+        "id": "theme",
+        "value": "dark"
+      },
+      "role": {
+        "id": "role",
+        "value": "color-success-content"
+      },
+      "value": {
+        "id": "value",
+        "value": "#111522"
+      }
+    },
+    {
+      "theme": {
+        "id": "theme",
+        "value": "dark"
+      },
+      "role": {
+        "id": "role",
+        "value": "color-warning"
+      },
+      "value": {
+        "id": "value",
+        "value": "#f0c184"
+      }
+    },
+    {
+      "theme": {
+        "id": "theme",
+        "value": "dark"
+      },
+      "role": {
+        "id": "role",
+        "value": "color-warning-content"
+      },
+      "value": {
+        "id": "value",
+        "value": "#111522"
+      }
+    },
+    {
+      "theme": {
+        "id": "theme",
+        "value": "dark"
+      },
+      "role": {
+        "id": "role",
+        "value": "color-error"
+      },
+      "value": {
+        "id": "value",
+        "value": "#ff7a7a"
+      }
+    },
+    {
+      "theme": {
+        "id": "theme",
+        "value": "dark"
+      },
+      "role": {
+        "id": "role",
+        "value": "color-error-content"
+      },
+      "value": {
+        "id": "value",
+        "value": "#111522"
+      }
+    },
+    {
+      "theme": {
+        "id": "theme",
+        "value": "light"
+      },
+      "role": {
+        "id": "role",
+        "value": "color-base-100"
+      },
+      "value": {
+        "id": "value",
+        "value": "#ffffff"
+      }
+    },
+    {
+      "theme": {
+        "id": "theme",
+        "value": "light"
+      },
+      "role": {
+        "id": "role",
+        "value": "color-base-200"
+      },
+      "value": {
+        "id": "value",
+        "value": "#f3f5f2"
+      }
+    },
+    {
+      "theme": {
+        "id": "theme",
+        "value": "light"
+      },
+      "role": {
+        "id": "role",
+        "value": "color-base-300"
+      },
+      "value": {
+        "id": "value",
+        "value": "#e9ede8"
+      }
+    },
+    {
+      "theme": {
+        "id": "theme",
+        "value": "light"
+      },
+      "role": {
+        "id": "role",
+        "value": "color-base-content"
+      },
+      "value": {
+        "id": "value",
+        "value": "#111522"
+      }
+    },
+    {
+      "theme": {
+        "id": "theme",
+        "value": "light"
+      },
+      "role": {
+        "id": "role",
+        "value": "color-primary"
+      },
+      "value": {
+        "id": "value",
+        "value": "#4f9b2f"
+      }
+    },
+    {
+      "theme": {
+        "id": "theme",
+        "value": "light"
+      },
+      "role": {
+        "id": "role",
+        "value": "color-primary-content"
+      },
+      "value": {
+        "id": "value",
+        "value": "#ffffff"
+      }
+    },
+    {
+      "theme": {
+        "id": "theme",
+        "value": "light"
+      },
+      "role": {
+        "id": "role",
+        "value": "color-secondary"
+      },
+      "value": {
+        "id": "value",
+        "value": "#6b5bd2"
+      }
+    },
+    {
+      "theme": {
+        "id": "theme",
+        "value": "light"
+      },
+      "role": {
+        "id": "role",
+        "value": "color-secondary-content"
+      },
+      "value": {
+        "id": "value",
+        "value": "#ffffff"
+      }
+    },
+    {
+      "theme": {
+        "id": "theme",
+        "value": "light"
+      },
+      "role": {
+        "id": "role",
+        "value": "color-accent"
+      },
+      "value": {
+        "id": "value",
+        "value": "#a86a12"
+      }
+    },
+    {
+      "theme": {
+        "id": "theme",
+        "value": "light"
+      },
+      "role": {
+        "id": "role",
+        "value": "color-accent-content"
+      },
+      "value": {
+        "id": "value",
+        "value": "#ffffff"
+      }
+    },
+    {
+      "theme": {
+        "id": "theme",
+        "value": "light"
+      },
+      "role": {
+        "id": "role",
+        "value": "color-neutral"
+      },
+      "value": {
+        "id": "value",
+        "value": "#e4e8e2"
+      }
+    },
+    {
+      "theme": {
+        "id": "theme",
+        "value": "light"
+      },
+      "role": {
+        "id": "role",
+        "value": "color-neutral-content"
+      },
+      "value": {
+        "id": "value",
+        "value": "#111522"
+      }
+    },
+    {
+      "theme": {
+        "id": "theme",
+        "value": "light"
+      },
+      "role": {
+        "id": "role",
+        "value": "color-info"
+      },
+      "value": {
+        "id": "value",
+        "value": "#4c6fd6"
+      }
+    },
+    {
+      "theme": {
+        "id": "theme",
+        "value": "light"
+      },
+      "role": {
+        "id": "role",
+        "value": "color-info-content"
+      },
+      "value": {
+        "id": "value",
+        "value": "#ffffff"
+      }
+    },
+    {
+      "theme": {
+        "id": "theme",
+        "value": "light"
+      },
+      "role": {
+        "id": "role",
+        "value": "color-success"
+      },
+      "value": {
+        "id": "value",
+        "value": "#3f8a24"
+      }
+    },
+    {
+      "theme": {
+        "id": "theme",
+        "value": "light"
+      },
+      "role": {
+        "id": "role",
+        "value": "color-success-content"
+      },
+      "value": {
+        "id": "value",
+        "value": "#ffffff"
+      }
+    },
+    {
+      "theme": {
+        "id": "theme",
+        "value": "light"
+      },
+      "role": {
+        "id": "role",
+        "value": "color-warning"
+      },
+      "value": {
+        "id": "value",
+        "value": "#a86a12"
+      }
+    },
+    {
+      "theme": {
+        "id": "theme",
+        "value": "light"
+      },
+      "role": {
+        "id": "role",
+        "value": "color-warning-content"
+      },
+      "value": {
+        "id": "value",
+        "value": "#ffffff"
+      }
+    },
+    {
+      "theme": {
+        "id": "theme",
+        "value": "light"
+      },
+      "role": {
+        "id": "role",
+        "value": "color-error"
+      },
+      "value": {
+        "id": "value",
+        "value": "#c23838"
+      }
+    },
+    {
+      "theme": {
+        "id": "theme",
+        "value": "light"
+      },
+      "role": {
+        "id": "role",
+        "value": "color-error-content"
+      },
+      "value": {
+        "id": "value",
+        "value": "#ffffff"
+      }
+    },
+    {
+      "theme": {
+        "id": "theme",
+        "value": "dark"
+      },
+      "role": {
+        "id": "role",
+        "value": "cw-bg"
+      },
+      "value": {
+        "id": "value",
+        "value": "#0b0e15"
+      }
+    },
+    {
+      "theme": {
+        "id": "theme",
+        "value": "dark"
+      },
+      "role": {
+        "id": "role",
+        "value": "cw-bg-2"
+      },
+      "value": {
+        "id": "value",
+        "value": "#0f131c"
+      }
+    },
+    {
+      "theme": {
+        "id": "theme",
+        "value": "dark"
+      },
+      "role": {
+        "id": "role",
+        "value": "cw-panel"
+      },
+      "value": {
+        "id": "value",
+        "value": "#161b26"
+      }
+    },
+    {
+      "theme": {
+        "id": "theme",
+        "value": "dark"
+      },
+      "role": {
+        "id": "role",
+        "value": "cw-panel-2"
+      },
+      "value": {
+        "id": "value",
+        "value": "#1c2230"
+      }
+    },
+    {
+      "theme": {
+        "id": "theme",
+        "value": "dark"
+      },
+      "role": {
+        "id": "role",
+        "value": "cw-line"
+      },
+      "value": {
+        "id": "value",
+        "value": "rgba(255, 255, 255, 0.08)"
+      }
+    },
+    {
+      "theme": {
+        "id": "theme",
+        "value": "dark"
+      },
+      "role": {
+        "id": "role",
+        "value": "cw-line-2"
+      },
+      "value": {
+        "id": "value",
+        "value": "rgba(255, 255, 255, 0.05)"
+      }
+    },
+    {
+      "theme": {
+        "id": "theme",
+        "value": "dark"
+      },
+      "role": {
+        "id": "role",
+        "value": "cw-text"
+      },
+      "value": {
+        "id": "value",
+        "value": "#eef0f5"
+      }
+    },
+    {
+      "theme": {
+        "id": "theme",
+        "value": "dark"
+      },
+      "role": {
+        "id": "role",
+        "value": "cw-muted"
+      },
+      "value": {
+        "id": "value",
+        "value": "#8b93a7"
+      }
+    },
+    {
+      "theme": {
+        "id": "theme",
+        "value": "dark"
+      },
+      "role": {
+        "id": "role",
+        "value": "cw-dim"
+      },
+      "value": {
+        "id": "value",
+        "value": "#6f7789"
+      }
+    },
+    {
+      "theme": {
+        "id": "theme",
+        "value": "dark"
+      },
+      "role": {
+        "id": "role",
+        "value": "cw-accent"
+      },
+      "value": {
+        "id": "value",
+        "value": "#a6f07b"
+      }
+    },
+    {
+      "theme": {
+        "id": "theme",
+        "value": "dark"
+      },
+      "role": {
+        "id": "role",
+        "value": "cw-accent-ink"
+      },
+      "value": {
+        "id": "value",
+        "value": "#111522"
+      }
+    },
+    {
+      "theme": {
+        "id": "theme",
+        "value": "dark"
+      },
+      "role": {
+        "id": "role",
+        "value": "cw-accent-soft"
+      },
+      "value": {
+        "id": "value",
+        "value": "rgba(166, 240, 123, 0.1)"
+      }
+    },
+    {
+      "theme": {
+        "id": "theme",
+        "value": "dark"
+      },
+      "role": {
+        "id": "role",
+        "value": "cw-violet"
+      },
+      "value": {
+        "id": "value",
+        "value": "#a99cff"
+      }
+    },
+    {
+      "theme": {
+        "id": "theme",
+        "value": "dark"
+      },
+      "role": {
+        "id": "role",
+        "value": "cw-amber"
+      },
+      "value": {
+        "id": "value",
+        "value": "#f0c184"
+      }
+    },
+    {
+      "theme": {
+        "id": "theme",
+        "value": "dark"
+      },
+      "role": {
+        "id": "role",
+        "value": "cw-soft"
+      },
+      "value": {
+        "id": "value",
+        "value": "rgba(255, 255, 255, 0.025)"
+      }
+    },
+    {
+      "theme": {
+        "id": "theme",
+        "value": "dark"
+      },
+      "role": {
+        "id": "role",
+        "value": "cw-soft-2"
+      },
+      "value": {
+        "id": "value",
+        "value": "rgba(255, 255, 255, 0.06)"
+      }
+    },
+    {
+      "theme": {
+        "id": "theme",
+        "value": "dark"
+      },
+      "role": {
+        "id": "role",
+        "value": "cw-danger"
+      },
+      "value": {
+        "id": "value",
+        "value": "#ff7a7a"
+      }
+    },
+    {
+      "theme": {
+        "id": "theme",
+        "value": "light"
+      },
+      "role": {
+        "id": "role",
+        "value": "cw-bg"
+      },
+      "value": {
+        "id": "value",
+        "value": "#f3f5f2"
+      }
+    },
+    {
+      "theme": {
+        "id": "theme",
+        "value": "light"
+      },
+      "role": {
+        "id": "role",
+        "value": "cw-bg-2"
+      },
+      "value": {
+        "id": "value",
+        "value": "#fbfcfa"
+      }
+    },
+    {
+      "theme": {
+        "id": "theme",
+        "value": "light"
+      },
+      "role": {
+        "id": "role",
+        "value": "cw-panel"
+      },
+      "value": {
+        "id": "value",
+        "value": "#ffffff"
+      }
+    },
+    {
+      "theme": {
+        "id": "theme",
+        "value": "light"
+      },
+      "role": {
+        "id": "role",
+        "value": "cw-panel-2"
+      },
+      "value": {
+        "id": "value",
+        "value": "#eef2ec"
+      }
+    },
+    {
+      "theme": {
+        "id": "theme",
+        "value": "light"
+      },
+      "role": {
+        "id": "role",
+        "value": "cw-line"
+      },
+      "value": {
+        "id": "value",
+        "value": "rgba(17, 21, 34, 0.1)"
+      }
+    },
+    {
+      "theme": {
+        "id": "theme",
+        "value": "light"
+      },
+      "role": {
+        "id": "role",
+        "value": "cw-line-2"
+      },
+      "value": {
+        "id": "value",
+        "value": "rgba(17, 21, 34, 0.06)"
+      }
+    },
+    {
+      "theme": {
+        "id": "theme",
+        "value": "light"
+      },
+      "role": {
+        "id": "role",
+        "value": "cw-text"
+      },
+      "value": {
+        "id": "value",
+        "value": "#111522"
+      }
+    },
+    {
+      "theme": {
+        "id": "theme",
+        "value": "light"
+      },
+      "role": {
+        "id": "role",
+        "value": "cw-muted"
+      },
+      "value": {
+        "id": "value",
+        "value": "#5f6878"
+      }
+    },
+    {
+      "theme": {
+        "id": "theme",
+        "value": "light"
+      },
+      "role": {
+        "id": "role",
+        "value": "cw-dim"
+      },
+      "value": {
+        "id": "value",
+        "value": "#7a8496"
+      }
+    },
+    {
+      "theme": {
+        "id": "theme",
+        "value": "light"
+      },
+      "role": {
+        "id": "role",
+        "value": "cw-accent"
+      },
+      "value": {
+        "id": "value",
+        "value": "#4f9b2f"
+      }
+    },
+    {
+      "theme": {
+        "id": "theme",
+        "value": "light"
+      },
+      "role": {
+        "id": "role",
+        "value": "cw-accent-ink"
+      },
+      "value": {
+        "id": "value",
+        "value": "#ffffff"
+      }
+    },
+    {
+      "theme": {
+        "id": "theme",
+        "value": "light"
+      },
+      "role": {
+        "id": "role",
+        "value": "cw-accent-soft"
+      },
+      "value": {
+        "id": "value",
+        "value": "rgba(79, 155, 47, 0.12)"
+      }
+    },
+    {
+      "theme": {
+        "id": "theme",
+        "value": "light"
+      },
+      "role": {
+        "id": "role",
+        "value": "cw-violet"
+      },
+      "value": {
+        "id": "value",
+        "value": "#6b5bd2"
+      }
+    },
+    {
+      "theme": {
+        "id": "theme",
+        "value": "light"
+      },
+      "role": {
+        "id": "role",
+        "value": "cw-amber"
+      },
+      "value": {
+        "id": "value",
+        "value": "#a86a12"
+      }
+    },
+    {
+      "theme": {
+        "id": "theme",
+        "value": "light"
+      },
+      "role": {
+        "id": "role",
+        "value": "cw-soft"
+      },
+      "value": {
+        "id": "value",
+        "value": "rgba(17, 21, 34, 0.035)"
+      }
+    },
+    {
+      "theme": {
+        "id": "theme",
+        "value": "light"
+      },
+      "role": {
+        "id": "role",
+        "value": "cw-soft-2"
+      },
+      "value": {
+        "id": "value",
+        "value": "rgba(17, 21, 34, 0.07)"
+      }
+    },
+    {
+      "theme": {
+        "id": "theme",
+        "value": "light"
+      },
+      "role": {
+        "id": "role",
+        "value": "cw-danger"
+      },
+      "value": {
+        "id": "value",
+        "value": "#c23838"
+      }
+    }
+  ]
+}

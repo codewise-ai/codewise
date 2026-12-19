@@ -1,0 +1,20 @@
+{{ if placeholders["imports"].size > 0 }}{{ for directive in placeholders["imports"] }}using {{ directive }};
+{{ end }}
+{{ end }}namespace Codewise.Application.{{ cw.pascal_case boundaryId }}.Contracts;
+
+{{ if placeholders["summary"] != "" }}/// <summary>{{ placeholders["summary"] }}</summary>
+{{ end }}{{ if placeholders["shape"] == "constants" }}public static class {{ placeholders["name"] }}
+{
+{{ for field in placeholders["fields"] }}    public const string {{ field.name }} = "{{ field.value }}";
+{{ end }}}{{ else }}public sealed record {{ placeholders["name"] }}(
+{{ for field in placeholders["fields"] }}    {{ if field.many }}IReadOnlyList<{{ field.type }}>{{ else }}{{ field.type }}{{ end }} {{ field.name }}{{ if !for.last }},{{ end }}
+{{ end }});
+{{ end }}{{ if placeholders["mapper"].name != "" }}
+internal static class {{ placeholders["mapper"].name }}
+{
+    public static {{ placeholders["mapper"].result }} From({{ placeholders["mapper"].source }} value) =>
+        new(
+{{ for field in placeholders["mapper"].fields }}            {{ field.target }}: {{ if field.convert != "" }}value.{{ field.source }}.{{ field.convert }}(){{ else }}value.{{ field.source }}{{ end }}{{ if !for.last }},{{ end }}
+{{ end }}        );
+}
+{{ end }}

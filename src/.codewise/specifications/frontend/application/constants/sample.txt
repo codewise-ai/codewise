@@ -1,0 +1,14 @@
+/**
+ * SAMPLE — component type: application/constants (Domain constants)
+ * Target path: Codewise.Ui/src/{{ boundaryId }}/application/constants/{{ componentId }}.ts
+ *
+ * One `as const` tuple + the derived union + a type guard. Keep the values
+ * immutable and this file free of UI strings and default exports.
+ */
+export const MY_THING_KINDS = ["alpha", "beta"] as const;
+
+export type MyThingKind = (typeof MY_THING_KINDS)[number];
+
+export function isMyThingKind(value: string): value is MyThingKind {
+  return (MY_THING_KINDS as readonly string[]).includes(value);
+}

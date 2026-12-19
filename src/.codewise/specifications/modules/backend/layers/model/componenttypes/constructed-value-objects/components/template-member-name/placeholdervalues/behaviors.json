@@ -1,0 +1,59 @@
+{
+  "id": "behaviors",
+  "value": [
+    {
+      "kind": {
+        "id": "kind",
+        "value": "operation"
+      },
+      "name": {
+        "id": "name",
+        "value": "Create"
+      },
+      "description": {
+        "id": "description",
+        "value": ""
+      },
+      "text": {
+        "id": "text",
+        "value": "    public static TemplateMemberName Create(string? value, string parameterName, string? message = null) =>\n        TryCreate(value, out var memberName)\n            ? memberName\n            : throw new ArgumentException(\n                message\n                ?? \"Value must be a lowercase identifier: a letter followed by letters, digits, or underscores.\",\n                parameterName);\n\n"
+      }
+    },
+    {
+      "kind": {
+        "id": "kind",
+        "value": "operation"
+      },
+      "name": {
+        "id": "name",
+        "value": "TryCreate"
+      },
+      "description": {
+        "id": "description",
+        "value": ""
+      },
+      "text": {
+        "id": "text",
+        "value": "    public static bool TryCreate(string? value, out TemplateMemberName memberName)\n    {\n        if (value is null || !Pattern.IsMatch(value))\n        {\n            memberName = default;\n            return false;\n        }\n\n        memberName = new TemplateMemberName(value);\n        return true;\n    }\n\n"
+      }
+    },
+    {
+      "kind": {
+        "id": "kind",
+        "value": "query"
+      },
+      "name": {
+        "id": "name",
+        "value": "ToString"
+      },
+      "description": {
+        "id": "description",
+        "value": ""
+      },
+      "text": {
+        "id": "text",
+        "value": "    public override string ToString() => Value;\n"
+      }
+    }
+  ]
+}

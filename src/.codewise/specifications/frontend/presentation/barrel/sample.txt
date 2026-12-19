@@ -1,0 +1,18 @@
+/**
+ * SAMPLE — component type: presentation/barrel (Barrel)
+ * Target path: Codewise.Ui/src/{{ boundaryId }}/presentation/components/ui/index.ts
+ *
+ * Re-export values and their types; group by folder (atoms -> molecules ->
+ * organisms). No default exports and no implementation in this file.
+ */
+export { Button } from "./atoms/Button";
+export type { ButtonProps, ButtonSize, ButtonVariant } from "./atoms/Button";
+
+export { Badge } from "./atoms/Badge";
+export type { BadgeColor, BadgeProps, BadgeVariant } from "./atoms/Badge";
+
+export { MyPanel } from "./molecules/MyPanel";
+export type { MyPanelProps } from "./molecules/MyPanel";
+
+export { MySearchPanel } from "./organisms/MySearchPanel";
+export type { MySearchPanelProps } from "./organisms/MySearchPanel";

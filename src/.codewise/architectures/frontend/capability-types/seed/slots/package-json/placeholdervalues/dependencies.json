@@ -1,0 +1,125 @@
+{
+  "id": "dependencies",
+  "value": [
+    {
+      "name": {
+        "id": "name",
+        "value": "@hookform/resolvers"
+      },
+      "version": {
+        "id": "version",
+        "value": "^5.2.0"
+      }
+    },
+    {
+      "name": {
+        "id": "name",
+        "value": "axios"
+      },
+      "version": {
+        "id": "version",
+        "value": "^1.9.0"
+      }
+    },
+    {
+      "name": {
+        "id": "name",
+        "value": "clsx"
+      },
+      "version": {
+        "id": "version",
+        "value": "^2.1.1"
+      }
+    },
+    {
+      "name": {
+        "id": "name",
+        "value": "lucide-react"
+      },
+      "version": {
+        "id": "version",
+        "value": "^0.510.0"
+      }
+    },
+    {
+      "name": {
+        "id": "name",
+        "value": "react"
+      },
+      "version": {
+        "id": "version",
+        "value": "19.1.0"
+      }
+    },
+    {
+      "name": {
+        "id": "name",
+        "value": "react-dom"
+      },
+      "version": {
+        "id": "version",
+        "value": "19.1.0"
+      }
+    },
+    {
+      "name": {
+        "id": "name",
+        "value": "react-hook-form"
+      },
+      "version": {
+        "id": "version",
+        "value": "^7.60.0"
+      }
+    },
+    {
+      "name": {
+        "id": "name",
+        "value": "react-markdown"
+      },
+      "version": {
+        "id": "version",
+        "value": "^10.1.0"
+      }
+    },
+    {
+      "name": {
+        "id": "name",
+        "value": "react-router-dom"
+      },
+      "version": {
+        "id": "version",
+        "value": "^6.30.1"
+      }
+    },
+    {
+      "name": {
+        "id": "name",
+        "value": "tailwind-merge"
+      },
+      "version": {
+        "id": "version",
+        "value": "^3.3.0"
+      }
+    },
+    {
+      "name": {
+        "id": "name",
+        "value": "zod"
+      },
+      "version": {
+        "id": "version",
+        "value": "^3.25.76"
+      }
+    },
+    {
+      "name": {
+        "id": "name",
+        "value": "zustand"
+      },
+      "version": {
+        "id": "version",
+        "value": "^5.0.8"
+      }
+    }
+  ]
+}

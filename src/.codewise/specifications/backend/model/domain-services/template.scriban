@@ -1,0 +1,16 @@
+namespace Codewise.Model.{{ cw.pascal_case boundaryId }};
+
+{{ if placeholders["summary"] != "" }}/// <summary>{{ placeholders["summary"] }}</summary>
+{{ end }}public static class {{ cw.pascal_case componentId }}
+{
+{{ for operation in placeholders["operations"] }}    /// <summary>{{ operation.description }}</summary>
+    public static {{ operation.result }} {{ operation.name }}({{ operation.input }})
+    {
+{{ operation.text }}
+    }
+{{ end }}{{ for rule in placeholders["rules"] }}    /// <summary>{{ rule.description }}</summary>
+    public static void {{ rule.name }}({{ rule.input }})
+    {
+{{ rule.text }}
+    }
+{{ end }}}

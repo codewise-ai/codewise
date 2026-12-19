@@ -1,0 +1,36 @@
+namespace {{ placeholders["namespace"] }};
+
+{{ if placeholders["summary"] != "" }}{{ placeholders["summary"] }}{{ end }}public enum {{ cw.pascal_case (cw.remove_suffix componentId "-kind") }}Kind
+{
+{{ for value in placeholders["values"] }}    {{ value.name }}{{ if !for.last }},{{ end }}
+{{ end }}}
+
+{{ if placeholders["helper-summary"] != "" }}{{ placeholders["helper-summary"] }}{{ end }}public static class {{ cw.pascal_case (cw.remove_suffix componentId "-kind") }}Kinds
+{
+    public static bool TryParse(string? value, out {{ cw.pascal_case (cw.remove_suffix componentId "-kind") }}Kind kind)
+    {
+        switch (value?.Trim().ToLowerInvariant())
+        {
+{{ for value in placeholders["values"] }}            case {{ if value["is-default"] }}null or "" or {{ end }}{{ for alias in value.aliases }}"{{ alias }}"{{ if !for.last }} or {{ end }}{{ end }}:
+                kind = {{ cw.pascal_case (cw.remove_suffix componentId "-kind") }}Kind.{{ value.name }};
+                return true;
+{{ end }}            default:
+{{ for value in placeholders["values"] }}{{ if value["is-default"] }}                kind = {{ cw.pascal_case (cw.remove_suffix componentId "-kind") }}Kind.{{ value.name }};
+{{ end }}{{ end }}                return false;
+        }
+    }
+
+    public static {{ cw.pascal_case (cw.remove_suffix componentId "-kind") }}Kind Parse(string? value, string subject) =>
+        TryParse(value, out var kind)
+            ? kind
+            : throw new ArgumentException(
+                $"{subject} has an unsupported value type '{value}'. "
+                + "Use {{ for value in placeholders["values"] }}{{ value.wire }}{{ if !for.last }}{{ if for.index == placeholders["values"].size - 2 }}, or {{ else }}, {{ end }}{{ end }}{{ end }}.",
+                nameof(value));
+
+    public static string ToWireValue(this {{ cw.pascal_case (cw.remove_suffix componentId "-kind") }}Kind kind) => kind switch
+    {
+{{ for value in placeholders["values"] }}        {{ cw.pascal_case (cw.remove_suffix componentId "-kind") }}Kind.{{ value.name }} => "{{ value.wire }}",
+{{ end }}        _ => throw new ArgumentOutOfRangeException(nameof(kind))
+    };
+}

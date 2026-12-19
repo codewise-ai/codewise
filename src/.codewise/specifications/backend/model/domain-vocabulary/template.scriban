@@ -1,0 +1,7 @@
+namespace Codewise.Model.{{ cw.pascal_case boundaryId }};
+
+{{ if placeholders["summary"] != "" }}/// <summary>{{ placeholders["summary"] }}</summary>
+{{ end }}public enum {{ cw.pascal_case componentId }}
+{
+{{ for value in placeholders["values"] }}    {{ value.name }}{{ if !for.last }},{{ end }}
+{{ end }}}

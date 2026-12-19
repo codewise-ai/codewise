@@ -1,0 +1,33 @@
+/**
+ * SAMPLE — component type: presentation/hooks (Data hooks)
+ * Target path: Codewise.Ui/src/{{ boundaryId }}/presentation/hooks/{{ componentId }}.ts
+ *
+ * A presentation hook owns the store instance and maps it to plain props. No
+ * JSX and no HTTP; the template receives only values and callbacks.
+ */
+import { useEffect, useMemo, useState } from "react";
+import { useStore } from "zustand";
+
+import { createMyListStore } from "../../common/stores/my-list-logic";
+
+export function useMyListLogic<T extends Record<string, unknown>>(items: T[]) {
+  // One store instance per mounted list.
+  const [store] = useState(() => createMyListStore<T>());
+  const state = useStore(store);
+
+  useEffect(() => {
+    store.getState().setItems(items);
+  }, [store, items]);
+
+  return useMemo(
+    () => ({
+      searchTerm: state.searchTerm,
+      pagingOptions: state.pagingOptions,
+      pageResult: state.pageResult,
+      setSearchTerm: (term: string) => store.getState().setSearchTerm(term),
+      onPageChange: (pageIndex: number) =>
+        store.getState().setPagingOptions({ pageIndex }),
+    }),
+    [state, store],
+  );
+}

@@ -1,0 +1,10 @@
+namespace {{ moduleName | string.capitalize }};
+
+public static class {{ componentName }}
+{
+    public static void Initialize(string workspaceDirectory)
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace(workspaceDirectory);
+        // Validate the workspace, persist configuration, and create its initial model.
+    }
+}

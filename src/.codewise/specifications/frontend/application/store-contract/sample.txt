@@ -1,0 +1,9 @@
+/**
+ * SAMPLE — component type: application/storeContract (Store contract)
+ * Target path: Codewise.Ui/src/{{ boundaryId }}/application/index.ts
+ *
+ * The application layer's public contract: type-only re-exports of the stores.
+ * DTOs and request models are re-exported by the feature surface, never here.
+ */
+export type { MyThingStore } from "./stores/my-thing-logic";
+export type { MyOtherStore } from "./stores/my-other-logic";

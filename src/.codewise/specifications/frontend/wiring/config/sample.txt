@@ -1,0 +1,12 @@
+/**
+ * SAMPLE — component type: wiring/config (Config)
+ * Target path: Codewise.Ui/src/wiring/config.ts
+ *
+ * One `as const` object with runtime configuration. Keep secrets out; values
+ * arrive from the host or the Vite environment.
+ */
+const config = {
+  apiUrl: "/api",
+} as const;
+
+export default config;

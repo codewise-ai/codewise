@@ -1,0 +1,46 @@
+/**
+ * SAMPLE — component type: application/store (Store)
+ * Target path: Codewise.Ui/src/{{ boundaryId }}/application/stores/{{ componentId }}-logic.ts
+ *
+ * Vanilla Zustand store that owns async load/save state. It calls the application
+ * port; it never imports HttpClient, axios or React.
+ */
+import { createStore, type StoreApi } from "zustand/vanilla";
+
+import {
+  toApplicationErrors,
+  type ApplicationError,
+} from "@/shared/common/model/types/error";
+import type { MyThingApis } from "../abstractions/api/my-thing-apis";
+import type { MyThingDto } from "../model/dtos/my-thing";
+
+export interface MyThingStore {
+  items: MyThingDto[];
+  loading: boolean;
+  errors: ApplicationError[] | null;
+
+  load: (ownerId: string) => Promise<void>;
+  clearErrors: () => void;
+}
+
+export function createMyThingStore(apis: MyThingApis): StoreApi<MyThingStore> {
+  const store = createStore<MyThingStore>((set) => ({
+    items: [],
+    loading: false,
+    errors: null,
+
+    load: async (ownerId) => {
+      set({ loading: true, errors: null });
+      try {
+        const items = await apis.listMyThings(ownerId);
+        set({ items, loading: false });
+      } catch (error) {
+        set({ errors: toApplicationErrors(error), loading: false });
+      }
+    },
+
+    clearErrors: () => set({ errors: null }),
+  }));
+
+  return store;
+}

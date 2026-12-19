@@ -1,0 +1,49 @@
+{
+  "id": "parts",
+  "value": [
+    {
+      "kind": {
+        "id": "kind",
+        "value": "owned"
+      },
+      "name": {
+        "id": "name",
+        "value": "placeholders"
+      },
+      "element-type": {
+        "id": "element-type",
+        "value": "ComponentPlaceholder"
+      },
+      "initializer": {
+        "id": "initializer",
+        "value": "[]"
+      },
+      "description": {
+        "id": "description",
+        "value": ""
+      }
+    },
+    {
+      "kind": {
+        "id": "kind",
+        "value": "owned"
+      },
+      "name": {
+        "id": "name",
+        "value": "components"
+      },
+      "element-type": {
+        "id": "element-type",
+        "value": "Component"
+      },
+      "initializer": {
+        "id": "initializer",
+        "value": "[]"
+      },
+      "description": {
+        "id": "description",
+        "value": ""
+      }
+    }
+  ]
+}

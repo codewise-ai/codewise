@@ -1,0 +1,9 @@
+{
+  "id": "page-size-options",
+  "value": [
+    5,
+    10,
+    25,
+    50
+  ]
+}

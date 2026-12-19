@@ -1,0 +1,223 @@
+{
+  "source-file-coverage-status": {
+    "summary": "",
+    "imports": [],
+    "name": "SourceFileCoverageStatus",
+    "fields": [
+      {
+        "name": "Controlled",
+        "type": "string",
+        "many": false,
+        "meaning": "",
+        "value": "controlled"
+      },
+      {
+        "name": "Drifted",
+        "type": "string",
+        "many": false,
+        "meaning": "",
+        "value": "drifted"
+      },
+      {
+        "name": "Unverified",
+        "type": "string",
+        "many": false,
+        "meaning": "",
+        "value": "unverified"
+      },
+      {
+        "name": "Unregistered",
+        "type": "string",
+        "many": false,
+        "meaning": "",
+        "value": "unregistered"
+      }
+    ],
+    "mapper": {
+      "name": "",
+      "source": "",
+      "result": "",
+      "fields": []
+    },
+    "shape": "constants"
+  },
+  "get-source-file-coverage": {
+    "summary": "Orchestrates the workspace conformance query.",
+    "imports": [
+      "Codewise.Model.WorkspaceModel"
+    ],
+    "class-name": "GetSourceFileCoverage",
+    "request": {
+      "name": "GetSourceFileCoverageRequest",
+      "fields": [
+        {
+          "type": "bool",
+          "name": "IncludeIgnored",
+          "default": " = false"
+        }
+      ]
+    },
+    "responses": [
+      {
+        "name": "SourceFileCoverageReport",
+        "fields": [
+          {
+            "type": "string",
+            "name": "RootDirectory"
+          },
+          {
+            "type": "bool",
+            "name": "IgnoreFileExists"
+          },
+          {
+            "type": "IReadOnlyList<string>",
+            "name": "IgnoreErrors"
+          },
+          {
+            "type": "bool",
+            "name": "IncludeIgnored"
+          },
+          {
+            "type": "SourceFileCoverageSummary",
+            "name": "Summary"
+          },
+          {
+            "type": "IReadOnlyList<SourceFileCoverageEntry>",
+            "name": "Files"
+          }
+        ]
+      },
+      {
+        "name": "SourceFileCoverageSummary",
+        "fields": [
+          {
+            "type": "int",
+            "name": "TotalFiles"
+          },
+          {
+            "type": "int",
+            "name": "Expected"
+          },
+          {
+            "type": "int",
+            "name": "Controlled"
+          },
+          {
+            "type": "int",
+            "name": "Drifted"
+          },
+          {
+            "type": "int",
+            "name": "Unverified"
+          },
+          {
+            "type": "int",
+            "name": "Unregistered"
+          },
+          {
+            "type": "int",
+            "name": "Unmodeled"
+          },
+          {
+            "type": "int",
+            "name": "Ignored"
+          },
+          {
+            "type": "int",
+            "name": "IgnoredRegistered"
+          },
+          {
+            "type": "int",
+            "name": "ArchitectureMismatches"
+          }
+        ]
+      },
+      {
+        "name": "SourceFileCoverageEntry",
+        "fields": [
+          {
+            "type": "string",
+            "name": "Path"
+          },
+          {
+            "type": "bool",
+            "name": "Expected"
+          },
+          {
+            "type": "bool",
+            "name": "Ignored"
+          },
+          {
+            "type": "string?",
+            "name": "Status"
+          },
+          {
+            "type": "string?",
+            "name": "ComponentTypeKey"
+          },
+          {
+            "type": "string?",
+            "name": "ComponentTypeName"
+          },
+          {
+            "type": "string?",
+            "name": "ModuleId"
+          },
+          {
+            "type": "string?",
+            "name": "ModuleName"
+          },
+          {
+            "type": "string?",
+            "name": "LayerId"
+          },
+          {
+            "type": "string?",
+            "name": "LayerName"
+          },
+          {
+            "type": "string?",
+            "name": "ComponentId"
+          },
+          {
+            "type": "string?",
+            "name": "ComponentName"
+          },
+          {
+            "type": "bool?",
+            "name": "MatchesTypePath"
+          },
+          {
+            "type": "string?",
+            "name": "StoredSha256"
+          },
+          {
+            "type": "string?",
+            "name": "ActualSha256"
+          }
+        ]
+      }
+    ],
+    "ports": [
+      {
+        "type": "IModuleRepository",
+        "name": "modules"
+      },
+      {
+        "type": "IProjectFileInventory",
+        "name": "inventory"
+      },
+      {
+        "type": "IProjectSourceFileReader",
+        "name": "sourceFiles"
+      },
+      {
+        "type": "IWorkspaceStore",
+        "name": "workspaces"
+      }
+    ],
+    "returns": "SourceFileCoverageReport",
+    "body": "        var includeIgnored = request.IncludeIgnored;\n        var moduleList = modules.Read();\n        var workspace = workspaces.Read();\n        var caseSensitive = sourceFiles.PathComparisonIsCaseSensitive;\n        var pathComparer = caseSensitive ? StringComparer.Ordinal : StringComparer.OrdinalIgnoreCase;\n\n        var patterns = CollectPatterns(moduleList, caseSensitive);\n        var registered = CollectRegisteredComponents(moduleList, pathComparer);\n        var registeredPaths = new HashSet<string>(registered.Keys, pathComparer);\n        var registeredDirectories = CollectDirectories(registeredPaths, pathComparer);\n        var rules = workspace.IgnoreRules;\n\n        // Ignored subtrees are skipped entirely unless the caller asked to see them, a\n        // negation rule could re-include something inside them, or a registered file lives\n        // inside them. Registered files always stay visible so conflicts can be fixed.\n        var files = inventory.EnumerateFiles(directory =>\n            includeIgnored\n            || rules.HasNegations\n            || !rules.IsIgnored(directory, isDirectory: true)\n            || registeredDirectories.Contains(directory));\n\n        var snapshot = new List<WorkspaceFile>(files.Count);\n        foreach (var file in files)\n        {\n            var path = file.RelativePath.Replace('\\\\', '/');\n            var actualSha256 = registeredPaths.Contains(path) ? TryComputeSha256(path) : null;\n            snapshot.Add(new WorkspaceFile(path, actualSha256));\n        }\n\n        var entries = new List<SourceFileCoverageEntry>(snapshot.Count);\n        var expected = 0;\n        var controlled = 0;\n        var drifted = 0;\n        var unverified = 0;\n        var unregistered = 0;\n        var unmodeled = 0;\n        var ignored = 0;\n        var ignoredRegistered = 0;\n        var architectureMismatches = 0;\n\n        foreach (var file in snapshot)\n        {\n            var path = file.RelativePath;\n            var isIgnored = rules.IsIgnored(path, isDirectory: false);\n            var match = MatchPattern(patterns, path);\n            var component = registered.GetValueOrDefault(path);\n            var isRegistered = component is not null;\n            var isExpected = !isIgnored && match is not null;\n            var sync = SourceFileSynchronization.Compare(\n                component?.SourceFile?.Sha256, file.ActualSha256);\n            var status = WorkspaceFileClassifier.Classify(\n                isIgnored, isRegistered, isExpected, sync);\n\n            if (isIgnored)\n            {\n                ignored++;\n                if (isRegistered)\n                {\n                    ignoredRegistered++;\n                }\n            }\n\n            bool? matchesTypePath = null;\n            if (component is not null)\n            {\n                matchesTypePath = GetMatchesTypePath(patterns, component, path);\n                if (matchesTypePath == false)\n                {\n                    architectureMismatches++;\n                }\n\n                if (status == WorkspaceFileStatus.Controlled)\n                {\n                    controlled++;\n                }\n                else if (status == WorkspaceFileStatus.Drifted)\n                {\n                    drifted++;\n                }\n                else\n                {\n                    unverified++;\n                }\n            }\n            else if (!isIgnored && match is not null)\n            {\n                unregistered++;\n            }\n            else if (!isIgnored)\n            {\n                unmodeled++;\n            }\n\n            // Ignore rules remove files from the expected set; the display toggle must not\n            // change the derived counts, so ignored files never contribute to them.\n            if (isExpected)\n            {\n                expected++;\n            }\n\n            var owner = component is not null\n                ? new OwnerInfo(\n                    component.TypeUri, component.TypeName,\n                    component.ModuleId, component.ModuleName,\n                    component.LayerId, component.LayerName)\n                : match is not null\n                    ? new OwnerInfo(\n                        match.TypeUri, match.TypeName,\n                        match.ModuleId, match.ModuleName,\n                        match.LayerId, match.LayerName)\n                    : null;\n\n            // Every non-ignored file is in scope, whether or not a component type expects it.\n            // Registered files stay visible even when ignored so conflicts can be fixed.\n            var visible = isRegistered || !isIgnored || includeIgnored;\n            if (!visible)\n            {\n                continue;\n            }\n\n            entries.Add(new SourceFileCoverageEntry(\n                path,\n                Expected: isExpected,\n                Ignored: isIgnored,\n                Status: ToWire(status),\n                ComponentTypeKey: owner?.TypeUri,\n                ComponentTypeName: owner?.TypeName,\n                ModuleId: owner?.ModuleId,\n                ModuleName: owner?.ModuleName,\n                LayerId: owner?.LayerId,\n                LayerName: owner?.LayerName,\n                ComponentId: component?.ComponentId,\n                ComponentName: component?.ComponentName,\n                MatchesTypePath: matchesTypePath,\n                StoredSha256: component?.SourceFile?.Sha256,\n                ActualSha256: file.ActualSha256));\n        }\n\n        entries.Sort((left, right) => pathComparer.Compare(left.Path, right.Path));\n        return new SourceFileCoverageReport(\n            inventory.RootDirectory,\n            workspace.IgnoreFileExists,\n            rules.Errors,\n            includeIgnored,\n            new SourceFileCoverageSummary(\n                snapshot.Count,\n                expected,\n                controlled,\n                drifted,\n                unverified,\n                unregistered,\n                unmodeled,\n                ignored,\n                ignoredRegistered,\n                architectureMismatches),\n            entries);",
+    "members": "    private static string? ToWire(WorkspaceFileStatus? status) => status switch\n    {\n        WorkspaceFileStatus.Controlled => SourceFileCoverageStatus.Controlled,\n        WorkspaceFileStatus.Drifted => SourceFileCoverageStatus.Drifted,\n        WorkspaceFileStatus.Unverified => SourceFileCoverageStatus.Unverified,\n        WorkspaceFileStatus.Unregistered => SourceFileCoverageStatus.Unregistered,\n        _ => null\n    };\n\n    private static IReadOnlyList<ComponentTypePattern> CollectPatterns(\n        IReadOnlyList<Module> modules,\n        bool caseSensitive)\n    {\n        var patterns = new List<ComponentTypePattern>();\n        foreach (var module in modules)\n        {\n            foreach (var layer in module.Layers)\n            {\n                foreach (var componentType in layer.ComponentTypes)\n                {\n                    var template = componentType.EffectiveFilePathTemplate(\n                        module.GetComponentTypeHierarchy(layer.Id, componentType.Id));\n                    var globText = FilePathTemplateGlob.ToGlob(template);\n                    if (globText is null)\n                    {\n                        continue;\n                    }\n\n                    GlobPattern glob;\n                    try\n                    {\n                        glob = GlobPattern.Parse(globText, caseSensitive);\n                    }\n                    catch (ArgumentException)\n                    {\n                        continue;\n                    }\n\n                    patterns.Add(new ComponentTypePattern(\n                        $\"{module.Id}/{layer.Id}/{componentType.Id}\",\n                        componentType.Name,\n                        module.Id,\n                        module.Name,\n                        layer.Id,\n                        layer.Name,\n                        glob));\n                }\n            }\n        }\n\n        patterns.Sort(static (left, right) =>\n        {\n            var specificity = right.Glob.LiteralPrefixLength.CompareTo(left.Glob.LiteralPrefixLength);\n            if (specificity != 0)\n            {\n                return specificity;\n            }\n\n            var length = right.Glob.Pattern.Length.CompareTo(left.Glob.Pattern.Length);\n            return length != 0 ? length : string.CompareOrdinal(left.TypeUri, right.TypeUri);\n        });\n        return patterns;\n    }\n\n    private static Dictionary<string, RegisteredComponent> CollectRegisteredComponents(\n        IReadOnlyList<Module> modules,\n        StringComparer pathComparer)\n    {\n        var registered = new Dictionary<string, RegisteredComponent>(pathComparer);\n        foreach (var module in modules)\n        {\n            foreach (var layer in module.Layers)\n            {\n                foreach (var componentType in layer.ComponentTypes)\n                {\n                    foreach (var component in componentType.Components)\n                    {\n                        if (component.SourceFile is null\n                            || string.IsNullOrWhiteSpace(component.SourceFile.RelativePath))\n                        {\n                            continue;\n                        }\n\n                        registered[component.SourceFile.RelativePath.Replace('\\\\', '/')] =\n                            new RegisteredComponent(\n                                $\"{module.Id}/{layer.Id}/{componentType.Id}\",\n                                componentType.Name,\n                                module.Id,\n                                module.Name,\n                                layer.Id,\n                                layer.Name,\n                                component.Id,\n                                component.Name,\n                                component.SourceFile);\n                    }\n                }\n            }\n        }\n\n        return registered;\n    }\n\n    private static HashSet<string> CollectDirectories(\n        IEnumerable<string> paths,\n        StringComparer pathComparer)\n    {\n        var directories = new HashSet<string>(pathComparer);\n        foreach (var path in paths)\n        {\n            var segments = path.Split('/', StringSplitOptions.RemoveEmptyEntries);\n            for (var length = 1; length < segments.Length; length++)\n            {\n                directories.Add(string.Join('/', segments.Take(length)));\n            }\n        }\n\n        return directories;\n    }\n\n    private static ComponentTypePattern? MatchPattern(\n        IReadOnlyList<ComponentTypePattern> patterns,\n        string path) =>\n        patterns.FirstOrDefault(pattern => pattern.Glob.IsMatch(path));\n\n    private static bool? GetMatchesTypePath(\n        IReadOnlyList<ComponentTypePattern> patterns,\n        RegisteredComponent component,\n        string path)\n    {\n        var typePattern = patterns.FirstOrDefault(pattern =>\n            string.Equals(pattern.TypeUri, component.TypeUri, StringComparison.Ordinal));\n        return typePattern?.Glob.IsMatch(path);\n    }\n\n    private string? TryComputeSha256(string path)\n    {\n        try\n        {\n            return sourceFiles.ComputeSha256(path);\n        }\n        catch (Exception exception) when (exception is IOException\n            or UnauthorizedAccessException\n            or ArgumentException\n            or NotSupportedException)\n        {\n            return null;\n        }\n    }\n\n    private sealed record ComponentTypePattern(\n        string TypeUri,\n        string TypeName,\n        string ModuleId,\n        string ModuleName,\n        string LayerId,\n        string LayerName,\n        GlobPattern Glob);\n\n    private sealed record OwnerInfo(\n        string TypeUri,\n        string TypeName,\n        string ModuleId,\n        string ModuleName,\n        string LayerId,\n        string LayerName);\n\n    private sealed record RegisteredComponent(\n        string TypeUri,\n        string TypeName,\n        string ModuleId,\n        string ModuleName,\n        string LayerId,\n        string LayerName,\n        string ComponentId,\n        string ComponentName,\n        SourceFile SourceFile);"
+  }
+}

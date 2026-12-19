@@ -1,0 +1,8 @@
+{{ placeholders["usings"] }}namespace {{ placeholders["namespace"] }};
+
+{{ if placeholders["summary"] != "" }}{{ placeholders["summary"] }}{{ end }}public{{ if placeholders["shape"] == "record-struct" }} readonly{{ else }} sealed{{ end }} record{{ if placeholders["shape"] == "record-struct" }} struct{{ end }} {{ cw.pascal_case componentId }}
+{{ "{" }}{{ placeholders["construction"].prefix }}{{ placeholders["construction"].access }} {{ cw.pascal_case componentId }}({{ placeholders["construction"].parameters }}){{ placeholders["construction"].body }}
+{{ if placeholders["components"].size > 0 }}
+{{ end }}{{ for component in placeholders["components"] }}    public {{ component.type }} {{ component.name }}{{ component["declaration-suffix"] }}
+{{ end }}{{ if placeholders["behaviors"].size > 0 }}
+{{ end }}{{ for behavior in placeholders["behaviors"] }}{{ behavior.text }}{{ end }}}

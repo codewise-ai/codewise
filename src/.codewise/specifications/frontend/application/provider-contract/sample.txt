@@ -1,0 +1,16 @@
+/**
+ * SAMPLE — component type: application/providerContract (Provider contract)
+ * Target path: Codewise.Ui/src/{{ boundaryId }}/application/abstractions/provider/{{ componentId }}-provider.ts
+ *
+ * A cross-boundary contract belongs in `shared`: the consumer never imports the
+ * owning feature. Keep it interface-only and use consumer-facing view shapes.
+ */
+export interface MyProviderView {
+  id: string;
+  title: string;
+  itemCount: number;
+}
+
+export interface MyProvider {
+  listForOwner(ownerId: string): Promise<MyProviderView[]>;
+}

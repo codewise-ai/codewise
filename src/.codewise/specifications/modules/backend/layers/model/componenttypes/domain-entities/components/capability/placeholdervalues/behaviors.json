@@ -1,0 +1,23 @@
+{
+  "id": "behaviors",
+  "value": [
+    {
+      "kind": {
+        "id": "kind",
+        "value": "operation"
+      },
+      "name": {
+        "id": "name",
+        "value": "Update"
+      },
+      "description": {
+        "id": "description",
+        "value": ""
+      },
+      "text": {
+        "id": "text",
+        "value": "    internal void Update(string name, string componentId, string slotId)\n    {\n        Rename(name);\n        ComponentId = componentId;\n        SlotId = slotId;\n    }\n"
+      }
+    }
+  ]
+}

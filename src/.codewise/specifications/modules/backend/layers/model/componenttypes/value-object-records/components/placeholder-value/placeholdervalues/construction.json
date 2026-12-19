@@ -1,0 +1,9 @@
+{
+  "id": "construction",
+  "value": {
+    "parameters": {
+      "id": "parameters",
+      "value": "string Id, string Path, string Sha256"
+    }
+  }
+}

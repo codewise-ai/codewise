@@ -1,0 +1,17 @@
+global using Codewise.Application.SoftwareArchitecture.Contracts;
+global using Codewise.Application.SoftwareArchitecture.Usecases;
+global using Codewise.Application.ReadModel.Contracts;
+global using Codewise.Application.ReadModel.Ports;
+global using Codewise.Application.ReadModel.Usecases;
+global using Codewise.Application.Development.Contracts;
+global using Codewise.Application.Development.Usecases;
+global using Codewise.Application.Shared.Contracts;
+global using Codewise.Application.Shared.Ports;
+global using Codewise.Application.Shared.Usecases;
+global using Codewise.Application.SystemDesign.Contracts;
+global using Codewise.Application.SystemDesign.Usecases;
+global using Codewise.Application.Workspace.Contracts;
+global using Codewise.Application.Workspace.Ports;
+global using Codewise.Application.Workspace.Usecases;
+global using Codewise.Model.ArchitectureModel;
+global using Codewise.Model.Shared;

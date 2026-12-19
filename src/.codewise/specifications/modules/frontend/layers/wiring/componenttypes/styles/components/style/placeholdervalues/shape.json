@@ -1,0 +1,85 @@
+{
+  "id": "shape",
+  "value": [
+    {
+      "role": {
+        "id": "role",
+        "value": "radius-selector"
+      },
+      "value": {
+        "id": "value",
+        "value": "0.5rem"
+      }
+    },
+    {
+      "role": {
+        "id": "role",
+        "value": "radius-field"
+      },
+      "value": {
+        "id": "value",
+        "value": "0.5rem"
+      }
+    },
+    {
+      "role": {
+        "id": "role",
+        "value": "radius-box"
+      },
+      "value": {
+        "id": "value",
+        "value": "0.75rem"
+      }
+    },
+    {
+      "role": {
+        "id": "role",
+        "value": "size-selector"
+      },
+      "value": {
+        "id": "value",
+        "value": "0.25rem"
+      }
+    },
+    {
+      "role": {
+        "id": "role",
+        "value": "size-field"
+      },
+      "value": {
+        "id": "value",
+        "value": "0.25rem"
+      }
+    },
+    {
+      "role": {
+        "id": "role",
+        "value": "border"
+      },
+      "value": {
+        "id": "value",
+        "value": "1px"
+      }
+    },
+    {
+      "role": {
+        "id": "role",
+        "value": "depth"
+      },
+      "value": {
+        "id": "value",
+        "value": "0"
+      }
+    },
+    {
+      "role": {
+        "id": "role",
+        "value": "noise"
+      },
+      "value": {
+        "id": "value",
+        "value": "0"
+      }
+    }
+  ]
+}

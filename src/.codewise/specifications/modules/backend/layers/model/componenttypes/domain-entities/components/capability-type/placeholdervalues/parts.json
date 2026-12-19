@@ -1,0 +1,49 @@
+{
+  "id": "parts",
+  "value": [
+    {
+      "kind": {
+        "id": "kind",
+        "value": "owned"
+      },
+      "name": {
+        "id": "name",
+        "value": "slots"
+      },
+      "element-type": {
+        "id": "element-type",
+        "value": "CapabilitySlot"
+      },
+      "initializer": {
+        "id": "initializer",
+        "value": "[]"
+      },
+      "description": {
+        "id": "description",
+        "value": ""
+      }
+    },
+    {
+      "kind": {
+        "id": "kind",
+        "value": "owned"
+      },
+      "name": {
+        "id": "name",
+        "value": "capabilities"
+      },
+      "element-type": {
+        "id": "element-type",
+        "value": "Capability"
+      },
+      "initializer": {
+        "id": "initializer",
+        "value": "[]"
+      },
+      "description": {
+        "id": "description",
+        "value": ""
+      }
+    }
+  ]
+}

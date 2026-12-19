@@ -1,0 +1,21 @@
+/**
+ * SAMPLE — component type: infrastructure/apiEndpoints (API endpoints)
+ * Target path: Codewise.Ui/src/{{ boundaryId }}/infrastructure/constants/API_ENDPOINTS.ts
+ *
+ * The only place that knows URL strings. Keep path segments encoded and export
+ * one `as const` object; adapters call these functions, never inline strings.
+ */
+function encodeSegment(segment: string): string {
+  return encodeURIComponent(segment);
+}
+
+function myThingPath(ownerId: string, id?: string): string {
+  const base = `/my-things/${encodeSegment(ownerId)}`;
+  return id ? `${base}/${encodeSegment(id)}` : base;
+}
+
+export const API_ENDPOINTS = {
+  MY_THINGS: "/my-things",
+  myThings: (ownerId: string) => myThingPath(ownerId),
+  myThing: (ownerId: string, id: string) => myThingPath(ownerId, id),
+} as const;

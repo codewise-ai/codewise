@@ -1,0 +1,93 @@
+{
+  "id": "fields",
+  "value": [
+    {
+      "name": {
+        "id": "name",
+        "value": "Controlled"
+      },
+      "type": {
+        "id": "type",
+        "value": "string"
+      },
+      "many": {
+        "id": "many",
+        "value": false
+      },
+      "meaning": {
+        "id": "meaning",
+        "value": ""
+      },
+      "value": {
+        "id": "value",
+        "value": "controlled"
+      }
+    },
+    {
+      "name": {
+        "id": "name",
+        "value": "Drifted"
+      },
+      "type": {
+        "id": "type",
+        "value": "string"
+      },
+      "many": {
+        "id": "many",
+        "value": false
+      },
+      "meaning": {
+        "id": "meaning",
+        "value": ""
+      },
+      "value": {
+        "id": "value",
+        "value": "drifted"
+      }
+    },
+    {
+      "name": {
+        "id": "name",
+        "value": "Unverified"
+      },
+      "type": {
+        "id": "type",
+        "value": "string"
+      },
+      "many": {
+        "id": "many",
+        "value": false
+      },
+      "meaning": {
+        "id": "meaning",
+        "value": ""
+      },
+      "value": {
+        "id": "value",
+        "value": "unverified"
+      }
+    },
+    {
+      "name": {
+        "id": "name",
+        "value": "Unregistered"
+      },
+      "type": {
+        "id": "type",
+        "value": "string"
+      },
+      "many": {
+        "id": "many",
+        "value": false
+      },
+      "meaning": {
+        "id": "meaning",
+        "value": ""
+      },
+      "value": {
+        "id": "value",
+        "value": "unregistered"
+      }
+    }
+  ]
+}

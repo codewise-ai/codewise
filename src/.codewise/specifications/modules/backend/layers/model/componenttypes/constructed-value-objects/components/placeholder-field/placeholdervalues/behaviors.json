@@ -1,0 +1,23 @@
+{
+  "id": "behaviors",
+  "value": [
+    {
+      "kind": {
+        "id": "kind",
+        "value": "query"
+      },
+      "name": {
+        "id": "name",
+        "value": "DisplayName"
+      },
+      "description": {
+        "id": "description",
+        "value": ""
+      },
+      "text": {
+        "id": "text",
+        "value": "    public string DisplayName => string.IsNullOrWhiteSpace(Name) ? Id : Name!;\n"
+      }
+    }
+  ]
+}

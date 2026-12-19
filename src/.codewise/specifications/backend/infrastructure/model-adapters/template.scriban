@@ -1,0 +1,6 @@
+namespace {{ moduleName | string.capitalize }};
+
+public sealed class {{ componentName }}
+{
+    // Keep persistence details behind an application abstraction.
+}

@@ -1,0 +1,32 @@
+namespace {{ placeholders["namespace"] }};
+
+{{ if placeholders["summary"] != "" }}{{ placeholders["summary"] }}{{ end }}public enum {{ cw.pascal_case (cw.remove_suffix componentId "-kind") }}Kind
+{
+{{ for value in placeholders["values"] }}    {{ value.name }}{{ if !for.last }},{{ end }}
+{{ end }}}
+
+public static class {{ cw.pascal_case (cw.remove_suffix componentId "-kind") }}Kinds
+{
+{{ for value in placeholders["values"] }}    public const string {{ value.const }} = "{{ value.wire }}";
+{{ end }}
+    public static {{ cw.pascal_case (cw.remove_suffix componentId "-kind") }}Kind Parse(string? value, string? parameterName = null) =>
+        value?.Trim().ToLowerInvariant() switch
+        {
+{{ for value in placeholders["values"] }}            {{ if for.first }}null or "" or {{ end }}{{ value.const }} => {{ cw.pascal_case (cw.remove_suffix componentId "-kind") }}Kind.{{ value.name }},
+{{ end }}            _ => throw new ArgumentException(
+                $"{{ cw.pascal_case (cw.remove_suffix componentId "-kind") }} kind '{value}' must be one of: {{ for value in placeholders["values"] }}{{ "{" }}{{ value.const }}{{ "}" }}{{ if !for.last }}, {{ end }}{{ end }}.",
+                parameterName)
+        };
+
+    public static string ToWire(this {{ cw.pascal_case (cw.remove_suffix componentId "-kind") }}Kind kind) => kind switch
+    {
+{{ for value in placeholders["values"] }}        {{ cw.pascal_case (cw.remove_suffix componentId "-kind") }}Kind.{{ value.name }} => {{ value.const }},
+{{ end }}        _ => throw new ArgumentOutOfRangeException(nameof(kind), kind, "Unknown {{ cw.kebab_case (cw.remove_suffix componentId "-kind") }} kind.")
+    };
+
+    public static string ToDisplay(this {{ cw.pascal_case (cw.remove_suffix componentId "-kind") }}Kind kind) => kind switch
+    {
+{{ for value in placeholders["values"] }}        {{ cw.pascal_case (cw.remove_suffix componentId "-kind") }}Kind.{{ value.name }} => "{{ value.display }}",
+{{ end }}        _ => throw new ArgumentOutOfRangeException(nameof(kind), kind, "Unknown {{ cw.kebab_case (cw.remove_suffix componentId "-kind") }} kind.")
+    };
+}

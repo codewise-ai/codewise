@@ -1,0 +1,27 @@
+/**
+ * SAMPLE — component type: application/apiPort (API port)
+ * Target path: Codewise.Ui/src/{{ boundaryId }}/application/abstractions/api/{{ componentId }}-apis.ts
+ *
+ * A port is a pure interface: DTOs in, request models out. No HttpClient, no
+ * axios, no implementation and no error handling here.
+ */
+import type { MyThingDto } from "../../model/dtos/my-thing";
+import type { UpdateMyThingRequest } from "../../model/vms/my-thing";
+
+export interface MyThingApis {
+  /** Reads the list for one owner. */
+  listMyThings(ownerId: string): Promise<MyThingDto[]>;
+
+  /** Reads one item; the adapter decides whether "missing" is null or an error. */
+  getMyThing(ownerId: string, id: string): Promise<MyThingDto | null>;
+
+  /** Creates or replaces one item. */
+  saveMyThing(
+    ownerId: string,
+    id: string,
+    input: UpdateMyThingRequest,
+  ): Promise<MyThingDto>;
+
+  /** Removes one item. */
+  deleteMyThing(ownerId: string, id: string): Promise<void>;
+}

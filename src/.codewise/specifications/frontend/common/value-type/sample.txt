@@ -1,0 +1,22 @@
+/**
+ * SAMPLE — component type: common/valueType (Value type)
+ * Target path: Codewise.Ui/src/{{ boundaryId }}/common/model/types/{{ componentId }}.ts
+ *
+ * Type-only file: export interfaces/types and short doc comments. Do not import
+ * stores, components or HTTP code, and do not add runtime functions.
+ */
+export interface PageRequest {
+  /** 1-based page index. */
+  pageIndex?: number;
+  /** Number of items per page. */
+  pageSize?: number;
+}
+
+export interface PageResult<T> {
+  items: T[];
+  totalItemsCount: number;
+  pageIndex: number;
+  pageSize: number;
+}
+
+export type SortDirection = "asc" | "desc";

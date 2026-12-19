@@ -1,0 +1,26 @@
+/**
+ * SAMPLE — component type: application/dto (DTO)
+ * Target path: Codewise.Ui/src/{{ boundaryId }}/application/model/dtos/{{ componentId }}.ts
+ *
+ * Read-model only: plain interfaces/types, no zod, no methods, no transport
+ * types. Give every nested shape its own exported interface.
+ */
+export interface MyThingDto {
+  id: string;
+  name: string;
+  status: "draft" | "ready";
+  ownerId: string;
+  items: MyThingItemDto[];
+}
+
+export interface MyThingItemDto {
+  id: string;
+  label: string;
+  count: number;
+}
+
+export interface MyThingSummaryDto {
+  total: number;
+  ready: number;
+  draft: number;
+}

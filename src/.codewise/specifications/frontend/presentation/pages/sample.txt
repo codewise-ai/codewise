@@ -1,0 +1,32 @@
+/**
+ * SAMPLE — component type: presentation/pages (Pages)
+ * Target path: Codewise.Ui/src/{{ boundaryId }}/presentation/components/pages/{{ componentId }}.tsx
+ *
+ * A page is the composition boundary: read the store, call one hook, and pass
+ * plain props to one template. No page-specific markup, no HTTP, no business logic.
+ */
+import { useStore } from "zustand";
+import type { StoreApi } from "zustand/vanilla";
+
+import type { MyStore } from "../../../application/stores/my-logic";
+import { useMyLogic } from "../../hooks/useMyLogic";
+import { MyTemplate } from "../templates/MyTemplate";
+
+export interface MyPageProps {
+  store: StoreApi<MyStore>;
+}
+
+export function MyPage({ store }: MyPageProps) {
+  const logic = useMyLogic(store);
+  const save = useStore(store, (state) => state.save);
+
+  return (
+    <MyTemplate
+      items={logic.items}
+      loading={logic.loading}
+      errors={logic.errors}
+      onRetry={logic.reload}
+      onSave={save}
+    />
+  );
+}

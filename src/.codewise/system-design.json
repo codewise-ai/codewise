@@ -1,0 +1,4911 @@
+{
+  "schemaVersion": 4,
+  "modules": [
+    {
+      "id": "backend",
+      "name": "Codewise Backend",
+      "architectureId": "backend",
+      "boundaries": [
+        {
+          "id": "shared",
+          "name": "Shared",
+          "targetBoundaryId": "shared"
+        },
+        {
+          "id": "composition",
+          "name": "Composition",
+          "targetBoundaryId": "composition"
+        },
+        {
+          "id": "software-architecture",
+          "name": "Software Architecture",
+          "targetBoundaryId": "software-architecture"
+        },
+        {
+          "id": "workspace",
+          "name": "Workspace",
+          "targetBoundaryId": "workspace"
+        },
+        {
+          "id": "development",
+          "name": "Development",
+          "targetBoundaryId": "development"
+        },
+        {
+          "id": "system-design",
+          "name": "System Design",
+          "targetBoundaryId": "system-design"
+        },
+        {
+          "id": "read-model",
+          "name": "Read Model",
+          "targetBoundaryId": "read-model"
+        }
+      ],
+      "components": [
+        {
+          "id": "architecture",
+          "name": "Architecture",
+          "layerId": "model",
+          "componentTypeId": "aggregate",
+          "boundaryBindingId": "software-architecture",
+          "sourceFile": {
+            "path": "Codewise.Model/ArchitectureModel/Aggregates/Architecture.cs",
+            "sha256": "AA4DE33E77D31A9E496E659966D8FBD9BC1300557BF2B51A9BE308A6269E4295"
+          },
+          "placeholderValues": [
+            {
+              "id": "attributes",
+              "sha256": "ED55127F5EF4D4FBF3D614AD2A6392C1CFF857E5C91BC613A1DC160DB81F2627"
+            },
+            {
+              "id": "base",
+              "sha256": "09C90C739E1FAB2F4B7234F97C08D4C369D0979B5A35B4B38D2329BFCCC7107C"
+            },
+            {
+              "id": "behaviors",
+              "sha256": "E4DE1C6039F05A5105973741ACC4190A7B5EA4F5851FE39FA2A436D40010DDC2"
+            },
+            {
+              "id": "construction",
+              "sha256": "1B149B20E8660D9618AEED08D8CE6AFE437AEC10014771031FBE321DF9FD0289"
+            },
+            {
+              "id": "namespace",
+              "sha256": "4A5A284930ED70F8739DB3E862CB074A211F7BF4C03F43B6DBD2C4FA9E65B543"
+            },
+            {
+              "id": "parts",
+              "sha256": "D234A7D0B98014DA64F9EFE4A1782B36143A9E51E3EACA6C772EB71258B5A7E5"
+            },
+            {
+              "id": "role",
+              "sha256": "2BD3ACE404472B88E655DA3A5672EEE459CE154DED819304C34D3D6D58E065F6"
+            },
+            {
+              "id": "summary",
+              "sha256": "9B6AE6687069E8BDAE2826D2BB75E22D1ECFAFEB255CC94FB736C165AFD22754"
+            }
+          ]
+        },
+        {
+          "id": "workspace",
+          "name": "Workspace.cs",
+          "layerId": "model",
+          "componentTypeId": "aggregate",
+          "boundaryBindingId": "workspace",
+          "sourceFile": {
+            "path": "Codewise.Model/WorkspaceModel/Aggregates/Workspace.cs",
+            "sha256": "21CEAD1A4B27D73AE7A6B1A6CAFAFA92EE37CA28A3A2903FAB080368AE1931C8"
+          },
+          "placeholderValues": []
+        },
+        {
+          "id": "domain-entity",
+          "name": "DomainEntity",
+          "layerId": "model",
+          "componentTypeId": "domain-entities",
+          "boundaryBindingId": "shared",
+          "sourceFile": {
+            "path": "Codewise.Model/Shared/Entities/DomainEntity.cs",
+            "sha256": "97EFA3036F386EFD49C5D614B8762AB73519E6AC3A5A17E7194636C5062A7971"
+          },
+          "placeholderValues": [
+            {
+              "id": "attributes",
+              "sha256": "A443893B89B9E5042E19B828F4236421646FB0DD08B1B9D5213720968C29BDC2"
+            },
+            {
+              "id": "base",
+              "sha256": "09C90C739E1FAB2F4B7234F97C08D4C369D0979B5A35B4B38D2329BFCCC7107C"
+            },
+            {
+              "id": "behaviors",
+              "sha256": "2F4ABE9EE09628C17A12A0BA521CC1FE2D3F216A9BE45152AF8F01456440F930"
+            },
+            {
+              "id": "construction",
+              "sha256": "D61C68972A53E45410A1EB4504F35DEE6E758DEA12DA7E6EA32047900810E617"
+            },
+            {
+              "id": "namespace",
+              "sha256": "9E2B3AD522A12CDC83B89E0BFA99EDCCBB7B9E97C1D0A343A64E4C1300AC3554"
+            },
+            {
+              "id": "parts",
+              "sha256": "81C08B149321D2944770B9A35E675303E83303DF481CBBF191198DAE05F4F3F8"
+            },
+            {
+              "id": "role",
+              "sha256": "C8D841075DCD323E9DC1AD0787CCE6AC13F91A1E35460E65F58AFB12498AEA98"
+            },
+            {
+              "id": "summary",
+              "sha256": "57159AF46E154E2EFE816C861013A9950082D91EBF38F7ADEC1175896609FC98"
+            }
+          ]
+        },
+        {
+          "id": "module",
+          "name": "Module",
+          "layerId": "model",
+          "componentTypeId": "domain-entities",
+          "boundaryBindingId": "software-architecture",
+          "sourceFile": {
+            "path": "Codewise.Model/ArchitectureModel/Entities/Module.cs",
+            "sha256": "31997531EE0DB53446825C1F40AF3A5A86B2804243260659F619C66EC8CDEE37"
+          },
+          "placeholderValues": [
+            {
+              "id": "attributes",
+              "sha256": "ED55127F5EF4D4FBF3D614AD2A6392C1CFF857E5C91BC613A1DC160DB81F2627"
+            },
+            {
+              "id": "base",
+              "sha256": "55FE2C5EEF4B677CA18273AE2CD71DDEDA11344EF5E73DE30963BF727EBA6634"
+            },
+            {
+              "id": "behaviors",
+              "sha256": "B2AD98132C7B6A2D1B58CF9BD9A42FFDB15E9DC700CACF8777F8BBE24CFAD344"
+            },
+            {
+              "id": "construction",
+              "sha256": "A5C80AC9E3CDA51037E3D17D2CE33CBEF5A89971A837595076120B93B8EE28C4"
+            },
+            {
+              "id": "namespace",
+              "sha256": "4A5A284930ED70F8739DB3E862CB074A211F7BF4C03F43B6DBD2C4FA9E65B543"
+            },
+            {
+              "id": "parts",
+              "sha256": "1E621AD87B36F6DA367EFA971610A220D53DB4A26B18A6FC7598C28C120EE271"
+            },
+            {
+              "id": "role",
+              "sha256": "2BD3ACE404472B88E655DA3A5672EEE459CE154DED819304C34D3D6D58E065F6"
+            },
+            {
+              "id": "summary",
+              "sha256": "9B6AE6687069E8BDAE2826D2BB75E22D1ECFAFEB255CC94FB736C165AFD22754"
+            }
+          ]
+        },
+        {
+          "id": "layer",
+          "name": "Layer",
+          "layerId": "model",
+          "componentTypeId": "domain-entities",
+          "boundaryBindingId": "software-architecture",
+          "sourceFile": {
+            "path": "Codewise.Model/ArchitectureModel/Entities/Layer.cs",
+            "sha256": "BFB2C7A9BE23CC69CCEDB224F8234603218542C485411E1401720E00755291F6"
+          },
+          "placeholderValues": [
+            {
+              "id": "attributes",
+              "sha256": "F8E52358E50DBBA1BB10A5F3832EDD631565339FF4D98FC1505182FC5C445AB5"
+            },
+            {
+              "id": "base",
+              "sha256": "55FE2C5EEF4B677CA18273AE2CD71DDEDA11344EF5E73DE30963BF727EBA6634"
+            },
+            {
+              "id": "behaviors",
+              "sha256": "02E605EA88D36AA1A7C7F95A3C958747E2CA8DE1A95B89CC90EFB043288CDB93"
+            },
+            {
+              "id": "construction",
+              "sha256": "40AAC1CA90D6BB8B254134F22DCA17568EC89AC62CE07F556C019A6021CD0780"
+            },
+            {
+              "id": "parts",
+              "sha256": "18F6F37F8127C54320D6E566A2935570D1CFDF1C95FCC1291D3AB9CEC4915E8D"
+            },
+            {
+              "id": "role",
+              "sha256": "2BD3ACE404472B88E655DA3A5672EEE459CE154DED819304C34D3D6D58E065F6"
+            },
+            {
+              "id": "namespace",
+              "sha256": "4A5A284930ED70F8739DB3E862CB074A211F7BF4C03F43B6DBD2C4FA9E65B543"
+            },
+            {
+              "id": "summary",
+              "sha256": "4319A9C723B79D229A9E4DDE226E42B6099C3764BD69D7ECF2E2E25A0F8EE7F2"
+            }
+          ]
+        },
+        {
+          "id": "boundary",
+          "name": "Boundary",
+          "layerId": "model",
+          "componentTypeId": "domain-entities",
+          "boundaryBindingId": "software-architecture",
+          "sourceFile": {
+            "path": "Codewise.Model/ArchitectureModel/Entities/Boundary.cs",
+            "sha256": "1ECC5B3B3EC26CCAC99E185D3BCF7DA4A89A4EDD29E3CF2F22F25AC902B61A91"
+          },
+          "placeholderValues": [
+            {
+              "id": "attributes",
+              "sha256": "99761FA1A47DEEB8BEC3CC47F2CDC1DEFBDCE7C48DC8CB9123F5148409966088"
+            },
+            {
+              "id": "base",
+              "sha256": "55FE2C5EEF4B677CA18273AE2CD71DDEDA11344EF5E73DE30963BF727EBA6634"
+            },
+            {
+              "id": "behaviors",
+              "sha256": "B33AD8C872AD2B771740D56569DA975ED329687F813AD105F761388E95BD9F29"
+            },
+            {
+              "id": "construction",
+              "sha256": "F430212007FF554AD777D1D6B50C2262E9FA80A06020573E78C73FE303D2332E"
+            },
+            {
+              "id": "parts",
+              "sha256": "EC7FCFDCC5FA7466DC8DD3D7824143380DAEBB666641BF7D11DB899D9BCC363C"
+            },
+            {
+              "id": "role",
+              "sha256": "2BD3ACE404472B88E655DA3A5672EEE459CE154DED819304C34D3D6D58E065F6"
+            },
+            {
+              "id": "namespace",
+              "sha256": "4A5A284930ED70F8739DB3E862CB074A211F7BF4C03F43B6DBD2C4FA9E65B543"
+            },
+            {
+              "id": "summary",
+              "sha256": "615CC0F68C18E9406A017227A09D59E66C586697CE72F9F97AA0C5FFF63BB648"
+            }
+          ]
+        },
+        {
+          "id": "component-type",
+          "name": "ComponentType",
+          "layerId": "model",
+          "componentTypeId": "domain-entities",
+          "boundaryBindingId": "software-architecture",
+          "sourceFile": {
+            "path": "Codewise.Model/ArchitectureModel/Entities/ComponentType.cs",
+            "sha256": "5EDFB64CAFE0BA7902D1BB7BEAECBAB4A163E62D39FFBE26458D1D5547F9D49D"
+          },
+          "placeholderValues": [
+            {
+              "id": "attributes",
+              "sha256": "3A473EE214989C79338340592BD93E3AA52435E4908711699CCE06D40C633A19"
+            },
+            {
+              "id": "base",
+              "sha256": "55FE2C5EEF4B677CA18273AE2CD71DDEDA11344EF5E73DE30963BF727EBA6634"
+            },
+            {
+              "id": "behaviors",
+              "sha256": "A8B6BEB5BB261D3078DE3C78F7A2A1A75B7CA5CCC6651D3F2489477BF7E9B969"
+            },
+            {
+              "id": "construction",
+              "sha256": "F2DEFB014A129E4CDB3CBC8428EC98ACC2B9DF8941191AEFE365935ADCDE6ADE"
+            },
+            {
+              "id": "namespace",
+              "sha256": "4A5A284930ED70F8739DB3E862CB074A211F7BF4C03F43B6DBD2C4FA9E65B543"
+            },
+            {
+              "id": "parts",
+              "sha256": "42E8424CA326EA855030FB0C98FF2A66A3402B7F78AF9C796E6CEFFD73902DBB"
+            },
+            {
+              "id": "role",
+              "sha256": "2BD3ACE404472B88E655DA3A5672EEE459CE154DED819304C34D3D6D58E065F6"
+            },
+            {
+              "id": "summary",
+              "sha256": "9B6AE6687069E8BDAE2826D2BB75E22D1ECFAFEB255CC94FB736C165AFD22754"
+            }
+          ]
+        },
+        {
+          "id": "component",
+          "name": "Component",
+          "layerId": "model",
+          "componentTypeId": "domain-entities",
+          "boundaryBindingId": "software-architecture",
+          "sourceFile": {
+            "path": "Codewise.Model/ArchitectureModel/Entities/Component.cs",
+            "sha256": "27AC5B43DDA487F2EC65EC751E3CD0C95D0DD2D1115235DEFD5E7D524A4749C3"
+          },
+          "placeholderValues": [
+            {
+              "id": "attributes",
+              "sha256": "CE4A828041073593E39630ABBB5180CF4B0E2A1FD415CE7B81506DC64026AD5C"
+            },
+            {
+              "id": "base",
+              "sha256": "55FE2C5EEF4B677CA18273AE2CD71DDEDA11344EF5E73DE30963BF727EBA6634"
+            },
+            {
+              "id": "behaviors",
+              "sha256": "F28DB0DC6438DD0BE2C327B59B6FE5186FA551B2CA67AE5D47F60109289995DE"
+            },
+            {
+              "id": "construction",
+              "sha256": "1E494967919B4CAE762F4FE999CD7E34AA6EE6F5FBD42ADF880E5AEAC10F3CEB"
+            },
+            {
+              "id": "namespace",
+              "sha256": "4A5A284930ED70F8739DB3E862CB074A211F7BF4C03F43B6DBD2C4FA9E65B543"
+            },
+            {
+              "id": "parts",
+              "sha256": "700F3166A05B21D19930148EDF25EC8A12B53A8AF84C81E5BE59C33312A9E060"
+            },
+            {
+              "id": "role",
+              "sha256": "2BD3ACE404472B88E655DA3A5672EEE459CE154DED819304C34D3D6D58E065F6"
+            },
+            {
+              "id": "summary",
+              "sha256": "9B6AE6687069E8BDAE2826D2BB75E22D1ECFAFEB255CC94FB736C165AFD22754"
+            }
+          ]
+        },
+        {
+          "id": "capability-type",
+          "name": "CapabilityType",
+          "layerId": "model",
+          "componentTypeId": "domain-entities",
+          "boundaryBindingId": "software-architecture",
+          "sourceFile": {
+            "path": "Codewise.Model/ArchitectureModel/Entities/CapabilityType.cs",
+            "sha256": "E02E72A3DB99D5DB1851DDCF3B6D7DBA839DA19C7F2781558F4E5DCDAE741F07"
+          },
+          "placeholderValues": [
+            {
+              "id": "attributes",
+              "sha256": "ED55127F5EF4D4FBF3D614AD2A6392C1CFF857E5C91BC613A1DC160DB81F2627"
+            },
+            {
+              "id": "base",
+              "sha256": "55FE2C5EEF4B677CA18273AE2CD71DDEDA11344EF5E73DE30963BF727EBA6634"
+            },
+            {
+              "id": "behaviors",
+              "sha256": "50A81C26DA9463C748B32EB7889771F851C01E5A418A79A9DE16A8FD37B0B71A"
+            },
+            {
+              "id": "construction",
+              "sha256": "A5C80AC9E3CDA51037E3D17D2CE33CBEF5A89971A837595076120B93B8EE28C4"
+            },
+            {
+              "id": "namespace",
+              "sha256": "4A5A284930ED70F8739DB3E862CB074A211F7BF4C03F43B6DBD2C4FA9E65B543"
+            },
+            {
+              "id": "parts",
+              "sha256": "AAD92106E2D92DCEBE4258EB54B0C869B14C8A82A4099C7438F5FA564C9DAC69"
+            },
+            {
+              "id": "role",
+              "sha256": "2BD3ACE404472B88E655DA3A5672EEE459CE154DED819304C34D3D6D58E065F6"
+            },
+            {
+              "id": "summary",
+              "sha256": "9B6AE6687069E8BDAE2826D2BB75E22D1ECFAFEB255CC94FB736C165AFD22754"
+            }
+          ]
+        },
+        {
+          "id": "capability",
+          "name": "Capability",
+          "layerId": "model",
+          "componentTypeId": "domain-entities",
+          "boundaryBindingId": "software-architecture",
+          "sourceFile": {
+            "path": "Codewise.Model/ArchitectureModel/Entities/Capability.cs",
+            "sha256": "18D0292FE351F121E5365F0D82B8336913FDB1CC3DB1911EF6690D17E61C99F8"
+          },
+          "placeholderValues": [
+            {
+              "id": "attributes",
+              "sha256": "57AEB134B5580B93CE38D2DD78C7B0DD7BD6618D10D1F8E271CAF4D6BFDA2506"
+            },
+            {
+              "id": "base",
+              "sha256": "55FE2C5EEF4B677CA18273AE2CD71DDEDA11344EF5E73DE30963BF727EBA6634"
+            },
+            {
+              "id": "behaviors",
+              "sha256": "0F8F70336A7DC89DCACD2246B84038A8FD46D678068735B3E2E73E3A50F97BE2"
+            },
+            {
+              "id": "construction",
+              "sha256": "964EBB174B7E0D733C7DE6B428CFD86A68ECFAD896F62BC7C63B258DD1D6837E"
+            },
+            {
+              "id": "namespace",
+              "sha256": "4A5A284930ED70F8739DB3E862CB074A211F7BF4C03F43B6DBD2C4FA9E65B543"
+            },
+            {
+              "id": "parts",
+              "sha256": "81C08B149321D2944770B9A35E675303E83303DF481CBBF191198DAE05F4F3F8"
+            },
+            {
+              "id": "role",
+              "sha256": "2BD3ACE404472B88E655DA3A5672EEE459CE154DED819304C34D3D6D58E065F6"
+            },
+            {
+              "id": "summary",
+              "sha256": "9B6AE6687069E8BDAE2826D2BB75E22D1ECFAFEB255CC94FB736C165AFD22754"
+            }
+          ]
+        },
+        {
+          "id": "feature",
+          "name": "Feature",
+          "layerId": "model",
+          "componentTypeId": "domain-entities",
+          "boundaryBindingId": "software-architecture",
+          "sourceFile": {
+            "path": "Codewise.Model/ArchitectureModel/Entities/Feature.cs",
+            "sha256": "BD222B4167F6CA46EB6F7A797A598B2DB2A32F8FD50D9FCB4DE4211E80A6DDA4"
+          },
+          "placeholderValues": [
+            {
+              "id": "attributes",
+              "sha256": "ED55127F5EF4D4FBF3D614AD2A6392C1CFF857E5C91BC613A1DC160DB81F2627"
+            },
+            {
+              "id": "base",
+              "sha256": "55FE2C5EEF4B677CA18273AE2CD71DDEDA11344EF5E73DE30963BF727EBA6634"
+            },
+            {
+              "id": "behaviors",
+              "sha256": "DE64D837900F5F7B4A9BBC3C5F78FE3BA32F22FFA7BE936D15A4DF8D1BA4883A"
+            },
+            {
+              "id": "construction",
+              "sha256": "DA735F7351007295AA8EC2E6B986E6E7038FC2EE2EBC90FABC78B50033635547"
+            },
+            {
+              "id": "namespace",
+              "sha256": "4A5A284930ED70F8739DB3E862CB074A211F7BF4C03F43B6DBD2C4FA9E65B543"
+            },
+            {
+              "id": "parts",
+              "sha256": "91B98F4C2B315D7F345AB3BD50C8E72CAB6569F9EA097750564ACF6DC15620ED"
+            },
+            {
+              "id": "role",
+              "sha256": "2BD3ACE404472B88E655DA3A5672EEE459CE154DED819304C34D3D6D58E065F6"
+            },
+            {
+              "id": "summary",
+              "sha256": "9B6AE6687069E8BDAE2826D2BB75E22D1ECFAFEB255CC94FB736C165AFD22754"
+            }
+          ]
+        },
+        {
+          "id": "layer-kind",
+          "name": "LayerKind",
+          "layerId": "model",
+          "componentTypeId": "domain-enums",
+          "boundaryBindingId": "software-architecture",
+          "sourceFile": {
+            "path": "Codewise.Model/ArchitectureModel/Enums/LayerKind.cs",
+            "sha256": "BCDB4A53E3FB015EC6E9CB1378E0633424E02AACF9413B635055E00D49A4204D"
+          },
+          "placeholderValues": [
+            {
+              "id": "namespace",
+              "sha256": "4A5A284930ED70F8739DB3E862CB074A211F7BF4C03F43B6DBD2C4FA9E65B543"
+            },
+            {
+              "id": "summary",
+              "sha256": "4319A9C723B79D229A9E4DDE226E42B6099C3764BD69D7ECF2E2E25A0F8EE7F2"
+            },
+            {
+              "id": "values",
+              "sha256": "05E77E3EAE9A78BC149FF53EB6F4012C63AC1071C7C8D7745711C71197E25382"
+            }
+          ]
+        },
+        {
+          "id": "workspace-file-status",
+          "name": "WorkspaceFileStatus.cs",
+          "layerId": "model",
+          "componentTypeId": "domain-enums",
+          "boundaryBindingId": "workspace",
+          "sourceFile": {
+            "path": "Codewise.Model/WorkspaceModel/Enums/WorkspaceFileStatus.cs",
+            "sha256": "341ABB18D2FC03FB1995BB273A37F7D95092137FA143FF40AD7E6C45BA66B2F5"
+          },
+          "placeholderValues": []
+        },
+        {
+          "id": "capability-slot",
+          "name": "CapabilitySlot.cs",
+          "layerId": "model",
+          "componentTypeId": "value-object-records",
+          "boundaryBindingId": "software-architecture",
+          "sourceFile": {
+            "path": "Codewise.Model/ArchitectureModel/ValueObjects/CapabilitySlot.cs",
+            "sha256": "2B489D88393CB40363FA646DD34872368724B9394E0A4FBF700DBFB147C4F1FB"
+          },
+          "placeholderValues": [
+            {
+              "id": "behaviors",
+              "sha256": "020C3F2F365CFB3BC933D1F839257CEE40947BE3EA568292BF478337ABA7FB52"
+            },
+            {
+              "id": "construction",
+              "sha256": "DC9780BF72E82A03D453D87A9251F83E9D8234B1F4197C5C75A11B0FB3388094"
+            },
+            {
+              "id": "namespace",
+              "sha256": "4A5A284930ED70F8739DB3E862CB074A211F7BF4C03F43B6DBD2C4FA9E65B543"
+            },
+            {
+              "id": "summary",
+              "sha256": "9B6AE6687069E8BDAE2826D2BB75E22D1ECFAFEB255CC94FB736C165AFD22754"
+            }
+          ]
+        },
+        {
+          "id": "capability-reference",
+          "name": "CapabilityReference.cs",
+          "layerId": "model",
+          "componentTypeId": "value-object-records",
+          "boundaryBindingId": "software-architecture",
+          "sourceFile": {
+            "path": "Codewise.Model/ArchitectureModel/ValueObjects/CapabilityReference.cs",
+            "sha256": "8B03707115FF2D32318472E0A0A07DAA882A4739E9A4266287C7838169ADE886"
+          },
+          "placeholderValues": [
+            {
+              "id": "behaviors",
+              "sha256": "5DCF219DDF0E93F1E2D5D42929BC4E9874498ACCF0FFDA8D85D3841A83C9514B"
+            },
+            {
+              "id": "construction",
+              "sha256": "04C1433202D3E6035805B05286A081CD1F6B7696C17C76B78A858550CF499E26"
+            },
+            {
+              "id": "namespace",
+              "sha256": "4A5A284930ED70F8739DB3E862CB074A211F7BF4C03F43B6DBD2C4FA9E65B543"
+            },
+            {
+              "id": "summary",
+              "sha256": "9B6AE6687069E8BDAE2826D2BB75E22D1ECFAFEB255CC94FB736C165AFD22754"
+            }
+          ]
+        },
+        {
+          "id": "placeholder-value",
+          "name": "PlaceholderValue.cs",
+          "layerId": "model",
+          "componentTypeId": "value-object-records",
+          "boundaryBindingId": "software-architecture",
+          "sourceFile": {
+            "path": "Codewise.Model/ArchitectureModel/ValueObjects/PlaceholderValue.cs",
+            "sha256": "91906D71B6D7846DD8497B641F06B685B075F4AC4158FDC0C95E03E6F32F5084"
+          },
+          "placeholderValues": [
+            {
+              "id": "behaviors",
+              "sha256": "020C3F2F365CFB3BC933D1F839257CEE40947BE3EA568292BF478337ABA7FB52"
+            },
+            {
+              "id": "construction",
+              "sha256": "FA11E11215D7E4EADE8A03BE217E22F5724A6F4595D9910A425A5CB48254D9C2"
+            },
+            {
+              "id": "namespace",
+              "sha256": "4A5A284930ED70F8739DB3E862CB074A211F7BF4C03F43B6DBD2C4FA9E65B543"
+            },
+            {
+              "id": "summary",
+              "sha256": "9B6AE6687069E8BDAE2826D2BB75E22D1ECFAFEB255CC94FB736C165AFD22754"
+            }
+          ]
+        },
+        {
+          "id": "parsed-scalar",
+          "name": "ParsedScalar.cs",
+          "layerId": "model",
+          "componentTypeId": "value-object-records",
+          "boundaryBindingId": "shared",
+          "sourceFile": {
+            "path": "Codewise.Model/Shared/ValueObjects/ParsedScalar.cs",
+            "sha256": "AD24C7760CBFF54BA9DF95468E778931342274A6993992478332D18FAD899350"
+          },
+          "placeholderValues": []
+        },
+        {
+          "id": "workspace-file",
+          "name": "WorkspaceFile.cs",
+          "layerId": "model",
+          "componentTypeId": "value-object-records",
+          "boundaryBindingId": "workspace",
+          "sourceFile": {
+            "path": "Codewise.Model/WorkspaceModel/ValueObjects/WorkspaceFile.cs",
+            "sha256": "390D617DB9B6F847B2E2648BA344033316961B1221A418CF086EB4F73BD68E51"
+          },
+          "placeholderValues": []
+        },
+        {
+          "id": "placeholder-binding",
+          "name": "PlaceholderBinding.cs",
+          "layerId": "model",
+          "componentTypeId": "value-object-records",
+          "boundaryBindingId": "software-architecture",
+          "sourceFile": {
+            "path": "Codewise.Model/ArchitectureModel/ValueObjects/PlaceholderBinding.cs",
+            "sha256": "6BC137B640350E9CA41905F42B0B2F7B1AD43DF302546AD0A96B3455BAF64092"
+          },
+          "placeholderValues": []
+        },
+        {
+          "id": "source-file",
+          "name": "SourceFile.cs",
+          "layerId": "model",
+          "componentTypeId": "constructed-value-objects",
+          "boundaryBindingId": "software-architecture",
+          "sourceFile": {
+            "path": "Codewise.Model/ArchitectureModel/ValueObjects/SourceFile.cs",
+            "sha256": "395E5BCA989FB8361F52834853BF95A313424F48A7018162CBC27C9E295B5435"
+          },
+          "placeholderValues": [
+            {
+              "id": "behaviors",
+              "sha256": "6841FFA62D3A4773D701AFE462E0D4986D4E8E02A811527CB073CB78FA2A5B91"
+            },
+            {
+              "id": "components",
+              "sha256": "D733E4989155DB1758409EC9B6725903764C225AC81D4699F925BDB4E9A24556"
+            },
+            {
+              "id": "construction",
+              "sha256": "EADDDEE421E2CA11E5FBAB1B137D300F8AF759B3232E2CB3B145C7552F05C00F"
+            },
+            {
+              "id": "namespace",
+              "sha256": "4A5A284930ED70F8739DB3E862CB074A211F7BF4C03F43B6DBD2C4FA9E65B543"
+            },
+            {
+              "id": "shape",
+              "sha256": "CC517A745F3DF4B17A342964FA221864BC39C0DBDF643685E2276E5B0437372C"
+            },
+            {
+              "id": "summary",
+              "sha256": "BB066F2108D8EB1285432BF6174AD696F32DF138A5D88E5969C2182F1E3A584D"
+            },
+            {
+              "id": "usings",
+              "sha256": "4EF215BD3A0D94C43854D3A79104983E265AAF08EFC5B54E995FD64D4425DA0E"
+            }
+          ]
+        },
+        {
+          "id": "component-placeholder",
+          "name": "ComponentPlaceholder.cs",
+          "layerId": "model",
+          "componentTypeId": "constructed-value-objects",
+          "boundaryBindingId": "software-architecture",
+          "sourceFile": {
+            "path": "Codewise.Model/ArchitectureModel/ValueObjects/ComponentPlaceholder.cs",
+            "sha256": "FF094A9D31574291B56BDCDD3F4AFD6F3857DA0749D81F955456688E66F6BC99"
+          },
+          "placeholderValues": [
+            {
+              "id": "behaviors",
+              "sha256": "020C3F2F365CFB3BC933D1F839257CEE40947BE3EA568292BF478337ABA7FB52"
+            },
+            {
+              "id": "components",
+              "sha256": "777358EB4F2DCE4557FAD339A82235314B6FF7105C7B4686081F8A915B379C25"
+            },
+            {
+              "id": "construction",
+              "sha256": "382048DACC3310F603A0936803FE1FE0732EAA57B6CD50552886821733EC5ABA"
+            },
+            {
+              "id": "namespace",
+              "sha256": "4A5A284930ED70F8739DB3E862CB074A211F7BF4C03F43B6DBD2C4FA9E65B543"
+            },
+            {
+              "id": "shape",
+              "sha256": "CC517A745F3DF4B17A342964FA221864BC39C0DBDF643685E2276E5B0437372C"
+            },
+            {
+              "id": "summary",
+              "sha256": "16B2BCA3AE10FCF35908913E6E8646DFF5D187CCD3E84FF7B99CABBE0D1B47E8"
+            },
+            {
+              "id": "usings",
+              "sha256": "4EF215BD3A0D94C43854D3A79104983E265AAF08EFC5B54E995FD64D4425DA0E"
+            }
+          ]
+        },
+        {
+          "id": "identifier-segment",
+          "name": "IdentifierSegment.cs",
+          "layerId": "model",
+          "componentTypeId": "constructed-value-objects",
+          "boundaryBindingId": "shared",
+          "sourceFile": {
+            "path": "Codewise.Model/Shared/ValueObjects/IdentifierSegment.cs",
+            "sha256": "165F34422092A4FA3CAC86B001D81D2DBF1AC824E1D66819D9060B6135C12A9B"
+          },
+          "placeholderValues": [
+            {
+              "id": "behaviors",
+              "sha256": "168A9880DEBFB12E577420EF726E1406C6861885A291F8640A8161F137ABDF6C"
+            },
+            {
+              "id": "components",
+              "sha256": "5B0B0859693563FDD653F591142761AF836502FF2D13C6895327B781E7A2CF1D"
+            },
+            {
+              "id": "construction",
+              "sha256": "2EBFFE39FA414F7AD2DA5E77EAE4782F3CCB360C8AD6DED003C8ABBA4250247C"
+            },
+            {
+              "id": "namespace",
+              "sha256": "9E2B3AD522A12CDC83B89E0BFA99EDCCBB7B9E97C1D0A343A64E4C1300AC3554"
+            },
+            {
+              "id": "shape",
+              "sha256": "6D5CE4A8CB6474473F22C15AF04EED5BB45096F8B60E23BCB603FD325C168458"
+            },
+            {
+              "id": "summary",
+              "sha256": "198E8E15C5632242A3660C628074C7D9930026E6FA94F56F4E20C2F9EA0775A4"
+            },
+            {
+              "id": "usings",
+              "sha256": "4EF215BD3A0D94C43854D3A79104983E265AAF08EFC5B54E995FD64D4425DA0E"
+            }
+          ]
+        },
+        {
+          "id": "template-member-name",
+          "name": "TemplateMemberName.cs",
+          "layerId": "model",
+          "componentTypeId": "constructed-value-objects",
+          "boundaryBindingId": "shared",
+          "sourceFile": {
+            "path": "Codewise.Model/Shared/ValueObjects/TemplateMemberName.cs",
+            "sha256": "D4C7EE86335799ABFF7C09900BD5C5D2494D0C6D9B5DDD03E664265B3736BE5C"
+          },
+          "placeholderValues": [
+            {
+              "id": "behaviors",
+              "sha256": "2410AE9CEF84754FAE0D8ACFCB7194BA3DEF334DDF144F718B92AA0DF929C2E8"
+            },
+            {
+              "id": "components",
+              "sha256": "5B0B0859693563FDD653F591142761AF836502FF2D13C6895327B781E7A2CF1D"
+            },
+            {
+              "id": "construction",
+              "sha256": "1D25BDE2633F89322618FC047F953082CE03A38390384C48BAC693574E43B96C"
+            },
+            {
+              "id": "namespace",
+              "sha256": "9E2B3AD522A12CDC83B89E0BFA99EDCCBB7B9E97C1D0A343A64E4C1300AC3554"
+            },
+            {
+              "id": "shape",
+              "sha256": "6D5CE4A8CB6474473F22C15AF04EED5BB45096F8B60E23BCB603FD325C168458"
+            },
+            {
+              "id": "summary",
+              "sha256": "9F3121435FBB3A8233609EB42BB1532D3C2CCD61AFF7B80A1AD032BE0588A151"
+            },
+            {
+              "id": "usings",
+              "sha256": "D7BD93E116AEF0F0B0B506C6F4CA957F6D8DAD26C7818292CA9A0391C58835FE"
+            }
+          ]
+        },
+        {
+          "id": "placeholder-field",
+          "name": "PlaceholderField.cs",
+          "layerId": "model",
+          "componentTypeId": "constructed-value-objects",
+          "boundaryBindingId": "software-architecture",
+          "sourceFile": {
+            "path": "Codewise.Model/ArchitectureModel/ValueObjects/PlaceholderField.cs",
+            "sha256": "7182269A30B3823411C17F000844BCC94A8D2603BC5540CAF5CDF0156A3E95BC"
+          },
+          "placeholderValues": [
+            {
+              "id": "behaviors",
+              "sha256": "9B9DAB0F30A62D8F4854445D186722BF3B5D38CA0C4AC8F7AAE6E02E9181E5E2"
+            },
+            {
+              "id": "components",
+              "sha256": "9E40CCBDE7CC99FFE96127C04D8404068C2EA0CA84A2D3092F79EFC0EE26002F"
+            },
+            {
+              "id": "construction",
+              "sha256": "4BA9B00280CBFA255A05735D0CAA1A7BA6E4FD750233F5A4222E41B55BFAE85D"
+            },
+            {
+              "id": "namespace",
+              "sha256": "4A5A284930ED70F8739DB3E862CB074A211F7BF4C03F43B6DBD2C4FA9E65B543"
+            },
+            {
+              "id": "shape",
+              "sha256": "CC517A745F3DF4B17A342964FA221864BC39C0DBDF643685E2276E5B0437372C"
+            },
+            {
+              "id": "summary",
+              "sha256": "8C0C56D1388B0F43E13CB789BA2F0E63EDB9505DF8DBE2B24CC5E2FCE42D353D"
+            },
+            {
+              "id": "usings",
+              "sha256": "4EF215BD3A0D94C43854D3A79104983E265AAF08EFC5B54E995FD64D4425DA0E"
+            }
+          ]
+        },
+        {
+          "id": "glob-pattern",
+          "name": "GlobPattern.cs",
+          "layerId": "model",
+          "componentTypeId": "constructed-value-objects",
+          "boundaryBindingId": "workspace",
+          "sourceFile": {
+            "path": "Codewise.Model/WorkspaceModel/ValueObjects/GlobPattern.cs",
+            "sha256": "E9C2A5B52FFDA110416E528AAA04AE9454E66BD1B0FD2A84056ACCB9C956921F"
+          },
+          "placeholderValues": []
+        },
+        {
+          "id": "module-key",
+          "name": "ModuleKey.cs",
+          "layerId": "model",
+          "componentTypeId": "constructed-value-objects",
+          "boundaryBindingId": "software-architecture",
+          "sourceFile": {
+            "path": "Codewise.Model/ArchitectureModel/ValueObjects/ModuleKey.cs",
+            "sha256": "764036BFC4E6F51ED535F15827B789648FBE111F752631345A24AD0320F39179"
+          },
+          "placeholderValues": []
+        },
+        {
+          "id": "layer-key",
+          "name": "LayerKey.cs",
+          "layerId": "model",
+          "componentTypeId": "constructed-value-objects",
+          "boundaryBindingId": "software-architecture",
+          "sourceFile": {
+            "path": "Codewise.Model/ArchitectureModel/ValueObjects/LayerKey.cs",
+            "sha256": "B4A0E9BCD3067C8784185437C040702A9F625CBEDDE9C8E76A05B0F07CADF869"
+          },
+          "placeholderValues": []
+        },
+        {
+          "id": "boundary-key",
+          "name": "BoundaryKey.cs",
+          "layerId": "model",
+          "componentTypeId": "constructed-value-objects",
+          "boundaryBindingId": "software-architecture",
+          "sourceFile": {
+            "path": "Codewise.Model/ArchitectureModel/ValueObjects/BoundaryKey.cs",
+            "sha256": "3B7E85222CCCFD713C755FFF625C945C76B819DDAF2C5656514416C7980A5BBE"
+          },
+          "placeholderValues": []
+        },
+        {
+          "id": "component-key",
+          "name": "ComponentKey.cs",
+          "layerId": "model",
+          "componentTypeId": "constructed-value-objects",
+          "boundaryBindingId": "software-architecture",
+          "sourceFile": {
+            "path": "Codewise.Model/ArchitectureModel/ValueObjects/ComponentKey.cs",
+            "sha256": "E79BEB5B92525C97B2F1D9B4AE0B5A430C80013499047F524F862E86410C13BE"
+          },
+          "placeholderValues": []
+        },
+        {
+          "id": "component-type-key",
+          "name": "ComponentTypeKey.cs",
+          "layerId": "model",
+          "componentTypeId": "constructed-value-objects",
+          "boundaryBindingId": "software-architecture",
+          "sourceFile": {
+            "path": "Codewise.Model/ArchitectureModel/ValueObjects/ComponentTypeKey.cs",
+            "sha256": "9722C45C7BD670B415D4CD9BFEF46DA761A025D5534058F0ADACA30CBCDF71A7"
+          },
+          "placeholderValues": []
+        },
+        {
+          "id": "capability-type-key",
+          "name": "CapabilityTypeKey.cs",
+          "layerId": "model",
+          "componentTypeId": "constructed-value-objects",
+          "boundaryBindingId": "software-architecture",
+          "sourceFile": {
+            "path": "Codewise.Model/ArchitectureModel/ValueObjects/CapabilityTypeKey.cs",
+            "sha256": "EEF50992C3D0EE86D35F33420E411958B1BAE7156E3AB3131E254A915AFBFF89"
+          },
+          "placeholderValues": []
+        },
+        {
+          "id": "capability-key",
+          "name": "CapabilityKey.cs",
+          "layerId": "model",
+          "componentTypeId": "constructed-value-objects",
+          "boundaryBindingId": "software-architecture",
+          "sourceFile": {
+            "path": "Codewise.Model/ArchitectureModel/ValueObjects/CapabilityKey.cs",
+            "sha256": "903FBEF53129A4607579685F5A7C9F2435150BE16012D4394ED6DD0501507018"
+          },
+          "placeholderValues": []
+        },
+        {
+          "id": "capability-slot-key",
+          "name": "CapabilitySlotKey.cs",
+          "layerId": "model",
+          "componentTypeId": "constructed-value-objects",
+          "boundaryBindingId": "software-architecture",
+          "sourceFile": {
+            "path": "Codewise.Model/ArchitectureModel/ValueObjects/CapabilitySlotKey.cs",
+            "sha256": "E00DA1A2E1891413D1EFB9CAFE9D8CD06C0450ED8DD47D05F55363E6D034C1AA"
+          },
+          "placeholderValues": []
+        },
+        {
+          "id": "feature-key",
+          "name": "FeatureKey.cs",
+          "layerId": "model",
+          "componentTypeId": "constructed-value-objects",
+          "boundaryBindingId": "software-architecture",
+          "sourceFile": {
+            "path": "Codewise.Model/ArchitectureModel/ValueObjects/FeatureKey.cs",
+            "sha256": "6031F2E7D8FDD08CC3241DBF2F7915BC03A0BB405BF4917343A1CDF159FF245E"
+          },
+          "placeholderValues": []
+        },
+        {
+          "id": "placeholder-key",
+          "name": "PlaceholderKey.cs",
+          "layerId": "model",
+          "componentTypeId": "constructed-value-objects",
+          "boundaryBindingId": "software-architecture",
+          "sourceFile": {
+            "path": "Codewise.Model/ArchitectureModel/ValueObjects/PlaceholderKey.cs",
+            "sha256": "6CC896C59DBB380D437286AAA0F7243278BED990B432FE74F2EB471A9CC6FD4E"
+          },
+          "placeholderValues": []
+        },
+        {
+          "id": "placeholder-field-key",
+          "name": "PlaceholderFieldKey.cs",
+          "layerId": "model",
+          "componentTypeId": "constructed-value-objects",
+          "boundaryBindingId": "software-architecture",
+          "sourceFile": {
+            "path": "Codewise.Model/ArchitectureModel/ValueObjects/PlaceholderFieldKey.cs",
+            "sha256": "9895B1705BB5891E22D69AC47FF713E146AD7578AB2CA40701C9BA5DFA5A099D"
+          },
+          "placeholderValues": []
+        },
+        {
+          "id": "placeholder-value-key",
+          "name": "PlaceholderValueKey.cs",
+          "layerId": "model",
+          "componentTypeId": "constructed-value-objects",
+          "boundaryBindingId": "software-architecture",
+          "sourceFile": {
+            "path": "Codewise.Model/ArchitectureModel/ValueObjects/PlaceholderValueKey.cs",
+            "sha256": "72E5AA9F8BEB1B6E7E49EC687576326CA19AFABBAC36EE49B087637A8C1EAF56"
+          },
+          "placeholderValues": []
+        },
+        {
+          "id": "placeholder-value-kind",
+          "name": "PlaceholderValueKind",
+          "layerId": "model",
+          "componentTypeId": "value-object-vocabulary",
+          "boundaryBindingId": "software-architecture",
+          "sourceFile": {
+            "path": "Codewise.Model/ArchitectureModel/Enums/PlaceholderValueKind.cs",
+            "sha256": "62C0384E4DD66BEC79395B94ECB2E7F1ECEA3ED5D0AE8AC355B4C9C492541B36"
+          },
+          "placeholderValues": [
+            {
+              "id": "helper-summary",
+              "sha256": "4516C1FCD34CC30F2CEB5080018045E3DA75615033AB8927F1690F246BC77768"
+            },
+            {
+              "id": "namespace",
+              "sha256": "4A5A284930ED70F8739DB3E862CB074A211F7BF4C03F43B6DBD2C4FA9E65B543"
+            },
+            {
+              "id": "summary",
+              "sha256": "6FB415C81A2961BF5A00C431C4DFBA5BCFBF4FCBC45FAF02F499118002968B55"
+            },
+            {
+              "id": "values",
+              "sha256": "402E56305FD6F53DE5EC1BA3B6D5324AEB46D1ECED5AF75E089FD851B41292C6"
+            }
+          ]
+        },
+        {
+          "id": "component-type-completion-policy",
+          "name": "ComponentTypeCompletionPolicy.cs",
+          "layerId": "model",
+          "componentTypeId": "domain-services",
+          "boundaryBindingId": "software-architecture",
+          "sourceFile": {
+            "path": "Codewise.Model/ArchitectureModel/Services/ComponentTypeCompletionPolicy.cs",
+            "sha256": "794AB3DACCF0118CE56848DD8769EA71BC71A2CCCF8C49BF96DE5C2C105D8B21"
+          },
+          "placeholderValues": []
+        },
+        {
+          "id": "source-file-synchronization",
+          "name": "SourceFileSynchronization.cs",
+          "layerId": "model",
+          "componentTypeId": "domain-services",
+          "boundaryBindingId": "software-architecture",
+          "sourceFile": {
+            "path": "Codewise.Model/ArchitectureModel/Services/SourceFileSynchronization.cs",
+            "sha256": "8A22F838DFDB50B4A047A389F00A3DBDD20CF67C79008AFFB8D053D3996A9A7E"
+          },
+          "placeholderValues": []
+        },
+        {
+          "id": "workspace-file-classifier",
+          "name": "WorkspaceFileClassifier.cs",
+          "layerId": "model",
+          "componentTypeId": "domain-services",
+          "boundaryBindingId": "workspace",
+          "sourceFile": {
+            "path": "Codewise.Model/WorkspaceModel/Services/WorkspaceFileClassifier.cs",
+            "sha256": "BF7E3865EB0E246E9548A977AFB92A1023068F31230E1C7C1A64F81F7733D19C"
+          },
+          "placeholderValues": []
+        },
+        {
+          "id": "ignore-rule-set",
+          "name": "IgnoreRuleSet.cs",
+          "layerId": "model",
+          "componentTypeId": "domain-services",
+          "boundaryBindingId": "workspace",
+          "sourceFile": {
+            "path": "Codewise.Model/WorkspaceModel/Services/IgnoreRuleSet.cs",
+            "sha256": "E4DCEAA020F75D32B18CDB6411856D10339BBE39F1579A749CB075DE08246A4D"
+          },
+          "placeholderValues": []
+        },
+        {
+          "id": "source-file-ignore-defaults",
+          "name": "SourceFileIgnoreDefaults.cs",
+          "layerId": "model",
+          "componentTypeId": "domain-services",
+          "boundaryBindingId": "workspace",
+          "sourceFile": {
+            "path": "Codewise.Model/WorkspaceModel/Services/SourceFileIgnoreDefaults.cs",
+            "sha256": "3CC3AC7806E857FE707CC32AB78AC1C1868D36F82776C4E299A0DA66FF312509"
+          },
+          "placeholderValues": []
+        },
+        {
+          "id": "file-path-template-glob",
+          "name": "FilePathTemplateGlob.cs",
+          "layerId": "model",
+          "componentTypeId": "domain-services",
+          "boundaryBindingId": "workspace",
+          "sourceFile": {
+            "path": "Codewise.Model/WorkspaceModel/Services/FilePathTemplateGlob.cs",
+            "sha256": "C1CDE8F127B4BEF0AFBAF5C850A1C15F8AF067F4A3F4D59FFBCFB464946A587C"
+          },
+          "placeholderValues": []
+        },
+        {
+          "id": "placeholder-value-binder",
+          "name": "PlaceholderValueBinder.cs",
+          "layerId": "model",
+          "componentTypeId": "domain-services",
+          "boundaryBindingId": "software-architecture",
+          "sourceFile": {
+            "path": "Codewise.Model/ArchitectureModel/Services/PlaceholderValueBinder.cs",
+            "sha256": "BD3046EDFE63885722D0978E064DEA0203E0CA53EF3ADAB0FA3371733650806F"
+          },
+          "placeholderValues": []
+        },
+        {
+          "id": "source-file-sync-status",
+          "name": "SourceFileSyncStatus.cs",
+          "layerId": "model",
+          "componentTypeId": "domain-vocabulary",
+          "boundaryBindingId": "software-architecture",
+          "sourceFile": {
+            "path": "Codewise.Model/ArchitectureModel/Enums/SourceFileSyncStatus.cs",
+            "sha256": "2BE22C54C7832CB1AF4B2FBE252F91E210D873D921AA7FD7FAFAF8967CD619FE"
+          },
+          "placeholderValues": []
+        },
+        {
+          "id": "check-component-source-sync",
+          "name": "CheckComponentSourceSync.cs",
+          "layerId": "application",
+          "componentTypeId": "use-case",
+          "boundaryBindingId": "development",
+          "sourceFile": {
+            "path": "Codewise.Application/ComponentAuthoring/Usecases/CheckComponentSourceSync.cs",
+            "sha256": "D8D069730C2D6B124891AC5BAE7835F735D5BB7C4ECDE10A49A9492DEB91DD6A"
+          },
+          "placeholderValues": []
+        },
+        {
+          "id": "create-boundary",
+          "name": "CreateBoundary.cs",
+          "layerId": "application",
+          "componentTypeId": "use-case",
+          "boundaryBindingId": "system-design",
+          "sourceFile": {
+            "path": "Codewise.Application/BoundaryEditing/Usecases/CreateBoundary.cs",
+            "sha256": "1C945484D1929E39DBEA34F0824CAB1E0ABE31DF5443FE1623C5FA261170B4EA"
+          },
+          "placeholderValues": []
+        },
+        {
+          "id": "create-component-type",
+          "name": "CreateComponentType.cs",
+          "layerId": "application",
+          "componentTypeId": "use-case",
+          "boundaryBindingId": "software-architecture",
+          "sourceFile": {
+            "path": "Codewise.Application/ComponentDesign/Usecases/CreateComponentType.cs",
+            "sha256": "09EA77640C4FA2DF35D271C8FC432B74812F69F1028CD323AE8BE3FE060F3CD9"
+          },
+          "placeholderValues": []
+        },
+        {
+          "id": "create-layer",
+          "name": "CreateLayer.cs",
+          "layerId": "application",
+          "componentTypeId": "use-case",
+          "boundaryBindingId": "software-architecture",
+          "sourceFile": {
+            "path": "Codewise.Application/LayerEditing/Usecases/CreateLayer.cs",
+            "sha256": "E4977B97CED5524CA9598D1069B6CD6C2D192B391877DBC5866F79C88C347CA5"
+          },
+          "placeholderValues": []
+        },
+        {
+          "id": "get-architecture-model",
+          "name": "GetArchitectureModel.cs",
+          "layerId": "application",
+          "componentTypeId": "use-case",
+          "boundaryBindingId": "read-model",
+          "sourceFile": {
+            "path": "Codewise.Application/ArchitectureExploration/Usecases/GetArchitectureModel.cs",
+            "sha256": "D125A95923235573003836E68FAAB0FFA6F1EA6032C301DB7DD74533FE3B29BD"
+          },
+          "placeholderValues": []
+        },
+        {
+          "id": "get-boundary",
+          "name": "GetBoundary.cs",
+          "layerId": "application",
+          "componentTypeId": "use-case",
+          "boundaryBindingId": "system-design",
+          "sourceFile": {
+            "path": "Codewise.Application/BoundaryEditing/Usecases/GetBoundary.cs",
+            "sha256": "07B85732FD8CE5F81DCC166421A027ABE2981E6732DDAEFAC6DE6C5AB1DDEC7D"
+          },
+          "placeholderValues": []
+        },
+        {
+          "id": "get-component",
+          "name": "GetComponent.cs",
+          "layerId": "application",
+          "componentTypeId": "use-case",
+          "boundaryBindingId": "development",
+          "sourceFile": {
+            "path": "Codewise.Application/ComponentAuthoring/Usecases/GetComponent.cs",
+            "sha256": "DBD0A3E19DE4ADE108489DE1EB319D8A64348B4A966F97EB01C3DFF7ABC56EA5"
+          },
+          "placeholderValues": []
+        },
+        {
+          "id": "get-component-placeholder-values",
+          "name": "GetComponentPlaceholderValues.cs",
+          "layerId": "application",
+          "componentTypeId": "use-case",
+          "boundaryBindingId": "development",
+          "sourceFile": {
+            "path": "Codewise.Application/ComponentAuthoring/Usecases/GetComponentPlaceholderValues.cs",
+            "sha256": "581C182364B2641ACB105099474B7BA76536F71E80757812E85F210AC168138A"
+          },
+          "placeholderValues": []
+        },
+        {
+          "id": "get-component-type",
+          "name": "GetComponentType.cs",
+          "layerId": "application",
+          "componentTypeId": "use-case",
+          "boundaryBindingId": "software-architecture",
+          "sourceFile": {
+            "path": "Codewise.Application/ComponentDesign/Usecases/GetComponentType.cs",
+            "sha256": "7BBBBF5B9D4AF3FF859E014E705597B7D185E64AE55BC1B79DC008C4D7552F19"
+          },
+          "placeholderValues": []
+        },
+        {
+          "id": "get-component-type-content-template",
+          "name": "GetComponentTypeContentTemplate.cs",
+          "layerId": "application",
+          "componentTypeId": "use-case",
+          "boundaryBindingId": "software-architecture",
+          "sourceFile": {
+            "path": "Codewise.Application/ComponentDesign/Usecases/GetComponentTypeContentTemplate.cs",
+            "sha256": "08D4E26A362D4BCAF55E51593AA3621C06B39F7DCC9B93B070A41800D87A4C05"
+          },
+          "placeholderValues": []
+        },
+        {
+          "id": "get-component-type-context",
+          "name": "GetComponentTypeContext.cs",
+          "layerId": "application",
+          "componentTypeId": "use-case",
+          "boundaryBindingId": "software-architecture",
+          "sourceFile": {
+            "path": "Codewise.Application/ComponentDesign/Usecases/GetComponentTypeContext.cs",
+            "sha256": "40594F511DC1D1D3071C41CC79CB2FD07A46E6080F62A8E5336787118310B8DE"
+          },
+          "placeholderValues": []
+        },
+        {
+          "id": "get-component-type-path-template",
+          "name": "GetComponentTypePathTemplate.cs",
+          "layerId": "application",
+          "componentTypeId": "use-case",
+          "boundaryBindingId": "software-architecture",
+          "sourceFile": {
+            "path": "Codewise.Application/ComponentDesign/Usecases/GetComponentTypePathTemplate.cs",
+            "sha256": "605C2107C797C71D6EDDD80F3313C88FF1A059F6FD2A741A57D7CAF2EFD5BFE6"
+          },
+          "placeholderValues": []
+        },
+        {
+          "id": "get-layer",
+          "name": "GetLayer.cs",
+          "layerId": "application",
+          "componentTypeId": "use-case",
+          "boundaryBindingId": "software-architecture",
+          "sourceFile": {
+            "path": "Codewise.Application/LayerEditing/Usecases/GetLayer.cs",
+            "sha256": "6DAA41B0EDADC59DDC937A24E43DD14B5953DA8D501F309A5C26CE5EB6E07481"
+          },
+          "placeholderValues": []
+        },
+        {
+          "id": "get-placeholder-value",
+          "name": "GetPlaceholderValue.cs",
+          "layerId": "application",
+          "componentTypeId": "use-case",
+          "boundaryBindingId": "development",
+          "sourceFile": {
+            "path": "Codewise.Application/ComponentAuthoring/Usecases/GetPlaceholderValue.cs",
+            "sha256": "B3A8B126DDDBD3D21BA8A077E56E8275DC8800E7EAF93AFF8B1203487459F234"
+          },
+          "placeholderValues": []
+        },
+        {
+          "id": "get-source-file-coverage",
+          "name": "GetSourceFileCoverage.cs",
+          "layerId": "application",
+          "componentTypeId": "use-case",
+          "boundaryBindingId": "workspace",
+          "sourceFile": {
+            "path": "Codewise.Application/WorkspaceConformance/Usecases/GetSourceFileCoverage.cs",
+            "sha256": "1629A1F0EACFD9530DBDC886DEDAB56A7D0444F77A4C41F6A1AC9E2E827B4922"
+          },
+          "placeholderValues": [
+            {
+              "id": "body",
+              "sha256": "DE5501CDD598A77B17E2D787646AE84C7E3C813094128FCA51603003115B14FD"
+            },
+            {
+              "id": "class-name",
+              "sha256": "3F3FF037D47A5601FC54CC2D0F6C67E895E41CF76F83F921B73F3DD810F42555"
+            },
+            {
+              "id": "imports",
+              "sha256": "BFF6EFE2804D92C40AB3B02BB5FE0DC79676C241F90D8C4280B6F39F778273E0"
+            },
+            {
+              "id": "members",
+              "sha256": "51DD0C21925CBF29D2B2398027ED25253D37626A5BD1DAAA241E611D2F4B3472"
+            },
+            {
+              "id": "ports",
+              "sha256": "D6390730D705B04103732FA4EA7CE953490E2453CA892FA8796E25A237354B75"
+            },
+            {
+              "id": "returns",
+              "sha256": "7FDE40F2F7E6A48D6410EA16D0926E6F9715BF8A776ABF9289F572C80A970FAA"
+            },
+            {
+              "id": "summary",
+              "sha256": "327C87DB761F639EF3FDDB9F8BBA1D47582AD136FC1831137005361623EB8548"
+            }
+          ]
+        },
+        {
+          "id": "preview-component",
+          "name": "PreviewComponent.cs",
+          "layerId": "application",
+          "componentTypeId": "use-case",
+          "boundaryBindingId": "software-architecture",
+          "sourceFile": {
+            "path": "Codewise.Application/ComponentDesign/Usecases/PreviewComponent.cs",
+            "sha256": "23D171ECF144513DDC23BC0BA0D162D0AF097DCC78EF1402E1FA5DB0931A5274"
+          },
+          "placeholderValues": []
+        },
+        {
+          "id": "register-component",
+          "name": "RegisterComponent.cs",
+          "layerId": "application",
+          "componentTypeId": "use-case",
+          "boundaryBindingId": "development",
+          "sourceFile": {
+            "path": "Codewise.Application/ComponentAuthoring/Usecases/RegisterComponent.cs",
+            "sha256": "BFE8AB72ECE8CB0612DA36058E3331C44B563A5CD606457103EA4BCDE5B60DA5"
+          },
+          "placeholderValues": []
+        },
+        {
+          "id": "set-capability",
+          "name": "SetCapability.cs",
+          "layerId": "application",
+          "componentTypeId": "use-case",
+          "boundaryBindingId": "development",
+          "sourceFile": {
+            "path": "Codewise.Application/CapabilityMapping/Usecases/SetCapability.cs",
+            "sha256": "30F2BFD8E4395F27A74E78C801167BA541CD8F46227ACA69CE01B8F67F1284FC"
+          },
+          "placeholderValues": []
+        },
+        {
+          "id": "set-component",
+          "name": "SetComponent.cs",
+          "layerId": "application",
+          "componentTypeId": "use-case",
+          "boundaryBindingId": "development",
+          "sourceFile": {
+            "path": "Codewise.Application/ComponentAuthoring/Usecases/SetComponent.cs",
+            "sha256": "D255CE1A06CE5C2172E3AC24D007F17E35CC94C3BDCFD6BB639F5530DB6DB5E3"
+          },
+          "placeholderValues": []
+        },
+        {
+          "id": "set-component-type-content-template",
+          "name": "SetComponentTypeContentTemplate.cs",
+          "layerId": "application",
+          "componentTypeId": "use-case",
+          "boundaryBindingId": "software-architecture",
+          "sourceFile": {
+            "path": "Codewise.Application/ComponentDesign/Usecases/SetComponentTypeContentTemplate.cs",
+            "sha256": "D95E3B6293542D6E807D22978378F6456EF83937BA7674DD700C7534DC6C5D8A"
+          },
+          "placeholderValues": []
+        },
+        {
+          "id": "set-component-type-path-template",
+          "name": "SetComponentTypePathTemplate.cs",
+          "layerId": "application",
+          "componentTypeId": "use-case",
+          "boundaryBindingId": "software-architecture",
+          "sourceFile": {
+            "path": "Codewise.Application/ComponentDesign/Usecases/SetComponentTypePathTemplate.cs",
+            "sha256": "278D9402F8E8F7B3742111F8F5066CD6A22DE7BF62F4AFA043AEF723A7046E73"
+          },
+          "placeholderValues": []
+        },
+        {
+          "id": "set-feature",
+          "name": "SetFeature.cs",
+          "layerId": "application",
+          "componentTypeId": "use-case",
+          "boundaryBindingId": "development",
+          "sourceFile": {
+            "path": "Codewise.Application/CapabilityMapping/Usecases/SetFeature.cs",
+            "sha256": "EEF8D16D383451AA7DD29F424B8DA49243941F5646B226377BBF4DD158312E62"
+          },
+          "placeholderValues": []
+        },
+        {
+          "id": "set-placeholder-value",
+          "name": "SetPlaceholderValue.cs",
+          "layerId": "application",
+          "componentTypeId": "use-case",
+          "boundaryBindingId": "development",
+          "sourceFile": {
+            "path": "Codewise.Application/ComponentAuthoring/Usecases/SetPlaceholderValue.cs",
+            "sha256": "0D62CF8F16166318615678BD472107402BF8E29449670D2B9E3C769DC5D1BD0C"
+          },
+          "placeholderValues": []
+        },
+        {
+          "id": "update-boundary",
+          "name": "UpdateBoundary.cs",
+          "layerId": "application",
+          "componentTypeId": "use-case",
+          "boundaryBindingId": "system-design",
+          "sourceFile": {
+            "path": "Codewise.Application/BoundaryEditing/Usecases/UpdateBoundary.cs",
+            "sha256": "6FE96FE56657F77A51D7443BD304506E13C8E2DF229F22D1FF895ED7CD17DB17"
+          },
+          "placeholderValues": []
+        },
+        {
+          "id": "update-component",
+          "name": "UpdateComponent.cs",
+          "layerId": "application",
+          "componentTypeId": "use-case",
+          "boundaryBindingId": "development",
+          "sourceFile": {
+            "path": "Codewise.Application/ComponentAuthoring/Usecases/UpdateComponent.cs",
+            "sha256": "99E03A17D3912C38A9E4541D3A4C578F0EDAFA90C92B2CDB25F9932F83153DF3"
+          },
+          "placeholderValues": []
+        },
+        {
+          "id": "update-component-type",
+          "name": "UpdateComponentType.cs",
+          "layerId": "application",
+          "componentTypeId": "use-case",
+          "boundaryBindingId": "software-architecture",
+          "sourceFile": {
+            "path": "Codewise.Application/ComponentDesign/Usecases/UpdateComponentType.cs",
+            "sha256": "D00EC01853DC59AB41A74098AEEE0C70CFD1F5CE37EC5F58A456F35FE1DA0E23"
+          },
+          "placeholderValues": []
+        },
+        {
+          "id": "update-layer",
+          "name": "UpdateLayer.cs",
+          "layerId": "application",
+          "componentTypeId": "use-case",
+          "boundaryBindingId": "software-architecture",
+          "sourceFile": {
+            "path": "Codewise.Application/LayerEditing/Usecases/UpdateLayer.cs",
+            "sha256": "4A0C5472F163C6F7DB7E2FEBF57A34AEBDC5C39A05AE3EB431F6512D3D466BD1"
+          },
+          "placeholderValues": []
+        },
+        {
+          "id": "architecture-boundary",
+          "name": "ArchitectureBoundary.cs",
+          "layerId": "application",
+          "componentTypeId": "contract",
+          "boundaryBindingId": "read-model",
+          "sourceFile": {
+            "path": "Codewise.Application/ArchitectureExploration/Contracts/ArchitectureBoundary.cs",
+            "sha256": "36E130480A996033220F5F3B615A68B6511336D65C1FA580D831DC7C7E620E8C"
+          },
+          "placeholderValues": []
+        },
+        {
+          "id": "architecture-capability",
+          "name": "ArchitectureCapability.cs",
+          "layerId": "application",
+          "componentTypeId": "contract",
+          "boundaryBindingId": "read-model",
+          "sourceFile": {
+            "path": "Codewise.Application/ArchitectureExploration/Contracts/ArchitectureCapability.cs",
+            "sha256": "6E93F16B0EC3374C690974B93B6F1FACFD40D375012F87DF5153B97D1F1EB540"
+          },
+          "placeholderValues": []
+        },
+        {
+          "id": "architecture-capability-slot",
+          "name": "ArchitectureCapabilitySlot.cs",
+          "layerId": "application",
+          "componentTypeId": "contract",
+          "boundaryBindingId": "read-model",
+          "sourceFile": {
+            "path": "Codewise.Application/ArchitectureExploration/Contracts/ArchitectureCapabilitySlot.cs",
+            "sha256": "902047089E40E42D9C735ED992265C12652CE2E01F8E1C594FE551AED5F6584F"
+          },
+          "placeholderValues": []
+        },
+        {
+          "id": "architecture-capability-type",
+          "name": "ArchitectureCapabilityType.cs",
+          "layerId": "application",
+          "componentTypeId": "contract",
+          "boundaryBindingId": "read-model",
+          "sourceFile": {
+            "path": "Codewise.Application/ArchitectureExploration/Contracts/ArchitectureCapabilityType.cs",
+            "sha256": "6CD186AB2E4100B2D8D172CBD7CE71FFE438AAB5F9261E177898D9F57202A287"
+          },
+          "placeholderValues": []
+        },
+        {
+          "id": "architecture-component",
+          "name": "ArchitectureComponent.cs",
+          "layerId": "application",
+          "componentTypeId": "contract",
+          "boundaryBindingId": "read-model",
+          "sourceFile": {
+            "path": "Codewise.Application/ArchitectureExploration/Contracts/ArchitectureComponent.cs",
+            "sha256": "C70655BF30B7758E7B43F2448898D595F03D21BCFDC2F951AE96B6585ACE2A3C"
+          },
+          "placeholderValues": []
+        },
+        {
+          "id": "architecture-component-type",
+          "name": "ArchitectureComponentType.cs",
+          "layerId": "application",
+          "componentTypeId": "contract",
+          "boundaryBindingId": "read-model",
+          "sourceFile": {
+            "path": "Codewise.Application/ArchitectureExploration/Contracts/ArchitectureComponentType.cs",
+            "sha256": "8DFEF35F86A41D2107FF05CF4B4C145E424CFFB966999C5F7CBC4801ACF350CB"
+          },
+          "placeholderValues": []
+        },
+        {
+          "id": "architecture-feature",
+          "name": "ArchitectureFeature.cs",
+          "layerId": "application",
+          "componentTypeId": "contract",
+          "boundaryBindingId": "read-model",
+          "sourceFile": {
+            "path": "Codewise.Application/ArchitectureExploration/Contracts/ArchitectureFeature.cs",
+            "sha256": "375059DBBCF8AD271BB1D6300AD7E8BF838B5CB25F813BAD0A508CBD6F98BB92"
+          },
+          "placeholderValues": []
+        },
+        {
+          "id": "architecture-layer",
+          "name": "ArchitectureLayer.cs",
+          "layerId": "application",
+          "componentTypeId": "contract",
+          "boundaryBindingId": "read-model",
+          "sourceFile": {
+            "path": "Codewise.Application/ArchitectureExploration/Contracts/ArchitectureLayer.cs",
+            "sha256": "D3A0825EC228777B35C55619B370A24A0EF381CEF8C768CF257F7C6A65C498D7"
+          },
+          "placeholderValues": []
+        },
+        {
+          "id": "architecture-model-item",
+          "name": "ArchitectureModelItem.cs",
+          "layerId": "application",
+          "componentTypeId": "contract",
+          "boundaryBindingId": "read-model",
+          "sourceFile": {
+            "path": "Codewise.Application/ArchitectureExploration/Contracts/ArchitectureModelItem.cs",
+            "sha256": "F226585343D5A3CA1E5DBB148378B1062122E55920C25430635BC192ADA433B9"
+          },
+          "placeholderValues": []
+        },
+        {
+          "id": "architecture-module",
+          "name": "ArchitectureModule.cs",
+          "layerId": "application",
+          "componentTypeId": "contract",
+          "boundaryBindingId": "read-model",
+          "sourceFile": {
+            "path": "Codewise.Application/ArchitectureExploration/Contracts/ArchitectureModule.cs",
+            "sha256": "BA2CCA12138406807168855101E82A5DD032ABB329E8DD0284F5F5DAFE51B8A5"
+          },
+          "placeholderValues": []
+        },
+        {
+          "id": "architecture-placeholder",
+          "name": "ArchitecturePlaceholder.cs",
+          "layerId": "application",
+          "componentTypeId": "contract",
+          "boundaryBindingId": "read-model",
+          "sourceFile": {
+            "path": "Codewise.Application/ArchitectureExploration/Contracts/ArchitecturePlaceholder.cs",
+            "sha256": "278744BCFAA0CD6172A90AA15542EE39B986647AEE445792210E3E47B9E3777E"
+          },
+          "placeholderValues": []
+        },
+        {
+          "id": "architecture-placeholder-field",
+          "name": "ArchitecturePlaceholderField.cs",
+          "layerId": "application",
+          "componentTypeId": "contract",
+          "boundaryBindingId": "read-model",
+          "sourceFile": {
+            "path": "Codewise.Application/ArchitectureExploration/Contracts/ArchitecturePlaceholderField.cs",
+            "sha256": "E246E33652485171C864623267AD02D81228C4D4F32EF5CDDB5B8E739667CD7C"
+          },
+          "placeholderValues": []
+        },
+        {
+          "id": "architecture-placeholder-value",
+          "name": "ArchitecturePlaceholderValue.cs",
+          "layerId": "application",
+          "componentTypeId": "contract",
+          "boundaryBindingId": "read-model",
+          "sourceFile": {
+            "path": "Codewise.Application/ArchitectureExploration/Contracts/ArchitecturePlaceholderValue.cs",
+            "sha256": "B86ECE07A5245D73BB814A4A0DED457BC118DD770B0E261C7083A5426D51F6BF"
+          },
+          "placeholderValues": []
+        },
+        {
+          "id": "architecture-root",
+          "name": "ArchitectureRoot.cs",
+          "layerId": "application",
+          "componentTypeId": "contract",
+          "boundaryBindingId": "read-model",
+          "sourceFile": {
+            "path": "Codewise.Application/ArchitectureExploration/Contracts/ArchitectureRoot.cs",
+            "sha256": "8E29CA65315E607A65260A676BBB568A48C8213587F39C503BD848DFEDEAD5CC"
+          },
+          "placeholderValues": []
+        },
+        {
+          "id": "architecture-source-file",
+          "name": "ArchitectureSourceFile.cs",
+          "layerId": "application",
+          "componentTypeId": "contract",
+          "boundaryBindingId": "read-model",
+          "sourceFile": {
+            "path": "Codewise.Application/ArchitectureExploration/Contracts/ArchitectureSourceFile.cs",
+            "sha256": "0B3838FF6C57088CB4A11A4B06BAD704F230CFAF9D86BF18FCE91CBB74C4B503"
+          },
+          "placeholderValues": []
+        },
+        {
+          "id": "boundary-dependency",
+          "name": "BoundaryDependency.cs",
+          "layerId": "application",
+          "componentTypeId": "contract",
+          "boundaryBindingId": "system-design",
+          "sourceFile": {
+            "path": "Codewise.Application/BoundaryEditing/Contracts/BoundaryDependency.cs",
+            "sha256": "686F03D932EE81613E8DB8E26F46A78E8B653BF2AD5E7397C34CBB95CCC2F5B5"
+          },
+          "placeholderValues": []
+        },
+        {
+          "id": "boundary-details",
+          "name": "BoundaryDetails.cs",
+          "layerId": "application",
+          "componentTypeId": "contract",
+          "boundaryBindingId": "system-design",
+          "sourceFile": {
+            "path": "Codewise.Application/BoundaryEditing/Contracts/BoundaryDetails.cs",
+            "sha256": "352BB31913F85CFCCCB3ADFE497D6F868154D114683776AF91F3CE306E383AE5"
+          },
+          "placeholderValues": []
+        },
+        {
+          "id": "component-details",
+          "name": "ComponentDetails.cs",
+          "layerId": "application",
+          "componentTypeId": "contract",
+          "boundaryBindingId": "development",
+          "sourceFile": {
+            "path": "Codewise.Application/ComponentAuthoring/Contracts/ComponentDetails.cs",
+            "sha256": "AA94B90016308B61AAD99D7D2B0296CCDD209B4C21068F6ADFB76DC283D12949"
+          },
+          "placeholderValues": []
+        },
+        {
+          "id": "component-placeholder-value-details",
+          "name": "ComponentPlaceholderValueDetails.cs",
+          "layerId": "application",
+          "componentTypeId": "contract",
+          "boundaryBindingId": "development",
+          "sourceFile": {
+            "path": "Codewise.Application/ComponentAuthoring/Contracts/ComponentPlaceholderValueDetails.cs",
+            "sha256": "8BFE17BA853C94FA8C0DE03E4E9B9E21DE26FE01ACE2C9C0F84D0E5725D9E137"
+          },
+          "placeholderValues": []
+        },
+        {
+          "id": "component-type-details",
+          "name": "ComponentTypeDetails.cs",
+          "layerId": "application",
+          "componentTypeId": "contract",
+          "boundaryBindingId": "software-architecture",
+          "sourceFile": {
+            "path": "Codewise.Application/ComponentDesign/Contracts/ComponentTypeDetails.cs",
+            "sha256": "DB54675371AF85D3CFE4A11DE2779981EC3148C02DE6C8BCB1AEDA25CD7C93A1"
+          },
+          "placeholderValues": []
+        },
+        {
+          "id": "declared-field",
+          "name": "DeclaredField.cs",
+          "layerId": "application",
+          "componentTypeId": "contract",
+          "boundaryBindingId": "software-architecture",
+          "sourceFile": {
+            "path": "Codewise.Application/ComponentDesign/Contracts/DeclaredField.cs",
+            "sha256": "3B7D71D5ED67C1792CB047E6D96D518EE917F76A2596DA4C6FED62339893767A"
+          },
+          "placeholderValues": []
+        },
+        {
+          "id": "declared-placeholder",
+          "name": "DeclaredPlaceholder.cs",
+          "layerId": "application",
+          "componentTypeId": "contract",
+          "boundaryBindingId": "software-architecture",
+          "sourceFile": {
+            "path": "Codewise.Application/ComponentDesign/Contracts/DeclaredPlaceholder.cs",
+            "sha256": "34A61CB75528EB54049D8BF196A74647D31F3DD95969BE4681688D2445D98CE4"
+          },
+          "placeholderValues": []
+        },
+        {
+          "id": "layer-dependency",
+          "name": "LayerDependency.cs",
+          "layerId": "application",
+          "componentTypeId": "contract",
+          "boundaryBindingId": "software-architecture",
+          "sourceFile": {
+            "path": "Codewise.Application/LayerEditing/Contracts/LayerDependency.cs",
+            "sha256": "27D9DE923457D4C256EA0BC506731BD8891AEF2899E9A24843B713F4575448B5"
+          },
+          "placeholderValues": []
+        },
+        {
+          "id": "layer-details",
+          "name": "LayerDetails.cs",
+          "layerId": "application",
+          "componentTypeId": "contract",
+          "boundaryBindingId": "software-architecture",
+          "sourceFile": {
+            "path": "Codewise.Application/LayerEditing/Contracts/LayerDetails.cs",
+            "sha256": "CD85DDA688B1769EE275B810A297DD6EF00C0617033F88304FE6560B34E8E12D"
+          },
+          "placeholderValues": []
+        },
+        {
+          "id": "placeholder-value-content",
+          "name": "PlaceholderValueContent.cs",
+          "layerId": "application",
+          "componentTypeId": "contract",
+          "boundaryBindingId": "development",
+          "sourceFile": {
+            "path": "Codewise.Application/ComponentAuthoring/Contracts/PlaceholderValueContent.cs",
+            "sha256": "55ADA58CD262F46290487B17024787A7CBDB571B4E87449738520C2F77837BF1"
+          },
+          "placeholderValues": []
+        },
+        {
+          "id": "source-file-coverage-status",
+          "name": "SourceFileCoverageStatus.cs",
+          "layerId": "application",
+          "componentTypeId": "contract",
+          "boundaryBindingId": "workspace",
+          "sourceFile": {
+            "path": "Codewise.Application/WorkspaceConformance/Contracts/SourceFileCoverageStatus.cs",
+            "sha256": "ED96A650E4C05D0733299FEF111A7FAEF5AF0B27EF92FD9ED8B87897F96443C1"
+          },
+          "placeholderValues": [
+            {
+              "id": "fields",
+              "sha256": "1E4D37E17B28D468508C286BF9A50C4E6608947FF694B96FD5EB0DE7FB92171B"
+            },
+            {
+              "id": "imports",
+              "sha256": "1C04D90BE10AF8FF235EC2BF6DF5AC3411F790893AE07358BB3D3B9421CFC117"
+            },
+            {
+              "id": "name",
+              "sha256": "225598414C89165360476335E5FF07142066675C28E37D32A3034930CE18EEFA"
+            },
+            {
+              "id": "shape",
+              "sha256": "71B5FACDFAB401C257C4AAF1A8AE59AC2A2D4935ACA916B7AD9294375494DB6D"
+            },
+            {
+              "id": "summary",
+              "sha256": "9B6AE6687069E8BDAE2826D2BB75E22D1ECFAFEB255CC94FB736C165AFD22754"
+            }
+          ]
+        },
+        {
+          "id": "placeholder-value-store",
+          "name": "PlaceholderValueStore.cs",
+          "layerId": "infrastructure",
+          "componentTypeId": "file-adapters",
+          "boundaryBindingId": "development",
+          "sourceFile": {
+            "path": "Codewise.Infrastructure/ComponentAuthoring/PlaceholderValueStore.cs",
+            "sha256": "F73EF8CE32B9DB352A5084B79AACFE89AF666B347D6BC79E3049330478249111"
+          },
+          "placeholderValues": []
+        },
+        {
+          "id": "json-architecture-repository",
+          "name": "JsonArchitectureRepository.cs",
+          "layerId": "infrastructure",
+          "componentTypeId": "model-adapters",
+          "boundaryBindingId": "software-architecture",
+          "sourceFile": {
+            "path": "Codewise.Infrastructure/ArchitectureModel/Json/JsonArchitectureRepository.cs",
+            "sha256": "9635B5A38C1C2CDF220235FBD7197C55574FE76D1F1DA3BD760F1B212D682D99"
+          },
+          "placeholderValues": []
+        },
+        {
+          "id": "json-architecture-store",
+          "name": "JsonArchitectureStore.cs",
+          "layerId": "infrastructure",
+          "componentTypeId": "model-adapters",
+          "boundaryBindingId": "software-architecture",
+          "sourceFile": {
+            "path": "Codewise.Infrastructure/ArchitectureModel/Json/JsonArchitectureStore.cs",
+            "sha256": "4AF57A084209FB63DBA1B28C3C679BFE95AF9C075D1536B69E651C7DA2F5566F"
+          },
+          "placeholderValues": []
+        },
+        {
+          "id": "yaml-placeholder-value-format",
+          "name": "JsonPlaceholderValueFormat.cs",
+          "layerId": "infrastructure",
+          "componentTypeId": "format-adapters",
+          "boundaryBindingId": "development",
+          "sourceFile": {
+            "path": "Codewise.Infrastructure/Development/JsonPlaceholderValueFormat.cs",
+            "sha256": "2C66A1312E89A72BF9AF56B8554E686E2F02E61FF1B870AEFF898BF3D208401C"
+          },
+          "placeholderValues": []
+        },
+        {
+          "id": "program",
+          "name": "Program.cs",
+          "layerId": "cli",
+          "componentTypeId": "command-entry",
+          "boundaryBindingId": "composition",
+          "sourceFile": {
+            "path": "Codewise.Cli/Program.cs",
+            "sha256": "0A63B6877F1CEFFE69ADF89141A18A38E246425D2359EF7E5C7235956F163045"
+          },
+          "placeholderValues": []
+        },
+        {
+          "id": "codewise-web-host",
+          "name": "CodewiseWebHost.cs",
+          "layerId": "cli",
+          "componentTypeId": "http-host",
+          "boundaryBindingId": "composition",
+          "sourceFile": {
+            "path": "Codewise.Cli/CodewiseWebHost.cs",
+            "sha256": "DE9CD90F0568CF7A0B4667623853ABF41A3EC271F113CFD55B5EBC1888DE1FA5"
+          },
+          "placeholderValues": []
+        },
+        {
+          "id": "mcp-server-host",
+          "name": "McpServerHost.cs",
+          "layerId": "cli",
+          "componentTypeId": "mcp-entry",
+          "boundaryBindingId": "composition",
+          "sourceFile": {
+            "path": "Codewise.Cli/Mcp/McpServerHost.cs",
+            "sha256": "420072D3DCE3B1702A03EC8CF64407B14BC6236916647C4CE72416474F574588"
+          },
+          "placeholderValues": []
+        },
+        {
+          "id": "component-template-tools",
+          "name": "ComponentTemplateTools.cs",
+          "layerId": "cli",
+          "componentTypeId": "mcp-tools",
+          "boundaryBindingId": "composition",
+          "sourceFile": {
+            "path": "Codewise.Cli/Mcp/ComponentTemplateTools.cs",
+            "sha256": "4A4FAAB142352619D6C5C19DDDCCCD4ED72E2CF37772D368906983197BD301C7"
+          },
+          "placeholderValues": []
+        },
+        {
+          "id": "model-query-tools",
+          "name": "ModelQueryTools.cs",
+          "layerId": "cli",
+          "componentTypeId": "mcp-tools",
+          "boundaryBindingId": "composition",
+          "sourceFile": {
+            "path": "Codewise.Cli/Mcp/ModelQueryTools.cs",
+            "sha256": "E8A2F0ED387A92F6772E0540C8C0B98DD0C4A011FBE14B9EB8D7172F1C7B46DB"
+          },
+          "placeholderValues": []
+        }
+      ],
+      "capabilities": [
+        {
+          "id": "component-workflow",
+          "name": "Component workflow",
+          "capabilityTypeId": "backend-services",
+          "components": [
+            {
+              "slotId": "component-workflow",
+              "componentId": "create-boundary",
+              "layerId": "application",
+              "boundaryId": "system-design"
+            }
+          ]
+        },
+        {
+          "id": "architecture-query",
+          "name": "Architecture query service",
+          "capabilityTypeId": "backend-services",
+          "components": [
+            {
+              "slotId": "architecture-queries",
+              "componentId": "get-architecture-model",
+              "layerId": "application",
+              "boundaryId": "read-model"
+            }
+          ]
+        },
+        {
+          "id": "architecture-persistence",
+          "name": "Architecture persistence",
+          "capabilityTypeId": "backend-services",
+          "components": [
+            {
+              "slotId": "persistence",
+              "componentId": "json-architecture-repository",
+              "layerId": "infrastructure",
+              "boundaryId": "software-architecture"
+            }
+          ]
+        },
+        {
+          "id": "workspace-host",
+          "name": "Workspace HTTP host",
+          "capabilityTypeId": "backend-services",
+          "components": [
+            {
+              "slotId": "workspace-host",
+              "componentId": "codewise-web-host",
+              "layerId": "cli",
+              "boundaryId": "composition"
+            }
+          ]
+        },
+        {
+          "id": "mcp-server",
+          "name": "MCP server host",
+          "capabilityTypeId": "backend-services",
+          "components": [
+            {
+              "slotId": "mcp-host",
+              "componentId": "mcp-server-host",
+              "layerId": "cli",
+              "boundaryId": "composition"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "frontend",
+      "name": "Codewise Frontend",
+      "architectureId": "frontend",
+      "boundaries": [
+        {
+          "id": "shared",
+          "name": "Shared",
+          "targetBoundaryId": "shared"
+        },
+        {
+          "id": "composition",
+          "name": "Composition",
+          "targetBoundaryId": "composition"
+        },
+        {
+          "id": "software-architecture",
+          "name": "Software Architecture",
+          "targetBoundaryId": "software-architecture"
+        },
+        {
+          "id": "workspace",
+          "name": "Workspace",
+          "targetBoundaryId": "workspace"
+        },
+        {
+          "id": "system-design",
+          "name": "System Design",
+          "targetBoundaryId": "system-design"
+        },
+        {
+          "id": "development",
+          "name": "Development",
+          "targetBoundaryId": "development"
+        }
+      ],
+      "components": [
+        {
+          "id": "build-package-json",
+          "name": "package.json",
+          "layerId": "common",
+          "componentTypeId": "package-manifest",
+          "boundaryBindingId": "shared",
+          "sourceFile": {
+            "path": "Codewise.Ui/package.json",
+            "sha256": "700C5A57A3AA521FDE13C5658A58D222CDD4E64576829C208D7540DBF9A01F75"
+          },
+          "placeholderValues": [
+            {
+              "id": "package-name",
+              "sha256": "D71DDCEE045ADA47518110AD524FA1ED4F7E97E7DCB098D061D61DD0E0962244"
+            },
+            {
+              "id": "package-version",
+              "sha256": "A242F526FEC89968232DB85B7E60B99A9CDDE36FEA6B0F313A7EA902A08974F7"
+            },
+            {
+              "id": "scripts",
+              "sha256": "4C9E1B637BAA8B8C495989376276714FCDBB408E22B1EA0E0CA995C26D8CD98C"
+            },
+            {
+              "id": "dependencies",
+              "sha256": "49F80C75A01B2CE2EFEEC00BE286D1107DDE42311C4A25C9F581557A8262A84A"
+            },
+            {
+              "id": "dev-dependencies",
+              "sha256": "552752E2D1BF66EE241DB53A297A66F4B74A349BC09074E7285C94F022AE803C"
+            }
+          ]
+        },
+        {
+          "id": "build-index-html",
+          "name": "index.html",
+          "layerId": "common",
+          "componentTypeId": "html-entry",
+          "boundaryBindingId": "shared",
+          "sourceFile": {
+            "path": "Codewise.Ui/index.html",
+            "sha256": "614F32E89759625ED12620F0B8B342E1504258DC7CC2CCDBF702DA703C7D13FE"
+          },
+          "placeholderValues": [
+            {
+              "id": "title",
+              "sha256": "AFDED460DD2A9B72B47D265747415754EB297C5CED7E7EB8524CBF709AF0F58D"
+            },
+            {
+              "id": "language",
+              "sha256": "F2249562F3FFE06EBC3AB9385D2740D74E0E9DFFBF2A92D6C9D8D1F1CB23215F"
+            },
+            {
+              "id": "theme-color-dark",
+              "sha256": "7657934DD436A26D56720C561AB106F27E33B64566E81BE9407156CB032E4AC4"
+            },
+            {
+              "id": "theme-color-light",
+              "sha256": "CA3F30A5C4A962105A21B5636258303505FB93AB9DC3F31C8F29EB84E289CD34"
+            }
+          ]
+        },
+        {
+          "id": "build-tsconfig",
+          "name": "tsconfig.json",
+          "layerId": "common",
+          "componentTypeId": "typescript-config",
+          "boundaryBindingId": "shared",
+          "sourceFile": {
+            "path": "Codewise.Ui/tsconfig.json",
+            "sha256": "A6DA7A499AD8340CCAA72B479036BF85C5FD589A8D7B4695BD9862D176DE1BD1"
+          },
+          "placeholderValues": []
+        },
+        {
+          "id": "build-vite-config",
+          "name": "vite.config.ts",
+          "layerId": "common",
+          "componentTypeId": "vite-config",
+          "boundaryBindingId": "shared",
+          "sourceFile": {
+            "path": "Codewise.Ui/vite.config.ts",
+            "sha256": "E19B128C4E8FBABB715ACAAB82C05FD4DA8AC71DD76CBCF45B18B0EE55E16C61"
+          },
+          "placeholderValues": [
+            {
+              "id": "host-url",
+              "sha256": "8CE0137E8B6549CC738B97CEAA2A533E612009608E85EF6F8DA23D02765990EA"
+            },
+            {
+              "id": "dev-host",
+              "sha256": "90FF5AAE93AA9CFCF625F15021AC3F7968E73F55AE3BE2F536B1D0BDC424452C"
+            },
+            {
+              "id": "dev-port",
+              "sha256": "E91961D52447B36073CC87EFF4FAFEED5D3EBEA5F3EFE8166FA71FD63A57A78C"
+            }
+          ]
+        },
+        {
+          "id": "error",
+          "name": "error.ts",
+          "layerId": "common",
+          "componentTypeId": "application-error",
+          "boundaryBindingId": "shared",
+          "sourceFile": {
+            "path": "Codewise.Ui/src/common/model/types/error.ts",
+            "sha256": "F992792A3D799F7205514D586D55501C59C7BE0B840CA0823E3BF72D18A58627"
+          },
+          "placeholderValues": []
+        },
+        {
+          "id": "paging",
+          "name": "paging.ts",
+          "layerId": "common",
+          "componentTypeId": "paging-model",
+          "boundaryBindingId": "shared",
+          "sourceFile": {
+            "path": "Codewise.Ui/src/common/model/types/paging.ts",
+            "sha256": "27FF0F0C5827BB6792FB019DA8D2CC0F98FDC17EB0526C4A93EAFCE29A558444"
+          },
+          "placeholderValues": []
+        },
+        {
+          "id": "sorting",
+          "name": "sorting.ts",
+          "layerId": "common",
+          "componentTypeId": "sorting-model",
+          "boundaryBindingId": "shared",
+          "sourceFile": {
+            "path": "Codewise.Ui/src/common/model/types/sorting.ts",
+            "sha256": "96B94A0391DB1A7DA9055D1EBC4A38C45524AFDDFC611F87408E7E19448A65D5"
+          },
+          "placeholderValues": []
+        },
+        {
+          "id": "paginate",
+          "name": "paginate.ts",
+          "layerId": "common",
+          "componentTypeId": "paginate-service",
+          "boundaryBindingId": "shared",
+          "sourceFile": {
+            "path": "Codewise.Ui/src/common/services/paginate.ts",
+            "sha256": "D433CBD641AF17FC610D3F20D9CAFDC18C894EABC2369DA3162A952C582C0F1B"
+          },
+          "placeholderValues": [
+            {
+              "id": "default-sort-direction",
+              "sha256": "CE36093FFBDC68DC495EEC8836EB9579F5D0711D83D349097D6ABE97F9C8B95A"
+            }
+          ]
+        },
+        {
+          "id": "paged-list",
+          "name": "paged-list-logic.ts",
+          "layerId": "common",
+          "componentTypeId": "paged-list-store",
+          "boundaryBindingId": "shared",
+          "sourceFile": {
+            "path": "Codewise.Ui/src/common/stores/paged-list-logic.ts",
+            "sha256": "E4C2D486D20E7DED04C75C5F4EA2B06A14A77DE47AA56807B6853F970CB496A1"
+          },
+          "placeholderValues": [
+            {
+              "id": "default-page-size",
+              "sha256": "6D3551799FABEEA8A0B7E2FFBE34D4D94E09B5B8A1D5300A83B47EC480A3C0D1"
+            }
+          ]
+        },
+        {
+          "id": "development-barrel",
+          "name": "index.ts",
+          "layerId": "common",
+          "componentTypeId": "module-barrel",
+          "boundaryBindingId": "development",
+          "sourceFile": {
+            "path": "Codewise.Ui/src/modules/development/index.ts",
+            "sha256": "58072375CC8A066CE1D4964C4F3095B04DCBEC9D781433AD95FE6B0065590959"
+          },
+          "placeholderValues": []
+        },
+        {
+          "id": "software-architecture-barrel",
+          "name": "index.ts",
+          "layerId": "common",
+          "componentTypeId": "module-barrel",
+          "boundaryBindingId": "software-architecture",
+          "sourceFile": {
+            "path": "Codewise.Ui/src/modules/software-architecture/index.ts",
+            "sha256": "56752F5FAF63EF32A741964F7E460241CF2620CB495300A63D2BE7E1C5BF411C"
+          },
+          "placeholderValues": []
+        },
+        {
+          "id": "workspace-barrel",
+          "name": "index.ts",
+          "layerId": "common",
+          "componentTypeId": "module-barrel",
+          "boundaryBindingId": "workspace",
+          "sourceFile": {
+            "path": "Codewise.Ui/src/modules/workspace/index.ts",
+            "sha256": "10B689AAEBDCDF0B588A5EF133D809033F55D6F07F83584E60D2902AA5431B96"
+          },
+          "placeholderValues": []
+        },
+        {
+          "id": "development",
+          "name": "development-apis.ts",
+          "layerId": "application",
+          "componentTypeId": "api-port",
+          "boundaryBindingId": "development",
+          "sourceFile": {
+            "path": "Codewise.Ui/src/modules/development/application/abstractions/api/development-apis.ts",
+            "sha256": "5E06D729B20D64C748943EB9ADE0D2B785771237EFF81249632C015B70082B56"
+          },
+          "placeholderValues": []
+        },
+        {
+          "id": "workspace",
+          "name": "workspace-apis.ts",
+          "layerId": "application",
+          "componentTypeId": "api-port",
+          "boundaryBindingId": "shared",
+          "sourceFile": {
+            "path": "Codewise.Ui/src/modules/shared/application/abstractions/api/workspace-apis.ts",
+            "sha256": "C7C522FE006A5FA215C3B54C5DD3E5DA5E1583AE1B20E451320EE1A2DBB0DADA"
+          },
+          "placeholderValues": []
+        },
+        {
+          "id": "architecture-design",
+          "name": "architecture-design-apis.ts",
+          "layerId": "application",
+          "componentTypeId": "api-port",
+          "boundaryBindingId": "software-architecture",
+          "sourceFile": {
+            "path": "Codewise.Ui/src/modules/software-architecture/application/abstractions/api/architecture-design-apis.ts",
+            "sha256": "BCE3B4DE7B1236CF211C25758D5388EE35B7AE592D2A03B5A2339C19EB05FD0D"
+          },
+          "placeholderValues": []
+        },
+        {
+          "id": "recipe",
+          "name": "recipe-apis.ts",
+          "layerId": "application",
+          "componentTypeId": "api-port",
+          "boundaryBindingId": "software-architecture",
+          "sourceFile": {
+            "path": "Codewise.Ui/src/modules/software-architecture/application/abstractions/api/recipe-apis.ts",
+            "sha256": "AA81C32E4C78990F9A4E1F11C0219DF577E9F08B9D4B3E9488B6678EA136CCBD"
+          },
+          "placeholderValues": []
+        },
+        {
+          "id": "development",
+          "name": "development.ts",
+          "layerId": "application",
+          "componentTypeId": "dto",
+          "boundaryBindingId": "development",
+          "sourceFile": {
+            "path": "Codewise.Ui/src/modules/development/application/model/dtos/development.ts",
+            "sha256": "60EAB80F2C4773EC6B6EC06AB4040A6ED657649B3F248464D6C7676792B87D8B"
+          },
+          "placeholderValues": []
+        },
+        {
+          "id": "specification",
+          "name": "specification.ts",
+          "layerId": "application",
+          "componentTypeId": "dto",
+          "boundaryBindingId": "shared",
+          "sourceFile": {
+            "path": "Codewise.Ui/src/modules/shared/application/model/dtos/specification.ts",
+            "sha256": "6032E7C4AC01622EF82592DC6B391D2537AF72EE1020C76B627D9D519D653350"
+          },
+          "placeholderValues": []
+        },
+        {
+          "id": "workspace",
+          "name": "workspace.ts",
+          "layerId": "application",
+          "componentTypeId": "dto",
+          "boundaryBindingId": "shared",
+          "sourceFile": {
+            "path": "Codewise.Ui/src/modules/shared/application/model/dtos/workspace.ts",
+            "sha256": "3A8E9E6F40AEDD60C34CEA4624EBFA8CB7C2AD422644D35A6310D314B358A970"
+          },
+          "placeholderValues": []
+        },
+        {
+          "id": "architecture-design",
+          "name": "architecture-design.ts",
+          "layerId": "application",
+          "componentTypeId": "dto",
+          "boundaryBindingId": "software-architecture",
+          "sourceFile": {
+            "path": "Codewise.Ui/src/modules/software-architecture/application/model/dtos/architecture-design.ts",
+            "sha256": "43FC4BB5646ABAA53C1F26589804C03309B0D9260898536DB29E5463A298CE75"
+          },
+          "placeholderValues": []
+        },
+        {
+          "id": "recipe",
+          "name": "recipe.ts",
+          "layerId": "application",
+          "componentTypeId": "dto",
+          "boundaryBindingId": "software-architecture",
+          "sourceFile": {
+            "path": "Codewise.Ui/src/modules/software-architecture/application/model/dtos/recipe.ts",
+            "sha256": "DDA1A1B6B84D0FE9B4E68FECA42311F91583D7F446C9297EF1BA0A1524D129AB"
+          },
+          "placeholderValues": []
+        },
+        {
+          "id": "component",
+          "name": "component.ts",
+          "layerId": "application",
+          "componentTypeId": "vm",
+          "boundaryBindingId": "development",
+          "sourceFile": {
+            "path": "Codewise.Ui/src/modules/development/application/model/vms/component.ts",
+            "sha256": "108D2A488607F78786EAE3D980DF5927182DE916ACF4F14136846215F16ED8C7"
+          },
+          "placeholderValues": []
+        },
+        {
+          "id": "boundary",
+          "name": "boundary.ts",
+          "layerId": "application",
+          "componentTypeId": "vm",
+          "boundaryBindingId": "software-architecture",
+          "sourceFile": {
+            "path": "Codewise.Ui/src/modules/software-architecture/application/model/vms/boundary.ts",
+            "sha256": "F48819D3F75B29C2CF6AFC88F67336F4AD62D72FC8376FED0D0F9A4749728D3F"
+          },
+          "placeholderValues": []
+        },
+        {
+          "id": "capability",
+          "name": "capability.ts",
+          "layerId": "application",
+          "componentTypeId": "vm",
+          "boundaryBindingId": "software-architecture",
+          "sourceFile": {
+            "path": "Codewise.Ui/src/modules/software-architecture/application/model/vms/capability.ts",
+            "sha256": "2BC8FB15725562F4BFFD673803C0B0FA66F4CCB2AE18B15EBC87006592632458"
+          },
+          "placeholderValues": []
+        },
+        {
+          "id": "component-type",
+          "name": "component-type.ts",
+          "layerId": "application",
+          "componentTypeId": "vm",
+          "boundaryBindingId": "software-architecture",
+          "sourceFile": {
+            "path": "Codewise.Ui/src/modules/software-architecture/application/model/vms/component-type.ts",
+            "sha256": "64F7241B9C25EBFB0147A43FB32626DE4CBFC820D7CF67E901B91C24DEA077BA"
+          },
+          "placeholderValues": []
+        },
+        {
+          "id": "creation",
+          "name": "creation.ts",
+          "layerId": "application",
+          "componentTypeId": "vm",
+          "boundaryBindingId": "software-architecture",
+          "sourceFile": {
+            "path": "Codewise.Ui/src/modules/software-architecture/application/model/vms/creation.ts",
+            "sha256": "F708C9B127AB5AB6DEB7D39755CF72638EB4519A6E2D9FB4DE391E168AAC780C"
+          },
+          "placeholderValues": []
+        },
+        {
+          "id": "slot",
+          "name": "slot.ts",
+          "layerId": "application",
+          "componentTypeId": "vm",
+          "boundaryBindingId": "software-architecture",
+          "sourceFile": {
+            "path": "Codewise.Ui/src/modules/software-architecture/application/model/vms/slot.ts",
+            "sha256": "78879EC6AC4B6370F007628C3DC5FD6A233AEA82379D9ECB29F4715459658010"
+          },
+          "placeholderValues": []
+        },
+        {
+          "id": "template",
+          "name": "template.ts",
+          "layerId": "application",
+          "componentTypeId": "vm",
+          "boundaryBindingId": "software-architecture",
+          "sourceFile": {
+            "path": "Codewise.Ui/src/modules/software-architecture/application/model/vms/template.ts",
+            "sha256": "2B6639E04A48A05A9A0FAFF6E1FB0A965012E872C9932BD6476C7C444888E6EB"
+          },
+          "placeholderValues": []
+        },
+        {
+          "id": "placeholder-value",
+          "name": "placeholder-value.ts",
+          "layerId": "application",
+          "componentTypeId": "vm",
+          "boundaryBindingId": "development",
+          "sourceFile": {
+            "path": "Codewise.Ui/src/modules/development/application/model/vms/placeholder-value.ts",
+            "sha256": "890526C5C27541362DFFD0B071EBE3C0EC8440DE7825D8F6FC43C3CD1DA3610F"
+          },
+          "placeholderValues": []
+        },
+        {
+          "id": "specification",
+          "name": "specification.ts",
+          "layerId": "application",
+          "componentTypeId": "vm",
+          "boundaryBindingId": "shared",
+          "sourceFile": {
+            "path": "Codewise.Ui/src/modules/shared/application/model/vms/specification.ts",
+            "sha256": "E3DA5B6DFF2D2E22875E75BE72A372CE883AFB2A9F80A690604E7F9C5BA7A373"
+          },
+          "placeholderValues": []
+        },
+        {
+          "id": "recipe",
+          "name": "recipe.ts",
+          "layerId": "application",
+          "componentTypeId": "vm",
+          "boundaryBindingId": "software-architecture",
+          "sourceFile": {
+            "path": "Codewise.Ui/src/modules/software-architecture/application/model/vms/recipe.ts",
+            "sha256": "ABEE113073DAC66F0F2167B90D88BD44BFBEDC75304058023F449F972940DE94"
+          },
+          "placeholderValues": []
+        },
+        {
+          "id": "component-type-kinds",
+          "name": "ComponentTypeKinds.ts",
+          "layerId": "application",
+          "componentTypeId": "constants",
+          "boundaryBindingId": "software-architecture",
+          "sourceFile": {
+            "path": "Codewise.Ui/src/modules/software-architecture/application/constants/ComponentTypeKinds.ts",
+            "sha256": "A46F246FC6D8F422FAACA9313B703DC2AEE230F9349BA0B9B49B2A6DF4E6743F"
+          },
+          "placeholderValues": []
+        },
+        {
+          "id": "layer-kinds",
+          "name": "LAYER_KINDS.ts",
+          "layerId": "application",
+          "componentTypeId": "constants",
+          "boundaryBindingId": "software-architecture",
+          "sourceFile": {
+            "path": "Codewise.Ui/src/modules/software-architecture/application/constants/LAYER_KINDS.ts",
+            "sha256": "7FC39224B73D965520E5E0648D0C52460BFD9079F253F857394812045101AF3C"
+          },
+          "placeholderValues": []
+        },
+        {
+          "id": "placeholder-value-types",
+          "name": "PLACEHOLDER_VALUE_TYPES.ts",
+          "layerId": "application",
+          "componentTypeId": "constants",
+          "boundaryBindingId": "software-architecture",
+          "sourceFile": {
+            "path": "Codewise.Ui/src/modules/software-architecture/application/constants/PLACEHOLDER_VALUE_TYPES.ts",
+            "sha256": "3210D80014D047AD9E334FE1845F5B433241F2152A5473601589CF2E3008418A"
+          },
+          "placeholderValues": []
+        },
+        {
+          "id": "recipe-prompt",
+          "name": "RECIPE_PROMPT.ts",
+          "layerId": "application",
+          "componentTypeId": "constants",
+          "boundaryBindingId": "software-architecture",
+          "sourceFile": {
+            "path": "Codewise.Ui/src/modules/software-architecture/application/constants/RECIPE_PROMPT.ts",
+            "sha256": "A9A8429C6592C74890D1572712C63CF3776B93BC96FE3C4313BAA478465D4E81"
+          },
+          "placeholderValues": []
+        },
+        {
+          "id": "architecture-as-module",
+          "name": "architecture-as-module.ts",
+          "layerId": "application",
+          "componentTypeId": "service",
+          "boundaryBindingId": "software-architecture",
+          "sourceFile": {
+            "path": "Codewise.Ui/src/modules/software-architecture/application/services/architecture-as-module.ts",
+            "sha256": "959EF5351A65E6D38DEAF96F758461BC717C4BBECAE574B07AC7362BCA94183C"
+          },
+          "placeholderValues": []
+        },
+        {
+          "id": "architecture-statistics",
+          "name": "architecture-statistics.ts",
+          "layerId": "application",
+          "componentTypeId": "service",
+          "boundaryBindingId": "software-architecture",
+          "sourceFile": {
+            "path": "Codewise.Ui/src/modules/software-architecture/application/services/architecture-statistics.ts",
+            "sha256": "72C53CAF42E5D558897952699F4C339C4205FF42031AA0DB9CAFDFF536B9FF67"
+          },
+          "placeholderValues": []
+        },
+        {
+          "id": "recipe-prompt",
+          "name": "recipe-prompt.ts",
+          "layerId": "application",
+          "componentTypeId": "service",
+          "boundaryBindingId": "software-architecture",
+          "sourceFile": {
+            "path": "Codewise.Ui/src/modules/software-architecture/application/services/recipe-prompt.ts",
+            "sha256": "DDAF32BD20BEE0CDF8C0802A92DD38C516626DFE19BB3AE2DCE8A836720D11E9"
+          },
+          "placeholderValues": []
+        },
+        {
+          "id": "placeholder-value",
+          "name": "placeholder-value.ts",
+          "layerId": "application",
+          "componentTypeId": "service",
+          "boundaryBindingId": "development",
+          "sourceFile": {
+            "path": "Codewise.Ui/src/modules/development/application/services/placeholder-value.ts",
+            "sha256": "ECC56FDC4695B05F7C11EFDEFB12210B3E444DB45405B48988D2A45E5E1EEB54"
+          },
+          "placeholderValues": []
+        },
+        {
+          "id": "coverage",
+          "name": "coverage-logic.ts",
+          "layerId": "application",
+          "componentTypeId": "store",
+          "boundaryBindingId": "shared",
+          "sourceFile": {
+            "path": "Codewise.Ui/src/modules/shared/application/stores/coverage-logic.ts",
+            "sha256": "A469DD457180390092473C4B9F084F7FC8AD7BFCB7A98FC266AB1A5AB87418E6"
+          },
+          "placeholderValues": []
+        },
+        {
+          "id": "development",
+          "name": "development-logic.ts",
+          "layerId": "application",
+          "componentTypeId": "store",
+          "boundaryBindingId": "development",
+          "sourceFile": {
+            "path": "Codewise.Ui/src/modules/development/application/stores/development-logic.ts",
+            "sha256": "FA24520F1E21B123321B68F53526E520427EB868C4E04A54A40D0B78FC956014"
+          },
+          "placeholderValues": []
+        },
+        {
+          "id": "workspace",
+          "name": "workspace-logic.ts",
+          "layerId": "application",
+          "componentTypeId": "store",
+          "boundaryBindingId": "shared",
+          "sourceFile": {
+            "path": "Codewise.Ui/src/modules/shared/application/stores/workspace-logic.ts",
+            "sha256": "1D05F75FA10BB43EEFF0EDF8A9DEF19CF662190996C73EC7352D75ED98149B60"
+          },
+          "placeholderValues": []
+        },
+        {
+          "id": "architecture-design",
+          "name": "architecture-design-logic.ts",
+          "layerId": "application",
+          "componentTypeId": "store",
+          "boundaryBindingId": "software-architecture",
+          "sourceFile": {
+            "path": "Codewise.Ui/src/modules/software-architecture/application/stores/architecture-design-logic.ts",
+            "sha256": "435356B4AB9F2455CF83A3AC1D7BC5FD7930A03C1C3D2A265A54444B7B5AA7FA"
+          },
+          "placeholderValues": []
+        },
+        {
+          "id": "recipe",
+          "name": "recipe-logic.ts",
+          "layerId": "application",
+          "componentTypeId": "store",
+          "boundaryBindingId": "software-architecture",
+          "sourceFile": {
+            "path": "Codewise.Ui/src/modules/software-architecture/application/stores/recipe-logic.ts",
+            "sha256": "2E77D8E9DCE6A216D65F17F5FCA2EBD2A6001F107F14F432C12A09FDFA54B15D"
+          },
+          "placeholderValues": []
+        },
+        {
+          "id": "development-store-contract",
+          "name": "index.ts",
+          "layerId": "application",
+          "componentTypeId": "store-contract",
+          "boundaryBindingId": "development",
+          "sourceFile": {
+            "path": "Codewise.Ui/src/modules/development/application/index.ts",
+            "sha256": "6756CBE5E89242A42F103AED354BF0947606824012438C35C380F81675E97AB2"
+          },
+          "placeholderValues": []
+        },
+        {
+          "id": "shared-store-contract",
+          "name": "index.ts",
+          "layerId": "application",
+          "componentTypeId": "store-contract",
+          "boundaryBindingId": "shared",
+          "sourceFile": {
+            "path": "Codewise.Ui/src/modules/shared/application/index.ts",
+            "sha256": "F5D1C2236A8B151C4C8067AD282D253EE30F08C388601B3931A1CAC7D78A01BB"
+          },
+          "placeholderValues": []
+        },
+        {
+          "id": "software-architecture-store-contract",
+          "name": "index.ts",
+          "layerId": "application",
+          "componentTypeId": "store-contract",
+          "boundaryBindingId": "software-architecture",
+          "sourceFile": {
+            "path": "Codewise.Ui/src/modules/software-architecture/application/index.ts",
+            "sha256": "4CE5EABB92115E3A3B090905D1B3A874E27DA2897BB38BD1371241501009083D"
+          },
+          "placeholderValues": []
+        },
+        {
+          "id": "recipe",
+          "name": "recipe-provider.ts",
+          "layerId": "application",
+          "componentTypeId": "provider",
+          "boundaryBindingId": "software-architecture",
+          "sourceFile": {
+            "path": "Codewise.Ui/src/modules/software-architecture/application/providers/recipe-provider.ts",
+            "sha256": "1980A2AA235E28C303402C54F211BBAA7C176D5D28348B0F26AE45F9B52A9BA9"
+          },
+          "placeholderValues": []
+        },
+        {
+          "id": "recipe",
+          "name": "recipe-provider.ts",
+          "layerId": "application",
+          "componentTypeId": "provider-contract",
+          "boundaryBindingId": "shared",
+          "sourceFile": {
+            "path": "Codewise.Ui/src/modules/shared/application/abstractions/provider/recipe-provider.ts",
+            "sha256": "0B792FCFCC1BD7B520856A32DB00915F110869E670B839EAFCD278E95FF0445B"
+          },
+          "placeholderValues": []
+        },
+        {
+          "id": "development-cache-ids",
+          "name": "cache-ids.ts",
+          "layerId": "application",
+          "componentTypeId": "cache-ids",
+          "boundaryBindingId": "development",
+          "sourceFile": {
+            "path": "Codewise.Ui/src/modules/development/application/services/cache-ids.ts",
+            "sha256": "6DF1F03AB6837B0BFA742DDB923E36A0D9EB5E25299DA21B4FB5960876CA246B"
+          },
+          "placeholderValues": []
+        },
+        {
+          "id": "software-architecture-cache-ids",
+          "name": "cache-ids.ts",
+          "layerId": "application",
+          "componentTypeId": "cache-ids",
+          "boundaryBindingId": "software-architecture",
+          "sourceFile": {
+            "path": "Codewise.Ui/src/modules/software-architecture/application/services/cache-ids.ts",
+            "sha256": "E3FC8B3F18A57511E3B7D2259A720046093DD6B1203D183B0BEF09CD2AAE2AD8"
+          },
+          "placeholderValues": []
+        },
+        {
+          "id": "development",
+          "name": "httpDevelopmentApis.ts",
+          "layerId": "infrastructure",
+          "componentTypeId": "http-adapters",
+          "boundaryBindingId": "development",
+          "sourceFile": {
+            "path": "Codewise.Ui/src/modules/development/infrastructure/http-apis/httpDevelopmentApis.ts",
+            "sha256": "5EF28DC98D3DFA04A66E5B43DE7D9EE9F27A5237383092C82F83CB95A377C69B"
+          },
+          "placeholderValues": []
+        },
+        {
+          "id": "workspace",
+          "name": "httpWorkspaceApis.ts",
+          "layerId": "infrastructure",
+          "componentTypeId": "http-adapters",
+          "boundaryBindingId": "shared",
+          "sourceFile": {
+            "path": "Codewise.Ui/src/modules/shared/infrastructure/http-apis/httpWorkspaceApis.ts",
+            "sha256": "59A0881FE0471CE4B17007510278F37EB4667F05EBF5E49579161F4217EE6462"
+          },
+          "placeholderValues": []
+        },
+        {
+          "id": "architecture-design",
+          "name": "httpArchitectureDesignApis.ts",
+          "layerId": "infrastructure",
+          "componentTypeId": "http-adapters",
+          "boundaryBindingId": "software-architecture",
+          "sourceFile": {
+            "path": "Codewise.Ui/src/modules/software-architecture/infrastructure/http-apis/httpArchitectureDesignApis.ts",
+            "sha256": "CD7C3526335EBD31D810FEB57DE2A0833492F6CC8BDB4151E76D92034629FEA7"
+          },
+          "placeholderValues": []
+        },
+        {
+          "id": "recipe",
+          "name": "httpRecipeApis.ts",
+          "layerId": "infrastructure",
+          "componentTypeId": "http-adapters",
+          "boundaryBindingId": "software-architecture",
+          "sourceFile": {
+            "path": "Codewise.Ui/src/modules/software-architecture/infrastructure/http-apis/httpRecipeApis.ts",
+            "sha256": "E94E70DFFEFD9EB8AD1BB4CE10F6D7E1D21B0AC3BD4C4743B338DA083E3C806F"
+          },
+          "placeholderValues": []
+        },
+        {
+          "id": "development",
+          "name": "inMemoryDevelopmentApis.ts",
+          "layerId": "infrastructure",
+          "componentTypeId": "in-memory-adapters",
+          "boundaryBindingId": "development",
+          "sourceFile": {
+            "path": "Codewise.Ui/src/modules/development/infrastructure/in-memory-apis/inMemoryDevelopmentApis.ts",
+            "sha256": "D5EA529E00438DB7DDCEC1818BD050F2BC9256325C050A851334F05484EBB3A9"
+          },
+          "placeholderValues": []
+        },
+        {
+          "id": "workspace",
+          "name": "inMemoryWorkspaceApis.ts",
+          "layerId": "infrastructure",
+          "componentTypeId": "in-memory-adapters",
+          "boundaryBindingId": "shared",
+          "sourceFile": {
+            "path": "Codewise.Ui/src/modules/shared/infrastructure/in-memory-apis/inMemoryWorkspaceApis.ts",
+            "sha256": "63CEBD05A6A2DC3CF069F059B3B0447C46AA335C76D752408A5BDC19A74A14E4"
+          },
+          "placeholderValues": []
+        },
+        {
+          "id": "architecture-design",
+          "name": "inMemoryArchitectureDesignApis.ts",
+          "layerId": "infrastructure",
+          "componentTypeId": "in-memory-adapters",
+          "boundaryBindingId": "software-architecture",
+          "sourceFile": {
+            "path": "Codewise.Ui/src/modules/software-architecture/infrastructure/in-memory-apis/inMemoryArchitectureDesignApis.ts",
+            "sha256": "AD340C6769A9E2BEE9C890C6D3075A6D6FFB6EA8A89D3B310E42DD965140177C"
+          },
+          "placeholderValues": []
+        },
+        {
+          "id": "recipe",
+          "name": "inMemoryRecipeApis.ts",
+          "layerId": "infrastructure",
+          "componentTypeId": "in-memory-adapters",
+          "boundaryBindingId": "software-architecture",
+          "sourceFile": {
+            "path": "Codewise.Ui/src/modules/software-architecture/infrastructure/in-memory-apis/inMemoryRecipeApis.ts",
+            "sha256": "607AFF9C780193EDF5E470DCA4A376D325E57873F42D4BB9FB204FF41E7D58BB"
+          },
+          "placeholderValues": []
+        },
+        {
+          "id": "workspace",
+          "name": "workspace.ts",
+          "layerId": "infrastructure",
+          "componentTypeId": "fixtures",
+          "boundaryBindingId": "shared",
+          "sourceFile": {
+            "path": "Codewise.Ui/src/modules/shared/infrastructure/in-memory-apis/fixtures/workspace.ts",
+            "sha256": "53A85237DC87B57B6147F50A31EAC71D52435E05A9273927532A2FE5C6453708"
+          },
+          "placeholderValues": []
+        },
+        {
+          "id": "architecture-design",
+          "name": "architecture-design.ts",
+          "layerId": "infrastructure",
+          "componentTypeId": "fixtures",
+          "boundaryBindingId": "software-architecture",
+          "sourceFile": {
+            "path": "Codewise.Ui/src/modules/software-architecture/infrastructure/in-memory-apis/fixtures/architecture-design.ts",
+            "sha256": "A49F1F5680866ECE96FCD8ED28F6FA240087F25E0CBF07675F049E683C6474FD"
+          },
+          "placeholderValues": []
+        },
+        {
+          "id": "development-api-endpoints",
+          "name": "API_ENDPOINTS.ts",
+          "layerId": "infrastructure",
+          "componentTypeId": "api-endpoints",
+          "boundaryBindingId": "development",
+          "sourceFile": {
+            "path": "Codewise.Ui/src/modules/development/infrastructure/constants/API_ENDPOINTS.ts",
+            "sha256": "78C89133063EBB6AE6976BF5282F3E58769F637D62BF41C79ABA15C562B059B0"
+          },
+          "placeholderValues": []
+        },
+        {
+          "id": "shared-api-endpoints",
+          "name": "API_ENDPOINTS.ts",
+          "layerId": "infrastructure",
+          "componentTypeId": "api-endpoints",
+          "boundaryBindingId": "shared",
+          "sourceFile": {
+            "path": "Codewise.Ui/src/modules/shared/infrastructure/constants/API_ENDPOINTS.ts",
+            "sha256": "95FD44F72C1D95C9E9499D6C44CA957579AB36B77F1E90280A5500C13F5734C7"
+          },
+          "placeholderValues": []
+        },
+        {
+          "id": "software-architecture-api-endpoints",
+          "name": "API_ENDPOINTS.ts",
+          "layerId": "infrastructure",
+          "componentTypeId": "api-endpoints",
+          "boundaryBindingId": "software-architecture",
+          "sourceFile": {
+            "path": "Codewise.Ui/src/modules/software-architecture/infrastructure/constants/API_ENDPOINTS.ts",
+            "sha256": "158248D5D0462134F0A3904C7B6645FA22D60E49E9811D6938ED45855178D999"
+          },
+          "placeholderValues": []
+        },
+        {
+          "id": "shared-http-client",
+          "name": "httpClient.ts",
+          "layerId": "infrastructure",
+          "componentTypeId": "shared-http-client",
+          "boundaryBindingId": "shared",
+          "sourceFile": {
+            "path": "Codewise.Ui/src/modules/shared/infrastructure/http/httpClient.ts",
+            "sha256": "619BDD4ADCD7A957DECF08411771E9D994B04676DAAAF5A1C6CA60711BBF9590"
+          },
+          "placeholderValues": [
+            {
+              "id": "timeout-ms",
+              "sha256": "7FCA7BCAC15B59D4CB9F232BBAF4B21280431D8C2458A2AC0F62633BFD86FE16"
+            }
+          ]
+        },
+        {
+          "id": "component-detail-page",
+          "name": "ComponentDetailPage.tsx",
+          "layerId": "presentation",
+          "componentTypeId": "pages",
+          "boundaryBindingId": "development",
+          "sourceFile": {
+            "path": "Codewise.Ui/src/modules/development/presentation/components/pages/ComponentDetailPage.tsx",
+            "sha256": "3C8B748A53D8528F4B519642435C3C9D91DE09BF76E6AF4B42679F14C49BF4CF"
+          },
+          "placeholderValues": []
+        },
+        {
+          "id": "development-catalog-page",
+          "name": "DevelopmentCatalogPage.tsx",
+          "layerId": "presentation",
+          "componentTypeId": "pages",
+          "boundaryBindingId": "development",
+          "sourceFile": {
+            "path": "Codewise.Ui/src/modules/development/presentation/components/pages/DevelopmentCatalogPage.tsx",
+            "sha256": "2823EB33591BA1EE0617602FFFFD0ACDFC5223519954ECDF750C878AB7E46112"
+          },
+          "placeholderValues": []
+        },
+        {
+          "id": "not-found-page",
+          "name": "NotFoundPage.tsx",
+          "layerId": "presentation",
+          "componentTypeId": "pages",
+          "boundaryBindingId": "shared",
+          "sourceFile": {
+            "path": "Codewise.Ui/src/modules/shared/presentation/components/pages/NotFoundPage.tsx",
+            "sha256": "CE83E61C035E772D54F283E0E4E5CC4F8C33EDA99D09DADAE88459DA6A2E2D2C"
+          },
+          "placeholderValues": []
+        },
+        {
+          "id": "stage-placeholder-page",
+          "name": "StagePlaceholderPage.tsx",
+          "layerId": "presentation",
+          "componentTypeId": "pages",
+          "boundaryBindingId": "shared",
+          "sourceFile": {
+            "path": "Codewise.Ui/src/modules/shared/presentation/components/pages/StagePlaceholderPage.tsx",
+            "sha256": "4170B3FC401B75D90257E6512B1C02F6B06A4E379490E354ABEE98512437CA04"
+          },
+          "placeholderValues": []
+        },
+        {
+          "id": "architecture-catalog-page",
+          "name": "ArchitectureCatalogPage.tsx",
+          "layerId": "presentation",
+          "componentTypeId": "pages",
+          "boundaryBindingId": "software-architecture",
+          "sourceFile": {
+            "path": "Codewise.Ui/src/modules/software-architecture/presentation/components/pages/ArchitectureCatalogPage.tsx",
+            "sha256": "D824520EF82CDBD7BDB185F4713D9E3A437A35CBFE43F48FA22827DE30A03F43"
+          },
+          "placeholderValues": []
+        },
+        {
+          "id": "architecture-design-page",
+          "name": "ArchitectureDesignPage.tsx",
+          "layerId": "presentation",
+          "componentTypeId": "pages",
+          "boundaryBindingId": "software-architecture",
+          "sourceFile": {
+            "path": "Codewise.Ui/src/modules/software-architecture/presentation/components/pages/ArchitectureDesignPage.tsx",
+            "sha256": "F30FC5B05E5AB6543F65B89CAEF1C64CC12095554673BC0F6CC0BD16621ED9EC"
+          },
+          "placeholderValues": []
+        },
+        {
+          "id": "architecture-detail-page",
+          "name": "ArchitectureDetailPage.tsx",
+          "layerId": "presentation",
+          "componentTypeId": "pages",
+          "boundaryBindingId": "software-architecture",
+          "sourceFile": {
+            "path": "Codewise.Ui/src/modules/software-architecture/presentation/components/pages/ArchitectureDetailPage.tsx",
+            "sha256": "CE1857BDC26D466F8EB83DD3718C33DC6E3BD3422D37F4DA82373F8EF18D6814"
+          },
+          "placeholderValues": []
+        },
+        {
+          "id": "capability-type-page",
+          "name": "CapabilityTypePage.tsx",
+          "layerId": "presentation",
+          "componentTypeId": "pages",
+          "boundaryBindingId": "software-architecture",
+          "sourceFile": {
+            "path": "Codewise.Ui/src/modules/software-architecture/presentation/components/pages/CapabilityTypePage.tsx",
+            "sha256": "30D1FD41296F57CC5B31E8A41CBCD5F802A95A07DD2AD8F28243B5ECE35C3585"
+          },
+          "placeholderValues": []
+        },
+        {
+          "id": "capability-types-list-page",
+          "name": "CapabilityTypesListPage.tsx",
+          "layerId": "presentation",
+          "componentTypeId": "pages",
+          "boundaryBindingId": "software-architecture",
+          "sourceFile": {
+            "path": "Codewise.Ui/src/modules/software-architecture/presentation/components/pages/CapabilityTypesListPage.tsx",
+            "sha256": "8D6E08491EB5DB8D394FF940C75ABC6ADC596FF16813EC73DAD87512F6A47868"
+          },
+          "placeholderValues": []
+        },
+        {
+          "id": "component-type-page",
+          "name": "ComponentTypePage.tsx",
+          "layerId": "presentation",
+          "componentTypeId": "pages",
+          "boundaryBindingId": "software-architecture",
+          "sourceFile": {
+            "path": "Codewise.Ui/src/modules/software-architecture/presentation/components/pages/ComponentTypePage.tsx",
+            "sha256": "2D8BF30D8AB0E6DE0011A9DA330683199429BF48BD9A69E408B93F8EFCB91480"
+          },
+          "placeholderValues": []
+        },
+        {
+          "id": "layer-detail-page",
+          "name": "LayerDetailPage.tsx",
+          "layerId": "presentation",
+          "componentTypeId": "pages",
+          "boundaryBindingId": "software-architecture",
+          "sourceFile": {
+            "path": "Codewise.Ui/src/modules/software-architecture/presentation/components/pages/LayerDetailPage.tsx",
+            "sha256": "45D048BB9A6F2D8A1BD2FA86C5BEC825BD8608B9C2BE62B5ADD463846A9CD681"
+          },
+          "placeholderValues": []
+        },
+        {
+          "id": "module-detail-page",
+          "name": "ModuleDetailPage.tsx",
+          "layerId": "presentation",
+          "componentTypeId": "pages",
+          "boundaryBindingId": "software-architecture",
+          "sourceFile": {
+            "path": "Codewise.Ui/src/modules/software-architecture/presentation/components/pages/ModuleDetailPage.tsx",
+            "sha256": "C9580C3CEF3D07CE3EB0BA879FE74AC48FF21DFD9C06CD6315E1FEDF85322281"
+          },
+          "placeholderValues": []
+        },
+        {
+          "id": "recipe-detail-page",
+          "name": "RecipeDetailPage.tsx",
+          "layerId": "presentation",
+          "componentTypeId": "pages",
+          "boundaryBindingId": "software-architecture",
+          "sourceFile": {
+            "path": "Codewise.Ui/src/modules/software-architecture/presentation/components/pages/RecipeDetailPage.tsx",
+            "sha256": "3F783D23F3089DB1DA8E552C3FE9131CD4D4561166456231DC013942272C8D2E"
+          },
+          "placeholderValues": []
+        },
+        {
+          "id": "recipes-page",
+          "name": "RecipesPage.tsx",
+          "layerId": "presentation",
+          "componentTypeId": "pages",
+          "boundaryBindingId": "software-architecture",
+          "sourceFile": {
+            "path": "Codewise.Ui/src/modules/software-architecture/presentation/components/pages/RecipesPage.tsx",
+            "sha256": "A130ED044564601587882FC8C63AE4C538C079E4139CC904678CB7383438EDA2"
+          },
+          "placeholderValues": []
+        },
+        {
+          "id": "boundaries-list-page",
+          "name": "BoundariesListPage.tsx",
+          "layerId": "presentation",
+          "componentTypeId": "pages",
+          "boundaryBindingId": "system-design",
+          "sourceFile": {
+            "path": "Codewise.Ui/src/modules/system-design/presentation/components/pages/BoundariesListPage.tsx",
+            "sha256": "B14D732386FC15166335CF7B2167B5733D095D8183B37212574D3C93AAD3C5BC"
+          },
+          "placeholderValues": []
+        },
+        {
+          "id": "boundary-detail-page",
+          "name": "BoundaryDetailPage.tsx",
+          "layerId": "presentation",
+          "componentTypeId": "pages",
+          "boundaryBindingId": "system-design",
+          "sourceFile": {
+            "path": "Codewise.Ui/src/modules/system-design/presentation/components/pages/BoundaryDetailPage.tsx",
+            "sha256": "6C845886098EDD9A0A3BCD86FEA9D1DBA5895811CC9597C38188D311ADDBD4A6"
+          },
+          "placeholderValues": []
+        },
+        {
+          "id": "software-overview-page",
+          "name": "SoftwareOverviewPage.tsx",
+          "layerId": "presentation",
+          "componentTypeId": "pages",
+          "boundaryBindingId": "system-design",
+          "sourceFile": {
+            "path": "Codewise.Ui/src/modules/system-design/presentation/components/pages/SoftwareOverviewPage.tsx",
+            "sha256": "F4D35EF9AEBBF04F5763D99A95C1FDCC4CCA6C68B797E1A0FCDAC292E5CDC114"
+          },
+          "placeholderValues": []
+        },
+        {
+          "id": "assets-page",
+          "name": "AssetsPage.tsx",
+          "layerId": "presentation",
+          "componentTypeId": "pages",
+          "boundaryBindingId": "workspace",
+          "sourceFile": {
+            "path": "Codewise.Ui/src/modules/workspace/presentation/components/pages/AssetsPage.tsx",
+            "sha256": "9B7D363CECCD68A2FAB1F51DEF53162389B388145AB2F7A0D9A0832EA1665947"
+          },
+          "placeholderValues": []
+        },
+        {
+          "id": "overview-page",
+          "name": "OverviewPage.tsx",
+          "layerId": "presentation",
+          "componentTypeId": "pages",
+          "boundaryBindingId": "workspace",
+          "sourceFile": {
+            "path": "Codewise.Ui/src/modules/workspace/presentation/components/pages/OverviewPage.tsx",
+            "sha256": "9893261BE35667821EA4DB46A2B00ACFD05D3C7BD39C3C5EB969A0709F487A95"
+          },
+          "placeholderValues": []
+        },
+        {
+          "id": "source-files-page",
+          "name": "SourceFilesPage.tsx",
+          "layerId": "presentation",
+          "componentTypeId": "pages",
+          "boundaryBindingId": "workspace",
+          "sourceFile": {
+            "path": "Codewise.Ui/src/modules/workspace/presentation/components/pages/SourceFilesPage.tsx",
+            "sha256": "3029074123EC21F423A3E617C552E88B4E7D9CB6A33FB9F06AF6208A55279C69"
+          },
+          "placeholderValues": []
+        },
+        {
+          "id": "verify-page",
+          "name": "VerifyPage.tsx",
+          "layerId": "presentation",
+          "componentTypeId": "pages",
+          "boundaryBindingId": "workspace",
+          "sourceFile": {
+            "path": "Codewise.Ui/src/modules/workspace/presentation/components/pages/VerifyPage.tsx",
+            "sha256": "AA994C88961E586079348F4AB54AA67CD3BF4EBDF2FA734A0C9E69EA826FE3B2"
+          },
+          "placeholderValues": []
+        },
+        {
+          "id": "workspace-page",
+          "name": "WorkspacePage.tsx",
+          "layerId": "presentation",
+          "componentTypeId": "pages",
+          "boundaryBindingId": "workspace",
+          "sourceFile": {
+            "path": "Codewise.Ui/src/modules/workspace/presentation/components/pages/WorkspacePage.tsx",
+            "sha256": "E19B16CF4AABAE2D35B8A773D702789177BC7F6971767AA36044F8A07A639B39"
+          },
+          "placeholderValues": []
+        },
+        {
+          "id": "placeholder-value-card",
+          "name": "PlaceholderValueCard.tsx",
+          "layerId": "presentation",
+          "componentTypeId": "components",
+          "boundaryBindingId": "development",
+          "sourceFile": {
+            "path": "Codewise.Ui/src/modules/development/presentation/components/organisms/PlaceholderValueCard.tsx",
+            "sha256": "5D5681FF063BD2D50369349896A712F292D0B92588756768B9B07FD0EAF29B46"
+          },
+          "placeholderValues": []
+        },
+        {
+          "id": "boundary-binding-panel",
+          "name": "BoundaryBindingPanel.tsx",
+          "layerId": "presentation",
+          "componentTypeId": "components",
+          "boundaryBindingId": "software-architecture",
+          "sourceFile": {
+            "path": "Codewise.Ui/src/modules/software-architecture/presentation/components/organisms/BoundaryBindingPanel.tsx",
+            "sha256": "675AFF296ECF4E8536D15761AABD516D57E22EEF1B4D33E88953275EE1AB996B"
+          },
+          "placeholderValues": []
+        },
+        {
+          "id": "capability-dialog",
+          "name": "CapabilityDialog.tsx",
+          "layerId": "presentation",
+          "componentTypeId": "components",
+          "boundaryBindingId": "software-architecture",
+          "sourceFile": {
+            "path": "Codewise.Ui/src/modules/software-architecture/presentation/components/organisms/CapabilityDialog.tsx",
+            "sha256": "53E5144E172315C701D89BC18844FEC6AD6A5AACE6E52E7115ACFC97E4F25976"
+          },
+          "placeholderValues": []
+        },
+        {
+          "id": "capability-slot-dialog",
+          "name": "CapabilitySlotDialog.tsx",
+          "layerId": "presentation",
+          "componentTypeId": "components",
+          "boundaryBindingId": "software-architecture",
+          "sourceFile": {
+            "path": "Codewise.Ui/src/modules/software-architecture/presentation/components/organisms/CapabilitySlotDialog.tsx",
+            "sha256": "01C3380846D6E7ADB88D10A7D5AB6E60B73D0D32447549BBB9A34921D8174B06"
+          },
+          "placeholderValues": []
+        },
+        {
+          "id": "create-capability-type-dialog",
+          "name": "CreateCapabilityTypeDialog.tsx",
+          "layerId": "presentation",
+          "componentTypeId": "components",
+          "boundaryBindingId": "software-architecture",
+          "sourceFile": {
+            "path": "Codewise.Ui/src/modules/software-architecture/presentation/components/organisms/CreateCapabilityTypeDialog.tsx",
+            "sha256": "2EEA34E3B49EBBF16A2760CB58BDF99F7BCBDA3F569D31B5C0AE73AB5F58A13B"
+          },
+          "placeholderValues": []
+        },
+        {
+          "id": "create-component-type-dialog",
+          "name": "CreateComponentTypeDialog.tsx",
+          "layerId": "presentation",
+          "componentTypeId": "components",
+          "boundaryBindingId": "software-architecture",
+          "sourceFile": {
+            "path": "Codewise.Ui/src/modules/software-architecture/presentation/components/organisms/CreateComponentTypeDialog.tsx",
+            "sha256": "7C2911F433B544235B915C24D4280FCCD919D94F872C6B730D076ED8BB989C98"
+          },
+          "placeholderValues": []
+        },
+        {
+          "id": "create-layer-dialog",
+          "name": "CreateLayerDialog.tsx",
+          "layerId": "presentation",
+          "componentTypeId": "components",
+          "boundaryBindingId": "software-architecture",
+          "sourceFile": {
+            "path": "Codewise.Ui/src/modules/software-architecture/presentation/components/organisms/CreateLayerDialog.tsx",
+            "sha256": "33A732A2C01FBE88825FED00055A17D777022B198A091EE2E91F5D5960EF2C59"
+          },
+          "placeholderValues": []
+        },
+        {
+          "id": "create-module-dialog",
+          "name": "CreateModuleDialog.tsx",
+          "layerId": "presentation",
+          "componentTypeId": "components",
+          "boundaryBindingId": "software-architecture",
+          "sourceFile": {
+            "path": "Codewise.Ui/src/modules/software-architecture/presentation/components/organisms/CreateModuleDialog.tsx",
+            "sha256": "B3B5BD06A7DA787E156E7BF6F65FFF6EDD1A7637C2FBE171A1950B8B7CEC3C9B"
+          },
+          "placeholderValues": []
+        },
+        {
+          "id": "edit-layer-dialog",
+          "name": "EditLayerDialog.tsx",
+          "layerId": "presentation",
+          "componentTypeId": "components",
+          "boundaryBindingId": "software-architecture",
+          "sourceFile": {
+            "path": "Codewise.Ui/src/modules/software-architecture/presentation/components/organisms/EditLayerDialog.tsx",
+            "sha256": "76B3087A4FD568EA3E8430A08ED0C6CEEEC482ADC25A3F55A79AE95B95C153F1"
+          },
+          "placeholderValues": []
+        },
+        {
+          "id": "module-card",
+          "name": "ModuleCard.tsx",
+          "layerId": "presentation",
+          "componentTypeId": "components",
+          "boundaryBindingId": "software-architecture",
+          "sourceFile": {
+            "path": "Codewise.Ui/src/modules/software-architecture/presentation/components/organisms/ModuleCard.tsx",
+            "sha256": "418F434A24699A06A7B7151A7AE0A5AD70B3F5B1F428DE1E266D711AE446454E"
+          },
+          "placeholderValues": []
+        },
+        {
+          "id": "rename-architecture-dialog",
+          "name": "RenameArchitectureDialog.tsx",
+          "layerId": "presentation",
+          "componentTypeId": "components",
+          "boundaryBindingId": "software-architecture",
+          "sourceFile": {
+            "path": "Codewise.Ui/src/modules/software-architecture/presentation/components/organisms/RenameArchitectureDialog.tsx",
+            "sha256": "320D8561BBC117AD79A799B66E708AD90D4B7780C1F0D3A9EF92E7ED5F8CB33C"
+          },
+          "placeholderValues": []
+        },
+        {
+          "id": "create-boundary-dialog",
+          "name": "CreateBoundaryDialog.tsx",
+          "layerId": "presentation",
+          "componentTypeId": "components",
+          "boundaryBindingId": "system-design",
+          "sourceFile": {
+            "path": "Codewise.Ui/src/modules/system-design/presentation/components/organisms/CreateBoundaryDialog.tsx",
+            "sha256": "6F1286F8D028822A6EC148DA52D9916C5183FB8151F79C638E0DBC69353E4165"
+          },
+          "placeholderValues": []
+        },
+        {
+          "id": "connection-panel",
+          "name": "ConnectionPanel.tsx",
+          "layerId": "presentation",
+          "componentTypeId": "components",
+          "boundaryBindingId": "workspace",
+          "sourceFile": {
+            "path": "Codewise.Ui/src/modules/workspace/presentation/components/organisms/ConnectionPanel.tsx",
+            "sha256": "1B467C727AFA8E55DB3882790D9499005DDABD4A58230A0BA31972A90D93C51C"
+          },
+          "placeholderValues": []
+        },
+        {
+          "id": "features-panel",
+          "name": "FeaturesPanel.tsx",
+          "layerId": "presentation",
+          "componentTypeId": "components",
+          "boundaryBindingId": "workspace",
+          "sourceFile": {
+            "path": "Codewise.Ui/src/modules/workspace/presentation/components/organisms/FeaturesPanel.tsx",
+            "sha256": "C858EF54AA7B6BB318B62157E6E306168EEAA9129B59810E3D4E0EA0BA3659E0"
+          },
+          "placeholderValues": []
+        },
+        {
+          "id": "modules-panel",
+          "name": "ModulesPanel.tsx",
+          "layerId": "presentation",
+          "componentTypeId": "components",
+          "boundaryBindingId": "workspace",
+          "sourceFile": {
+            "path": "Codewise.Ui/src/modules/workspace/presentation/components/organisms/ModulesPanel.tsx",
+            "sha256": "B19BFF962BED10A71FDB47213AEB4A4DB19DB14535A99792ECFA7220BEE744E9"
+          },
+          "placeholderValues": []
+        },
+        {
+          "id": "stage-pipeline",
+          "name": "StagePipeline.tsx",
+          "layerId": "presentation",
+          "componentTypeId": "components",
+          "boundaryBindingId": "workspace",
+          "sourceFile": {
+            "path": "Codewise.Ui/src/modules/workspace/presentation/components/organisms/StagePipeline.tsx",
+            "sha256": "1716C223A1100297010DC6E83D689930FA7E1C7AD8E3DA1FAC86A957650048D4"
+          },
+          "placeholderValues": []
+        },
+        {
+          "id": "workspace-panel",
+          "name": "WorkspacePanel.tsx",
+          "layerId": "presentation",
+          "componentTypeId": "components",
+          "boundaryBindingId": "workspace",
+          "sourceFile": {
+            "path": "Codewise.Ui/src/modules/workspace/presentation/components/organisms/WorkspacePanel.tsx",
+            "sha256": "D4A40596347919660FEB9A004A6D4593B5C8A91F4C763017F350E72EB1E0BD37"
+          },
+          "placeholderValues": []
+        },
+        {
+          "id": "use-component-detail-logic",
+          "name": "useComponentDetailLogic.ts",
+          "layerId": "presentation",
+          "componentTypeId": "hooks",
+          "boundaryBindingId": "development",
+          "sourceFile": {
+            "path": "Codewise.Ui/src/modules/development/presentation/hooks/useComponentDetailLogic.ts",
+            "sha256": "8309F76EA668E8998D30FE81B6A53C805A1C1F150898085813E778A1A7645210"
+          },
+          "placeholderValues": []
+        },
+        {
+          "id": "use-development-catalog-logic",
+          "name": "useDevelopmentCatalogLogic.ts",
+          "layerId": "presentation",
+          "componentTypeId": "hooks",
+          "boundaryBindingId": "development",
+          "sourceFile": {
+            "path": "Codewise.Ui/src/modules/development/presentation/hooks/useDevelopmentCatalogLogic.ts",
+            "sha256": "1FCAE1D13D1FAD42F1BF7DD05D794D6E261295D47138ACB958B6C585C966A3FB"
+          },
+          "placeholderValues": []
+        },
+        {
+          "id": "use-paged-list-logic",
+          "name": "usePagedListLogic.ts",
+          "layerId": "presentation",
+          "componentTypeId": "paged-list-hook",
+          "boundaryBindingId": "shared",
+          "sourceFile": {
+            "path": "Codewise.Ui/src/modules/shared/presentation/hooks/usePagedListLogic.ts",
+            "sha256": "9AD62AEAEDF92BCFC951687F0F1B9B6C75C9845CDA982E846E7C437A0681172A"
+          },
+          "placeholderValues": []
+        },
+        {
+          "id": "use-architecture-catalog-logic",
+          "name": "useArchitectureCatalogLogic.ts",
+          "layerId": "presentation",
+          "componentTypeId": "hooks",
+          "boundaryBindingId": "software-architecture",
+          "sourceFile": {
+            "path": "Codewise.Ui/src/modules/software-architecture/presentation/hooks/useArchitectureCatalogLogic.ts",
+            "sha256": "66023C8F18295F1341D7E595DC9D7CCEB4E002C1D3F2708ADCC6CA9926F76D57"
+          },
+          "placeholderValues": []
+        },
+        {
+          "id": "use-architecture-design-logic",
+          "name": "useArchitectureDesignLogic.ts",
+          "layerId": "presentation",
+          "componentTypeId": "hooks",
+          "boundaryBindingId": "software-architecture",
+          "sourceFile": {
+            "path": "Codewise.Ui/src/modules/software-architecture/presentation/hooks/useArchitectureDesignLogic.ts",
+            "sha256": "FDF8EC5DB3B798152BA36D2F443E68F4B7D215CD083141ECC93488DCE947392F"
+          },
+          "placeholderValues": []
+        },
+        {
+          "id": "use-architecture-detail-logic",
+          "name": "useArchitectureDetailLogic.ts",
+          "layerId": "presentation",
+          "componentTypeId": "hooks",
+          "boundaryBindingId": "software-architecture",
+          "sourceFile": {
+            "path": "Codewise.Ui/src/modules/software-architecture/presentation/hooks/useArchitectureDetailLogic.ts",
+            "sha256": "A70E7246DEA2116CE041104BE470C7434E38213480CFEACE76C863EE61B96F34"
+          },
+          "placeholderValues": []
+        },
+        {
+          "id": "use-architecture-module-logic",
+          "name": "useArchitectureModuleLogic.ts",
+          "layerId": "presentation",
+          "componentTypeId": "hooks",
+          "boundaryBindingId": "software-architecture",
+          "sourceFile": {
+            "path": "Codewise.Ui/src/modules/software-architecture/presentation/hooks/useArchitectureModuleLogic.ts",
+            "sha256": "87F6DF223B3F94883E4678647ABF4F3052C7D7A3C589F751A661C29D2488BB47"
+          },
+          "placeholderValues": []
+        },
+        {
+          "id": "use-capability-type-logic",
+          "name": "useCapabilityTypeLogic.ts",
+          "layerId": "presentation",
+          "componentTypeId": "hooks",
+          "boundaryBindingId": "software-architecture",
+          "sourceFile": {
+            "path": "Codewise.Ui/src/modules/software-architecture/presentation/hooks/useCapabilityTypeLogic.ts",
+            "sha256": "5C0BEBCA64907F95F7E93E951F1E8E71FAF2B4FFEB8A51F8A46C83C22A606758"
+          },
+          "placeholderValues": []
+        },
+        {
+          "id": "use-capability-types-list-logic",
+          "name": "useCapabilityTypesListLogic.ts",
+          "layerId": "presentation",
+          "componentTypeId": "hooks",
+          "boundaryBindingId": "software-architecture",
+          "sourceFile": {
+            "path": "Codewise.Ui/src/modules/software-architecture/presentation/hooks/useCapabilityTypesListLogic.ts",
+            "sha256": "1791C4E2441C3DD0E8271D7CEF644C021BBF299DD18623E4A807837827BB3959"
+          },
+          "placeholderValues": []
+        },
+        {
+          "id": "use-component-type-detail-logic",
+          "name": "useComponentTypeDetailLogic.ts",
+          "layerId": "presentation",
+          "componentTypeId": "hooks",
+          "boundaryBindingId": "software-architecture",
+          "sourceFile": {
+            "path": "Codewise.Ui/src/modules/software-architecture/presentation/hooks/useComponentTypeDetailLogic.ts",
+            "sha256": "C3874118B851722B1D02A27C5B7C402CE237D3FF460B19B3F75DFF43ACE54EF3"
+          },
+          "placeholderValues": []
+        },
+        {
+          "id": "use-layer-detail-logic",
+          "name": "useLayerDetailLogic.ts",
+          "layerId": "presentation",
+          "componentTypeId": "hooks",
+          "boundaryBindingId": "software-architecture",
+          "sourceFile": {
+            "path": "Codewise.Ui/src/modules/software-architecture/presentation/hooks/useLayerDetailLogic.ts",
+            "sha256": "CE5C6D501E2A641784AF4412176B47B095A994A0F4872FAAF4168EDCB901BE08"
+          },
+          "placeholderValues": []
+        },
+        {
+          "id": "use-boundaries-list-logic",
+          "name": "useBoundariesListLogic.ts",
+          "layerId": "presentation",
+          "componentTypeId": "hooks",
+          "boundaryBindingId": "system-design",
+          "sourceFile": {
+            "path": "Codewise.Ui/src/modules/system-design/presentation/hooks/useBoundariesListLogic.ts",
+            "sha256": "3811D62BC56150C8D68492D6DF44F97B6A32AA81C95B4E85152B24AEE8E3968F"
+          },
+          "placeholderValues": []
+        },
+        {
+          "id": "use-boundary-detail-logic",
+          "name": "useBoundaryDetailLogic.ts",
+          "layerId": "presentation",
+          "componentTypeId": "hooks",
+          "boundaryBindingId": "system-design",
+          "sourceFile": {
+            "path": "Codewise.Ui/src/modules/system-design/presentation/hooks/useBoundaryDetailLogic.ts",
+            "sha256": "546F18506A4E2B2B49FD35048CDA37F7CB1AB97B8FE099C33FC4284D76A89100"
+          },
+          "placeholderValues": []
+        },
+        {
+          "id": "use-software-overview-logic",
+          "name": "useSoftwareOverviewLogic.ts",
+          "layerId": "presentation",
+          "componentTypeId": "hooks",
+          "boundaryBindingId": "system-design",
+          "sourceFile": {
+            "path": "Codewise.Ui/src/modules/system-design/presentation/hooks/useSoftwareOverviewLogic.ts",
+            "sha256": "B6275F31F3A681AB8EBDB0909C6626C9E1995596A2A7B5D5CE871D26AFF82E96"
+          },
+          "placeholderValues": []
+        },
+        {
+          "id": "use-assets-logic",
+          "name": "useAssetsLogic.ts",
+          "layerId": "presentation",
+          "componentTypeId": "hooks",
+          "boundaryBindingId": "workspace",
+          "sourceFile": {
+            "path": "Codewise.Ui/src/modules/workspace/presentation/hooks/useAssetsLogic.ts",
+            "sha256": "4B65FED11D001B1CF7898BB069D5B32020D7A43AA8F4F9BFA2ADA9618214C2FB"
+          },
+          "placeholderValues": []
+        },
+        {
+          "id": "use-source-files-logic",
+          "name": "useSourceFilesLogic.ts",
+          "layerId": "presentation",
+          "componentTypeId": "hooks",
+          "boundaryBindingId": "workspace",
+          "sourceFile": {
+            "path": "Codewise.Ui/src/modules/workspace/presentation/hooks/useSourceFilesLogic.ts",
+            "sha256": "AB3CA76FD9D4CDE8869C30A30FDA3E110B0195552C30FBE84B18D42BB297754C"
+          },
+          "placeholderValues": []
+        },
+        {
+          "id": "use-verify-logic",
+          "name": "useVerifyLogic.ts",
+          "layerId": "presentation",
+          "componentTypeId": "hooks",
+          "boundaryBindingId": "workspace",
+          "sourceFile": {
+            "path": "Codewise.Ui/src/modules/workspace/presentation/hooks/useVerifyLogic.ts",
+            "sha256": "60C507FBC4B9E448030DE4B702935399539B6EA295173EC3D7BA9B8C2A0A0D55"
+          },
+          "placeholderValues": []
+        },
+        {
+          "id": "use-workspace-logic",
+          "name": "useWorkspaceLogic.ts",
+          "layerId": "presentation",
+          "componentTypeId": "hooks",
+          "boundaryBindingId": "workspace",
+          "sourceFile": {
+            "path": "Codewise.Ui/src/modules/workspace/presentation/hooks/useWorkspaceLogic.ts",
+            "sha256": "C48719651285D8D9A7F5C4ABC35E00866AD63B26F84174E91A17ABB72CA9746D"
+          },
+          "placeholderValues": []
+        },
+        {
+          "id": "development-routes",
+          "name": "routes.tsx",
+          "layerId": "presentation",
+          "componentTypeId": "routes",
+          "boundaryBindingId": "development",
+          "sourceFile": {
+            "path": "Codewise.Ui/src/modules/development/presentation/routes.tsx",
+            "sha256": "02E93D9093DEF226FCB1CEDFFED59AC02DB229EEC0B1C12166D62AF1FF0C7A60"
+          },
+          "placeholderValues": []
+        },
+        {
+          "id": "software-architecture-routes",
+          "name": "routes.tsx",
+          "layerId": "presentation",
+          "componentTypeId": "routes",
+          "boundaryBindingId": "software-architecture",
+          "sourceFile": {
+            "path": "Codewise.Ui/src/modules/software-architecture/presentation/routes.tsx",
+            "sha256": "64B344CFFEBBDF9949BC9DCEA0C344744F98ADC0CE51E96ABBB1D0403021DF62"
+          },
+          "placeholderValues": []
+        },
+        {
+          "id": "system-design-routes",
+          "name": "routes.tsx",
+          "layerId": "presentation",
+          "componentTypeId": "routes",
+          "boundaryBindingId": "system-design",
+          "sourceFile": {
+            "path": "Codewise.Ui/src/modules/system-design/presentation/routes.tsx",
+            "sha256": "16EC56DCC6E679FA0DF0349606443CBC4B29F3F6010EEED34FB40DD7C2E3AEB2"
+          },
+          "placeholderValues": []
+        },
+        {
+          "id": "workspace-routes",
+          "name": "routes.tsx",
+          "layerId": "presentation",
+          "componentTypeId": "routes",
+          "boundaryBindingId": "workspace",
+          "sourceFile": {
+            "path": "Codewise.Ui/src/modules/workspace/presentation/routes.tsx",
+            "sha256": "DF792959031F28C583C347F00199CC75D27D30079028FACAB035A6BB190F58B4"
+          },
+          "placeholderValues": []
+        },
+        {
+          "id": "component-detail-template",
+          "name": "ComponentDetailTemplate.tsx",
+          "layerId": "presentation",
+          "componentTypeId": "templates",
+          "boundaryBindingId": "development",
+          "sourceFile": {
+            "path": "Codewise.Ui/src/modules/development/presentation/components/templates/ComponentDetailTemplate.tsx",
+            "sha256": "F783901F774A354E63F7E588C22BE00B0E5644451547BC63A271577E2EDD5D1C"
+          },
+          "placeholderValues": []
+        },
+        {
+          "id": "development-catalog-template",
+          "name": "DevelopmentCatalogTemplate.tsx",
+          "layerId": "presentation",
+          "componentTypeId": "templates",
+          "boundaryBindingId": "development",
+          "sourceFile": {
+            "path": "Codewise.Ui/src/modules/development/presentation/components/templates/DevelopmentCatalogTemplate.tsx",
+            "sha256": "46E503D8ABF6C7D9157FFD42EE60E0EDDB34B6C4D399398660760FF9565EB81C"
+          },
+          "placeholderValues": []
+        },
+        {
+          "id": "architecture-catalog-template",
+          "name": "ArchitectureCatalogTemplate.tsx",
+          "layerId": "presentation",
+          "componentTypeId": "templates",
+          "boundaryBindingId": "software-architecture",
+          "sourceFile": {
+            "path": "Codewise.Ui/src/modules/software-architecture/presentation/components/templates/ArchitectureCatalogTemplate.tsx",
+            "sha256": "B3D389D461BBBA990EBAC188059F1CC7F03190941BF1FDC65653A519CC4D0C57"
+          },
+          "placeholderValues": []
+        },
+        {
+          "id": "architecture-design-template",
+          "name": "ArchitectureDesignTemplate.tsx",
+          "layerId": "presentation",
+          "componentTypeId": "templates",
+          "boundaryBindingId": "software-architecture",
+          "sourceFile": {
+            "path": "Codewise.Ui/src/modules/software-architecture/presentation/components/templates/ArchitectureDesignTemplate.tsx",
+            "sha256": "66989961780BBB4FCDCE8D50E3995AF7B5B0AAF029616FE6BD8A37AC86D92698"
+          },
+          "placeholderValues": []
+        },
+        {
+          "id": "architecture-detail-template",
+          "name": "ArchitectureDetailTemplate.tsx",
+          "layerId": "presentation",
+          "componentTypeId": "templates",
+          "boundaryBindingId": "software-architecture",
+          "sourceFile": {
+            "path": "Codewise.Ui/src/modules/software-architecture/presentation/components/templates/ArchitectureDetailTemplate.tsx",
+            "sha256": "A4D38D112945878F1C9C9993861AFEF5D8969CA5171B768FC796252532B0BF99"
+          },
+          "placeholderValues": []
+        },
+        {
+          "id": "capability-types-list-template",
+          "name": "CapabilityTypesListTemplate.tsx",
+          "layerId": "presentation",
+          "componentTypeId": "templates",
+          "boundaryBindingId": "software-architecture",
+          "sourceFile": {
+            "path": "Codewise.Ui/src/modules/software-architecture/presentation/components/templates/CapabilityTypesListTemplate.tsx",
+            "sha256": "D91B4B018434037ECCB2F254501F55E5B81A5C5B3B5A5940709AF9729EE68150"
+          },
+          "placeholderValues": []
+        },
+        {
+          "id": "capability-type-template",
+          "name": "CapabilityTypeTemplate.tsx",
+          "layerId": "presentation",
+          "componentTypeId": "templates",
+          "boundaryBindingId": "software-architecture",
+          "sourceFile": {
+            "path": "Codewise.Ui/src/modules/software-architecture/presentation/components/templates/CapabilityTypeTemplate.tsx",
+            "sha256": "EE821FEBD496A8D7E37DFC41642C6FBF533873C6B5A86DE4CEE2C20523D597B5"
+          },
+          "placeholderValues": []
+        },
+        {
+          "id": "component-type-template",
+          "name": "ComponentTypeTemplate.tsx",
+          "layerId": "presentation",
+          "componentTypeId": "templates",
+          "boundaryBindingId": "software-architecture",
+          "sourceFile": {
+            "path": "Codewise.Ui/src/modules/software-architecture/presentation/components/templates/ComponentTypeTemplate.tsx",
+            "sha256": "6E3FFC244B8881C5495513D1C822CF8FD7A220B3C38001F1AD9310C03112BE6D"
+          },
+          "placeholderValues": []
+        },
+        {
+          "id": "layer-detail-template",
+          "name": "LayerDetailTemplate.tsx",
+          "layerId": "presentation",
+          "componentTypeId": "templates",
+          "boundaryBindingId": "software-architecture",
+          "sourceFile": {
+            "path": "Codewise.Ui/src/modules/software-architecture/presentation/components/templates/LayerDetailTemplate.tsx",
+            "sha256": "444DC1209BB8CDE35589E8FF7A49208BA2EACF0A46602C22907263B765495D14"
+          },
+          "placeholderValues": []
+        },
+        {
+          "id": "module-detail-template",
+          "name": "ModuleDetailTemplate.tsx",
+          "layerId": "presentation",
+          "componentTypeId": "templates",
+          "boundaryBindingId": "software-architecture",
+          "sourceFile": {
+            "path": "Codewise.Ui/src/modules/software-architecture/presentation/components/templates/ModuleDetailTemplate.tsx",
+            "sha256": "F778676B4E828F3F04E819FD45ACC486D8D1C9209F123277334C6252B8563393"
+          },
+          "placeholderValues": []
+        },
+        {
+          "id": "boundaries-list-template",
+          "name": "BoundariesListTemplate.tsx",
+          "layerId": "presentation",
+          "componentTypeId": "templates",
+          "boundaryBindingId": "system-design",
+          "sourceFile": {
+            "path": "Codewise.Ui/src/modules/system-design/presentation/components/templates/BoundariesListTemplate.tsx",
+            "sha256": "45614592C9188FC0AFA125524B3AA6CC4747617BE28328631756E5DEDEAA8C66"
+          },
+          "placeholderValues": []
+        },
+        {
+          "id": "boundary-detail-template",
+          "name": "BoundaryDetailTemplate.tsx",
+          "layerId": "presentation",
+          "componentTypeId": "templates",
+          "boundaryBindingId": "system-design",
+          "sourceFile": {
+            "path": "Codewise.Ui/src/modules/system-design/presentation/components/templates/BoundaryDetailTemplate.tsx",
+            "sha256": "4123D1D73132F6C13894A32F88CDBB3906916BBEEF290B6C1C24461154494E33"
+          },
+          "placeholderValues": []
+        },
+        {
+          "id": "software-overview-template",
+          "name": "SoftwareOverviewTemplate.tsx",
+          "layerId": "presentation",
+          "componentTypeId": "templates",
+          "boundaryBindingId": "system-design",
+          "sourceFile": {
+            "path": "Codewise.Ui/src/modules/system-design/presentation/components/templates/SoftwareOverviewTemplate.tsx",
+            "sha256": "1977EF806C3945CBCFF8194AEFECB3977A81C9D8E768B1B4F221F5E5D61FCED0"
+          },
+          "placeholderValues": []
+        },
+        {
+          "id": "assets-template",
+          "name": "AssetsTemplate.tsx",
+          "layerId": "presentation",
+          "componentTypeId": "templates",
+          "boundaryBindingId": "workspace",
+          "sourceFile": {
+            "path": "Codewise.Ui/src/modules/workspace/presentation/components/templates/AssetsTemplate.tsx",
+            "sha256": "08402F6469AAC1294DBD1774A0B58EDE496347AC925D5114419CE1EFD6ED7D4C"
+          },
+          "placeholderValues": []
+        },
+        {
+          "id": "overview-template",
+          "name": "OverviewTemplate.tsx",
+          "layerId": "presentation",
+          "componentTypeId": "templates",
+          "boundaryBindingId": "workspace",
+          "sourceFile": {
+            "path": "Codewise.Ui/src/modules/workspace/presentation/components/templates/OverviewTemplate.tsx",
+            "sha256": "218899C77105F51435496E66CA56C867722030B8EF15FCBFF8A9B8EB78409714"
+          },
+          "placeholderValues": []
+        },
+        {
+          "id": "source-files-template",
+          "name": "SourceFilesTemplate.tsx",
+          "layerId": "presentation",
+          "componentTypeId": "templates",
+          "boundaryBindingId": "workspace",
+          "sourceFile": {
+            "path": "Codewise.Ui/src/modules/workspace/presentation/components/templates/SourceFilesTemplate.tsx",
+            "sha256": "2AD9CF8DF254FAD3DC5C8796CA01106309A5DC2305A96B3334E1F72442DB4F3C"
+          },
+          "placeholderValues": []
+        },
+        {
+          "id": "verify-template",
+          "name": "VerifyTemplate.tsx",
+          "layerId": "presentation",
+          "componentTypeId": "templates",
+          "boundaryBindingId": "workspace",
+          "sourceFile": {
+            "path": "Codewise.Ui/src/modules/workspace/presentation/components/templates/VerifyTemplate.tsx",
+            "sha256": "47ED95AF05095F1ABF44E6E4384D826FC35347257AFFA2CB809B2635F0DC6CF9"
+          },
+          "placeholderValues": []
+        },
+        {
+          "id": "workspace-template",
+          "name": "WorkspaceTemplate.tsx",
+          "layerId": "presentation",
+          "componentTypeId": "templates",
+          "boundaryBindingId": "workspace",
+          "sourceFile": {
+            "path": "Codewise.Ui/src/modules/workspace/presentation/components/templates/WorkspaceTemplate.tsx",
+            "sha256": "CB795D81C97B9E5B74086327FD32C69D8D4B9046720D5BC5DCD57C9A8422C9A5"
+          },
+          "placeholderValues": []
+        },
+        {
+          "id": "badge",
+          "name": "Badge.tsx",
+          "layerId": "presentation",
+          "componentTypeId": "badge-atom",
+          "boundaryBindingId": "shared",
+          "sourceFile": {
+            "path": "Codewise.Ui/src/modules/shared/presentation/components/ui/atoms/Badge.tsx",
+            "sha256": "1D20338AAD2EBF4F18FFA52A65DA62F3B5EB055868DF6CF73C4A176F58E8EE67"
+          },
+          "placeholderValues": []
+        },
+        {
+          "id": "button",
+          "name": "Button.tsx",
+          "layerId": "presentation",
+          "componentTypeId": "button-atom",
+          "boundaryBindingId": "shared",
+          "sourceFile": {
+            "path": "Codewise.Ui/src/modules/shared/presentation/components/ui/atoms/Button.tsx",
+            "sha256": "C66F02E8B6BF1441B5E3F1DE47ABA344FA64108C199D2C47AAE4C801F0746D01"
+          },
+          "placeholderValues": []
+        },
+        {
+          "id": "empty-state",
+          "name": "EmptyState.tsx",
+          "layerId": "presentation",
+          "componentTypeId": "empty-state",
+          "boundaryBindingId": "shared",
+          "sourceFile": {
+            "path": "Codewise.Ui/src/modules/shared/presentation/components/ui/atoms/EmptyState.tsx",
+            "sha256": "6B75B36302734B1B6DFBAD69B2074E8EE88BB0501E3F6AD30EF52901DB127546"
+          },
+          "placeholderValues": []
+        },
+        {
+          "id": "error-alert",
+          "name": "ErrorAlert.tsx",
+          "layerId": "presentation",
+          "componentTypeId": "error-alert",
+          "boundaryBindingId": "shared",
+          "sourceFile": {
+            "path": "Codewise.Ui/src/modules/shared/presentation/components/ui/atoms/ErrorAlert.tsx",
+            "sha256": "B1FFE465A89469EA54CBED4343E737CE2C234A005553EDDEBC26A1A935B577EA"
+          },
+          "placeholderValues": []
+        },
+        {
+          "id": "loading-spinner",
+          "name": "LoadingSpinner.tsx",
+          "layerId": "presentation",
+          "componentTypeId": "loading-spinner",
+          "boundaryBindingId": "shared",
+          "sourceFile": {
+            "path": "Codewise.Ui/src/modules/shared/presentation/components/ui/atoms/LoadingSpinner.tsx",
+            "sha256": "C8FFEA1EEEA1F87A5DD872248D099C0C5E707B4559F7E3E5A6B291C6EA346F13"
+          },
+          "placeholderValues": []
+        },
+        {
+          "id": "pagination",
+          "name": "Pagination.tsx",
+          "layerId": "presentation",
+          "componentTypeId": "pagination",
+          "boundaryBindingId": "shared",
+          "sourceFile": {
+            "path": "Codewise.Ui/src/modules/shared/presentation/components/ui/atoms/Pagination.tsx",
+            "sha256": "FA19521054F03FCC1A9CE4D87706ACF6C6C16D1DB810418F26BE417942EC544C"
+          },
+          "placeholderValues": []
+        },
+        {
+          "id": "create-dialog",
+          "name": "CreateDialog.tsx",
+          "layerId": "presentation",
+          "componentTypeId": "create-dialog",
+          "boundaryBindingId": "shared",
+          "sourceFile": {
+            "path": "Codewise.Ui/src/modules/shared/presentation/components/ui/molecules/CreateDialog.tsx",
+            "sha256": "58DB34F54886146EB1FA8B589AFCF42339D9F4E7C4B109BE246FD0F8F6621332"
+          },
+          "placeholderValues": []
+        },
+        {
+          "id": "page-header",
+          "name": "PageHeader.tsx",
+          "layerId": "presentation",
+          "componentTypeId": "page-header",
+          "boundaryBindingId": "shared",
+          "sourceFile": {
+            "path": "Codewise.Ui/src/modules/shared/presentation/components/ui/molecules/PageHeader.tsx",
+            "sha256": "29A31D5FAAB0E81DDD1C99167A92D543EE1D78769D6E274C20549D213367453B"
+          },
+          "placeholderValues": []
+        },
+        {
+          "id": "page-size-selector",
+          "name": "PageSizeSelector.tsx",
+          "layerId": "presentation",
+          "componentTypeId": "page-size-selector",
+          "boundaryBindingId": "shared",
+          "sourceFile": {
+            "path": "Codewise.Ui/src/modules/shared/presentation/components/ui/molecules/PageSizeSelector.tsx",
+            "sha256": "EBAB4A224C5998D29051F33A7BC89D32A2F2BEDFF6BAEC349008ECDAD8A22207"
+          },
+          "placeholderValues": [
+            {
+              "id": "page-size-options",
+              "sha256": "F54D0086B6208A454229566E8F26B8F8DE6CCC8F634B704C80A9AC1026F8958D"
+            }
+          ]
+        },
+        {
+          "id": "section-card",
+          "name": "SectionCard.tsx",
+          "layerId": "presentation",
+          "componentTypeId": "section-card",
+          "boundaryBindingId": "shared",
+          "sourceFile": {
+            "path": "Codewise.Ui/src/modules/shared/presentation/components/ui/molecules/SectionCard.tsx",
+            "sha256": "CD0EBF671DB455D294F110184CCF79FC3D3AF0EDFBA4EF3DBCF83FA02D7E0989"
+          },
+          "placeholderValues": []
+        },
+        {
+          "id": "stat-card",
+          "name": "StatCard.tsx",
+          "layerId": "presentation",
+          "componentTypeId": "stat-card",
+          "boundaryBindingId": "shared",
+          "sourceFile": {
+            "path": "Codewise.Ui/src/modules/shared/presentation/components/ui/molecules/StatCard.tsx",
+            "sha256": "E290326AE4C91ECAE979BA209B83FF1FF4D5F3A13A8E4233E4F3446A18D10BAE"
+          },
+          "placeholderValues": []
+        },
+        {
+          "id": "markdown-view",
+          "name": "MarkdownView.tsx",
+          "layerId": "presentation",
+          "componentTypeId": "markdown-view",
+          "boundaryBindingId": "shared",
+          "sourceFile": {
+            "path": "Codewise.Ui/src/modules/shared/presentation/components/ui/organisms/MarkdownView.tsx",
+            "sha256": "CDB13E6DD15B1FE71973ADC70191B26CB8383AD650E084E134ABA0FDC5C6B90F"
+          },
+          "placeholderValues": []
+        },
+        {
+          "id": "search-form",
+          "name": "SearchForm.tsx",
+          "layerId": "presentation",
+          "componentTypeId": "search-form",
+          "boundaryBindingId": "shared",
+          "sourceFile": {
+            "path": "Codewise.Ui/src/modules/shared/presentation/components/ui/organisms/SearchForm.tsx",
+            "sha256": "79F138CD76A04AAEEECEE741C679B44606C6F3BAC6B385E2471F25B8D5FF1E46"
+          },
+          "placeholderValues": [
+            {
+              "id": "default-page-size",
+              "sha256": "6D3551799FABEEA8A0B7E2FFBE34D4D94E09B5B8A1D5300A83B47EC480A3C0D1"
+            },
+            {
+              "id": "page-size-options",
+              "sha256": "F54D0086B6208A454229566E8F26B8F8DE6CCC8F634B704C80A9AC1026F8958D"
+            }
+          ]
+        },
+        {
+          "id": "specification-editor",
+          "name": "SpecificationEditor.tsx",
+          "layerId": "presentation",
+          "componentTypeId": "specification-editor",
+          "boundaryBindingId": "shared",
+          "sourceFile": {
+            "path": "Codewise.Ui/src/modules/shared/presentation/components/ui/organisms/SpecificationEditor.tsx",
+            "sha256": "81F2BCDED40C2AA6229F53FAD2D49111217C3A92408C9778973DD8A3875D6B00"
+          },
+          "placeholderValues": []
+        },
+        {
+          "id": "theme-toggle",
+          "name": "ThemeToggle.tsx",
+          "layerId": "presentation",
+          "componentTypeId": "theme-toggle",
+          "boundaryBindingId": "shared",
+          "sourceFile": {
+            "path": "Codewise.Ui/src/modules/shared/presentation/components/ui/organisms/ThemeToggle.tsx",
+            "sha256": "1D27045588C90810A545721AC5617A1C44C0DF3DD4F7E799B122736ED07D36F2"
+          },
+          "placeholderValues": []
+        },
+        {
+          "id": "shared-barrel",
+          "name": "index.ts",
+          "layerId": "presentation",
+          "componentTypeId": "shared-ui-barrel",
+          "boundaryBindingId": "shared",
+          "sourceFile": {
+            "path": "Codewise.Ui/src/modules/shared/presentation/components/ui/index.ts",
+            "sha256": "7D0AE136531FE8E2A9D71B2586B41A0734EB9C814843D2E70ABE440EBC43A143"
+          },
+          "placeholderValues": []
+        },
+        {
+          "id": "app-layout",
+          "name": "AppLayout.tsx",
+          "layerId": "presentation",
+          "componentTypeId": "layout",
+          "boundaryBindingId": "shared",
+          "sourceFile": {
+            "path": "Codewise.Ui/src/modules/shared/presentation/components/layout/AppLayout.tsx",
+            "sha256": "83BC139FAA7642D632B7415345BCA9F938665CF1247E7AF76BA83D34F75A3FC9"
+          },
+          "placeholderValues": []
+        },
+        {
+          "id": "app-topbar",
+          "name": "AppTopbar.tsx",
+          "layerId": "presentation",
+          "componentTypeId": "layout",
+          "boundaryBindingId": "shared",
+          "sourceFile": {
+            "path": "Codewise.Ui/src/modules/shared/presentation/components/layout/AppTopbar.tsx",
+            "sha256": "32C3131D31FE1D26EFEE9F679B3AB3A087929F224EE97F2F81F2D47487D4B32D"
+          },
+          "placeholderValues": []
+        },
+        {
+          "id": "mobile-nav",
+          "name": "MobileNav.tsx",
+          "layerId": "presentation",
+          "componentTypeId": "layout",
+          "boundaryBindingId": "shared",
+          "sourceFile": {
+            "path": "Codewise.Ui/src/modules/shared/presentation/components/layout/MobileNav.tsx",
+            "sha256": "B8D7D605B5CD3A73C5E7146EB5D0D00CCEFB29F6CF07379EC8FA01109F98FF5E"
+          },
+          "placeholderValues": []
+        },
+        {
+          "id": "search-command",
+          "name": "SearchCommand.tsx",
+          "layerId": "presentation",
+          "componentTypeId": "layout",
+          "boundaryBindingId": "shared",
+          "sourceFile": {
+            "path": "Codewise.Ui/src/modules/shared/presentation/components/layout/SearchCommand.tsx",
+            "sha256": "AA9851431C3D69F020A375971CB68723C1D9A5EF93F25609FE20CB21B4EBE00A"
+          },
+          "placeholderValues": []
+        },
+        {
+          "id": "workspace-menu",
+          "name": "WorkspaceMenu.tsx",
+          "layerId": "presentation",
+          "componentTypeId": "layout",
+          "boundaryBindingId": "shared",
+          "sourceFile": {
+            "path": "Codewise.Ui/src/modules/shared/presentation/components/layout/WorkspaceMenu.tsx",
+            "sha256": "5927C07B06FBE9B797EF18D0414DD4ED03D7CCCB3E6A97EDFBA5A2B0551A4E28"
+          },
+          "placeholderValues": []
+        },
+        {
+          "id": "theme-provider",
+          "name": "ThemeProvider.tsx",
+          "layerId": "presentation",
+          "componentTypeId": "theme-provider",
+          "boundaryBindingId": "shared",
+          "sourceFile": {
+            "path": "Codewise.Ui/src/modules/shared/presentation/theme/ThemeProvider.tsx",
+            "sha256": "2DAF0954DC9E54D160A9F6E8ECF75773DE588D229F040BC71821067276AFB85D"
+          },
+          "placeholderValues": []
+        },
+        {
+          "id": "routes",
+          "name": "ROUTES.ts",
+          "layerId": "presentation",
+          "componentTypeId": "presentation-constants",
+          "boundaryBindingId": "shared",
+          "sourceFile": {
+            "path": "Codewise.Ui/src/modules/shared/presentation/constants/ROUTES.ts",
+            "sha256": "5B3847B04ECE0208483CC2EB0B319F70B972AF716680FF0FA87F3C8871BE5CCD"
+          },
+          "placeholderValues": []
+        },
+        {
+          "id": "navigation",
+          "name": "navigation.ts",
+          "layerId": "presentation",
+          "componentTypeId": "presentation-types",
+          "boundaryBindingId": "shared",
+          "sourceFile": {
+            "path": "Codewise.Ui/src/modules/shared/presentation/types/navigation.ts",
+            "sha256": "21CCAB94E086F050DB9C5B1380CB11F669EEDAD2EBE70836DB3CD7C09CFC0019"
+          },
+          "placeholderValues": []
+        },
+        {
+          "id": "cn",
+          "name": "cn.ts",
+          "layerId": "presentation",
+          "componentTypeId": "class-name-utility",
+          "boundaryBindingId": "shared",
+          "sourceFile": {
+            "path": "Codewise.Ui/src/modules/shared/presentation/utils/cn.ts",
+            "sha256": "51338FBE7A2137B2775519C2C3DE1E3CF9265F6B47763278F28C68E716E38F94"
+          },
+          "placeholderValues": []
+        },
+        {
+          "id": "development-format",
+          "name": "format.ts",
+          "layerId": "presentation",
+          "componentTypeId": "format",
+          "boundaryBindingId": "development",
+          "sourceFile": {
+            "path": "Codewise.Ui/src/modules/development/presentation/utils/format.ts",
+            "sha256": "5C4C7A70B511A0BE25C2B00EB19129F189444FE33E5E807DE9E1D25E303868ED"
+          },
+          "placeholderValues": []
+        },
+        {
+          "id": "software-architecture-format",
+          "name": "format.ts",
+          "layerId": "presentation",
+          "componentTypeId": "format",
+          "boundaryBindingId": "software-architecture",
+          "sourceFile": {
+            "path": "Codewise.Ui/src/modules/software-architecture/presentation/utils/format.ts",
+            "sha256": "665018E2A6C6E1363E3F1643ED94DF30D5BA404A7FC35E21EFA466FAB3F1489E"
+          },
+          "placeholderValues": []
+        },
+        {
+          "id": "system-design-format",
+          "name": "format.ts",
+          "layerId": "presentation",
+          "componentTypeId": "format",
+          "boundaryBindingId": "system-design",
+          "sourceFile": {
+            "path": "Codewise.Ui/src/modules/system-design/presentation/utils/format.ts",
+            "sha256": "6890C8DEAF3E0CE5E0F3CEEB6305620A50C1FBB0438ABD3DEDD837448DF4B49B"
+          },
+          "placeholderValues": []
+        },
+        {
+          "id": "workspace-format",
+          "name": "format.ts",
+          "layerId": "presentation",
+          "componentTypeId": "format",
+          "boundaryBindingId": "workspace",
+          "sourceFile": {
+            "path": "Codewise.Ui/src/modules/workspace/presentation/utils/format.ts",
+            "sha256": "15C2006C8454BEECF857981FE66DFBFA4C70A02A5DCE31EDEB511306D0EE8109"
+          },
+          "placeholderValues": []
+        },
+        {
+          "id": "catalog-routes",
+          "name": "catalog-routes.tsx",
+          "layerId": "presentation",
+          "componentTypeId": "route-module",
+          "boundaryBindingId": "software-architecture",
+          "sourceFile": {
+            "path": "Codewise.Ui/src/modules/software-architecture/presentation/catalog-routes.tsx",
+            "sha256": "DFC5FC81073DBA6AC511695C4993EC56E3B65DA41D931BCA5151D71846D17300"
+          },
+          "placeholderValues": []
+        },
+        {
+          "id": "area-routes",
+          "name": "area-routes.tsx",
+          "layerId": "presentation",
+          "componentTypeId": "route-module",
+          "boundaryBindingId": "workspace",
+          "sourceFile": {
+            "path": "Codewise.Ui/src/modules/workspace/presentation/area-routes.tsx",
+            "sha256": "7E941EDD0B2F9B1D1FD8F34824DFCBDEA05A3D61FEA7DA7E96674192DCA781BD"
+          },
+          "placeholderValues": []
+        },
+        {
+          "id": "main",
+          "name": "main.tsx",
+          "layerId": "wiring",
+          "componentTypeId": "entry",
+          "boundaryBindingId": "composition",
+          "sourceFile": {
+            "path": "Codewise.Ui/src/wiring/main.tsx",
+            "sha256": "2B628282107ED4E3F73BF156C48D3ADAE69762C42E0B532C0B94F6677C4009A0"
+          },
+          "placeholderValues": []
+        },
+        {
+          "id": "wiring-routes",
+          "name": "routes.tsx",
+          "layerId": "wiring",
+          "componentTypeId": "routes",
+          "boundaryBindingId": "composition",
+          "sourceFile": {
+            "path": "Codewise.Ui/src/wiring/routes.tsx",
+            "sha256": "0138900538759E78E6AFCE0DFEDEA67D9AC961C3172A02B7D661CC8393E69118"
+          },
+          "placeholderValues": []
+        },
+        {
+          "id": "setup-app",
+          "name": "setupApp.ts",
+          "layerId": "wiring",
+          "componentTypeId": "setup",
+          "boundaryBindingId": "composition",
+          "sourceFile": {
+            "path": "Codewise.Ui/src/wiring/setupApp.ts",
+            "sha256": "1D0F86A4805BFB4BC77EEE365CCE4C3BADC28DE9CFA2D58BB0B51629ADD285E4"
+          },
+          "placeholderValues": []
+        },
+        {
+          "id": "software-design",
+          "name": "setup-software-design.tsx",
+          "layerId": "wiring",
+          "componentTypeId": "module-setup",
+          "boundaryBindingId": "system-design",
+          "sourceFile": {
+            "path": "Codewise.Ui/src/wiring/modules/system-design/setup-software-design.tsx",
+            "sha256": "337E732478DB32DA716430E21F95EA3258EC574EEAEB2253E80EF317A475ECEB"
+          },
+          "placeholderValues": []
+        },
+        {
+          "id": "assets",
+          "name": "setup-assets.tsx",
+          "layerId": "wiring",
+          "componentTypeId": "module-setup",
+          "boundaryBindingId": "workspace",
+          "sourceFile": {
+            "path": "Codewise.Ui/src/wiring/modules/workspace/setup-assets.tsx",
+            "sha256": "101DCBBDF569BEDC272A1E5D3E14354B922038ADC57A244186FCA7A554EE2D6B"
+          },
+          "placeholderValues": []
+        },
+        {
+          "id": "workspace-area",
+          "name": "setup-workspace-area.tsx",
+          "layerId": "wiring",
+          "componentTypeId": "module-setup",
+          "boundaryBindingId": "workspace",
+          "sourceFile": {
+            "path": "Codewise.Ui/src/wiring/modules/workspace/setup-workspace-area.tsx",
+            "sha256": "EEC4A9C4D423B6B0B2D624DE7370A48F63980C7966BABB8EED7670BB10F85BA6"
+          },
+          "placeholderValues": []
+        },
+        {
+          "id": "development",
+          "name": "setup-development.tsx",
+          "layerId": "wiring",
+          "componentTypeId": "module-setup",
+          "boundaryBindingId": "development",
+          "sourceFile": {
+            "path": "Codewise.Ui/src/wiring/modules/development/setup-development.tsx",
+            "sha256": "E7142C5DFB7B68107A849C700136FCFED7393E853CDC9A52B3958FC45C7FCE9B"
+          },
+          "placeholderValues": []
+        },
+        {
+          "id": "architecture-design",
+          "name": "setup-architecture-design.tsx",
+          "layerId": "wiring",
+          "componentTypeId": "module-setup",
+          "boundaryBindingId": "software-architecture",
+          "sourceFile": {
+            "path": "Codewise.Ui/src/wiring/modules/software-architecture/setup-architecture-design.tsx",
+            "sha256": "B49EAB9EE20C59FED4A61C09D48AE8CDDDE1528F3BD5E45343872C1A50A189EC"
+          },
+          "placeholderValues": []
+        },
+        {
+          "id": "workspace",
+          "name": "setup-workspace.tsx",
+          "layerId": "wiring",
+          "componentTypeId": "module-setup",
+          "boundaryBindingId": "workspace",
+          "sourceFile": {
+            "path": "Codewise.Ui/src/wiring/modules/workspace/setup-workspace.tsx",
+            "sha256": "B3556EFB455DECFA3864C708736FDEB19B73DBD2B8AA012767064867B598BE8E"
+          },
+          "placeholderValues": []
+        },
+        {
+          "id": "config",
+          "name": "config.ts",
+          "layerId": "wiring",
+          "componentTypeId": "config",
+          "boundaryBindingId": "composition",
+          "sourceFile": {
+            "path": "Codewise.Ui/src/wiring/config.ts",
+            "sha256": "924E8D87071040296BD1363A09311504413BA1D6C3D179276FAE6B8C58D1CFE9"
+          },
+          "placeholderValues": []
+        },
+        {
+          "id": "style",
+          "name": "style.css",
+          "layerId": "wiring",
+          "componentTypeId": "styles",
+          "boundaryBindingId": "composition",
+          "sourceFile": {
+            "path": "Codewise.Ui/src/wiring/style.css",
+            "sha256": "D372053311C0432E8A679D5408271420D33B7F1328C24428EDA6C18591960ABA"
+          },
+          "placeholderValues": [
+            {
+              "id": "palette",
+              "sha256": "EA326F8B79193C833C492CD8F6BFF351663524EFA107495D6C59028BDFE6E7BA"
+            },
+            {
+              "id": "shape",
+              "sha256": "644AAE9B62ACA31203EB9C8A0E972C0B4FDEA3182909B142B93FA716DFBF589B"
+            },
+            {
+              "id": "typography",
+              "sha256": "6BBAD597FF7857A02AB107A4C11B3847C2C424D020328C1690E66A3B648E21C9"
+            }
+          ]
+        },
+        {
+          "id": "app",
+          "name": "App.tsx",
+          "layerId": "wiring",
+          "componentTypeId": "app",
+          "boundaryBindingId": "composition",
+          "sourceFile": {
+            "path": "Codewise.Ui/src/wiring/App.tsx",
+            "sha256": "7648072B7D34CECE965CD7F4CCC21ACD4254ABC35AF7BC72E241F0B30FBA760B"
+          },
+          "placeholderValues": []
+        }
+      ],
+      "capabilities": [
+        {
+          "id": "overview",
+          "name": "Overview dashboard",
+          "capabilityTypeId": "frontend-route",
+          "components": [
+            {
+              "slotId": "route",
+              "componentId": "workspace-routes",
+              "layerId": "presentation",
+              "boundaryId": "workspace"
+            },
+            {
+              "slotId": "page",
+              "componentId": "overview-page",
+              "layerId": "presentation",
+              "boundaryId": "workspace"
+            },
+            {
+              "slotId": "hook",
+              "componentId": "use-workspace-logic",
+              "layerId": "presentation",
+              "boundaryId": "workspace"
+            },
+            {
+              "slotId": "template",
+              "componentId": "overview-template",
+              "layerId": "presentation",
+              "boundaryId": "workspace"
+            },
+            {
+              "slotId": "store",
+              "componentId": "workspace",
+              "layerId": "application",
+              "boundaryId": "shared"
+            },
+            {
+              "slotId": "api-port",
+              "componentId": "workspace",
+              "layerId": "application",
+              "boundaryId": "shared"
+            },
+            {
+              "slotId": "dto",
+              "componentId": "workspace",
+              "layerId": "application",
+              "boundaryId": "shared"
+            },
+            {
+              "slotId": "http-adapter",
+              "componentId": "workspace",
+              "layerId": "infrastructure",
+              "boundaryId": "shared"
+            },
+            {
+              "slotId": "api-endpoints",
+              "componentId": "shared-api-endpoints",
+              "layerId": "infrastructure",
+              "boundaryId": "shared"
+            },
+            {
+              "slotId": "in-memory-adapter",
+              "componentId": "workspace",
+              "layerId": "infrastructure",
+              "boundaryId": "shared"
+            },
+            {
+              "slotId": "fixtures",
+              "componentId": "workspace",
+              "layerId": "infrastructure",
+              "boundaryId": "shared"
+            },
+            {
+              "slotId": "module-setup",
+              "componentId": "workspace",
+              "layerId": "wiring",
+              "boundaryId": "workspace"
+            },
+            {
+              "slotId": "setup",
+              "componentId": "setup-app",
+              "layerId": "wiring",
+              "boundaryId": "composition"
+            }
+          ]
+        },
+        {
+          "id": "architecture-catalog",
+          "name": "Architecture catalog",
+          "capabilityTypeId": "frontend-route",
+          "components": [
+            {
+              "slotId": "route",
+              "componentId": "software-architecture-routes",
+              "layerId": "presentation",
+              "boundaryId": "software-architecture"
+            },
+            {
+              "slotId": "page",
+              "componentId": "architecture-catalog-page",
+              "layerId": "presentation",
+              "boundaryId": "software-architecture"
+            },
+            {
+              "slotId": "hook",
+              "componentId": "use-architecture-catalog-logic",
+              "layerId": "presentation",
+              "boundaryId": "software-architecture"
+            },
+            {
+              "slotId": "template",
+              "componentId": "architecture-catalog-template",
+              "layerId": "presentation",
+              "boundaryId": "software-architecture"
+            },
+            {
+              "slotId": "store",
+              "componentId": "architecture-design",
+              "layerId": "application",
+              "boundaryId": "software-architecture"
+            },
+            {
+              "slotId": "store-contract",
+              "componentId": "software-architecture-store-contract",
+              "layerId": "application",
+              "boundaryId": "software-architecture"
+            },
+            {
+              "slotId": "api-port",
+              "componentId": "architecture-design",
+              "layerId": "application",
+              "boundaryId": "software-architecture"
+            },
+            {
+              "slotId": "dto",
+              "componentId": "architecture-design",
+              "layerId": "application",
+              "boundaryId": "software-architecture"
+            },
+            {
+              "slotId": "http-adapter",
+              "componentId": "architecture-design",
+              "layerId": "infrastructure",
+              "boundaryId": "software-architecture"
+            },
+            {
+              "slotId": "api-endpoints",
+              "componentId": "software-architecture-api-endpoints",
+              "layerId": "infrastructure",
+              "boundaryId": "software-architecture"
+            },
+            {
+              "slotId": "in-memory-adapter",
+              "componentId": "architecture-design",
+              "layerId": "infrastructure",
+              "boundaryId": "software-architecture"
+            },
+            {
+              "slotId": "fixtures",
+              "componentId": "architecture-design",
+              "layerId": "infrastructure",
+              "boundaryId": "software-architecture"
+            },
+            {
+              "slotId": "module-setup",
+              "componentId": "architecture-design",
+              "layerId": "wiring",
+              "boundaryId": "software-architecture"
+            }
+          ]
+        },
+        {
+          "id": "development-catalog",
+          "name": "Development catalog",
+          "capabilityTypeId": "frontend-route",
+          "components": [
+            {
+              "slotId": "route",
+              "componentId": "development-routes",
+              "layerId": "presentation",
+              "boundaryId": "development"
+            },
+            {
+              "slotId": "page",
+              "componentId": "development-catalog-page",
+              "layerId": "presentation",
+              "boundaryId": "development"
+            },
+            {
+              "slotId": "hook",
+              "componentId": "use-development-catalog-logic",
+              "layerId": "presentation",
+              "boundaryId": "development"
+            },
+            {
+              "slotId": "template",
+              "componentId": "development-catalog-template",
+              "layerId": "presentation",
+              "boundaryId": "development"
+            },
+            {
+              "slotId": "store",
+              "componentId": "development",
+              "layerId": "application",
+              "boundaryId": "development"
+            },
+            {
+              "slotId": "store-contract",
+              "componentId": "development-store-contract",
+              "layerId": "application",
+              "boundaryId": "development"
+            },
+            {
+              "slotId": "api-port",
+              "componentId": "development",
+              "layerId": "application",
+              "boundaryId": "development"
+            },
+            {
+              "slotId": "dto",
+              "componentId": "development",
+              "layerId": "application",
+              "boundaryId": "development"
+            },
+            {
+              "slotId": "http-adapter",
+              "componentId": "development",
+              "layerId": "infrastructure",
+              "boundaryId": "development"
+            },
+            {
+              "slotId": "api-endpoints",
+              "componentId": "development-api-endpoints",
+              "layerId": "infrastructure",
+              "boundaryId": "development"
+            },
+            {
+              "slotId": "in-memory-adapter",
+              "componentId": "development",
+              "layerId": "infrastructure",
+              "boundaryId": "development"
+            },
+            {
+              "slotId": "module-setup",
+              "componentId": "development",
+              "layerId": "wiring",
+              "boundaryId": "development"
+            }
+          ]
+        },
+        {
+          "id": "source-files-coverage",
+          "name": "Source files coverage",
+          "capabilityTypeId": "frontend-route",
+          "components": [
+            {
+              "slotId": "route",
+              "componentId": "workspace-routes",
+              "layerId": "presentation",
+              "boundaryId": "workspace"
+            },
+            {
+              "slotId": "page",
+              "componentId": "source-files-page",
+              "layerId": "presentation",
+              "boundaryId": "workspace"
+            },
+            {
+              "slotId": "hook",
+              "componentId": "use-source-files-logic",
+              "layerId": "presentation",
+              "boundaryId": "workspace"
+            },
+            {
+              "slotId": "template",
+              "componentId": "source-files-template",
+              "layerId": "presentation",
+              "boundaryId": "workspace"
+            },
+            {
+              "slotId": "store",
+              "componentId": "coverage",
+              "layerId": "application",
+              "boundaryId": "shared"
+            },
+            {
+              "slotId": "api-port",
+              "componentId": "workspace",
+              "layerId": "application",
+              "boundaryId": "shared"
+            },
+            {
+              "slotId": "dto",
+              "componentId": "workspace",
+              "layerId": "application",
+              "boundaryId": "shared"
+            },
+            {
+              "slotId": "http-adapter",
+              "componentId": "workspace",
+              "layerId": "infrastructure",
+              "boundaryId": "shared"
+            },
+            {
+              "slotId": "api-endpoints",
+              "componentId": "shared-api-endpoints",
+              "layerId": "infrastructure",
+              "boundaryId": "shared"
+            },
+            {
+              "slotId": "in-memory-adapter",
+              "componentId": "workspace",
+              "layerId": "infrastructure",
+              "boundaryId": "shared"
+            },
+            {
+              "slotId": "module-setup",
+              "componentId": "workspace-area",
+              "layerId": "wiring",
+              "boundaryId": "workspace"
+            }
+          ]
+        },
+        {
+          "id": "seed",
+          "name": "Project seed",
+          "capabilityTypeId": "seed",
+          "components": [
+            {
+              "slotId": "package-json",
+              "componentId": "build-package-json",
+              "layerId": "common",
+              "boundaryId": "shared"
+            },
+            {
+              "slotId": "tsconfig",
+              "componentId": "build-tsconfig",
+              "layerId": "common",
+              "boundaryId": "shared"
+            },
+            {
+              "slotId": "vite-config",
+              "componentId": "build-vite-config",
+              "layerId": "common",
+              "boundaryId": "shared"
+            },
+            {
+              "slotId": "index-html",
+              "componentId": "build-index-html",
+              "layerId": "common",
+              "boundaryId": "shared"
+            },
+            {
+              "slotId": "entry",
+              "componentId": "main",
+              "layerId": "wiring",
+              "boundaryId": "composition"
+            },
+            {
+              "slotId": "styles",
+              "componentId": "style",
+              "layerId": "wiring",
+              "boundaryId": "composition"
+            },
+            {
+              "slotId": "application-error",
+              "componentId": "error",
+              "layerId": "common",
+              "boundaryId": "shared"
+            },
+            {
+              "slotId": "paging-model",
+              "componentId": "paging",
+              "layerId": "common",
+              "boundaryId": "shared"
+            },
+            {
+              "slotId": "sorting-model",
+              "componentId": "sorting",
+              "layerId": "common",
+              "boundaryId": "shared"
+            },
+            {
+              "slotId": "paginate-service",
+              "componentId": "paginate",
+              "layerId": "common",
+              "boundaryId": "shared"
+            },
+            {
+              "slotId": "paged-list-store",
+              "componentId": "paged-list",
+              "layerId": "common",
+              "boundaryId": "shared"
+            },
+            {
+              "slotId": "http-client",
+              "componentId": "shared-http-client",
+              "layerId": "infrastructure",
+              "boundaryId": "shared"
+            },
+            {
+              "slotId": "badge-atom",
+              "componentId": "badge",
+              "layerId": "presentation",
+              "boundaryId": "shared"
+            },
+            {
+              "slotId": "button-atom",
+              "componentId": "button",
+              "layerId": "presentation",
+              "boundaryId": "shared"
+            },
+            {
+              "slotId": "empty-state",
+              "componentId": "empty-state",
+              "layerId": "presentation",
+              "boundaryId": "shared"
+            },
+            {
+              "slotId": "error-alert",
+              "componentId": "error-alert",
+              "layerId": "presentation",
+              "boundaryId": "shared"
+            },
+            {
+              "slotId": "loading-spinner",
+              "componentId": "loading-spinner",
+              "layerId": "presentation",
+              "boundaryId": "shared"
+            },
+            {
+              "slotId": "pagination",
+              "componentId": "pagination",
+              "layerId": "presentation",
+              "boundaryId": "shared"
+            },
+            {
+              "slotId": "create-dialog",
+              "componentId": "create-dialog",
+              "layerId": "presentation",
+              "boundaryId": "shared"
+            },
+            {
+              "slotId": "page-header",
+              "componentId": "page-header",
+              "layerId": "presentation",
+              "boundaryId": "shared"
+            },
+            {
+              "slotId": "page-size-selector",
+              "componentId": "page-size-selector",
+              "layerId": "presentation",
+              "boundaryId": "shared"
+            },
+            {
+              "slotId": "section-card",
+              "componentId": "section-card",
+              "layerId": "presentation",
+              "boundaryId": "shared"
+            },
+            {
+              "slotId": "stat-card",
+              "componentId": "stat-card",
+              "layerId": "presentation",
+              "boundaryId": "shared"
+            },
+            {
+              "slotId": "markdown-view",
+              "componentId": "markdown-view",
+              "layerId": "presentation",
+              "boundaryId": "shared"
+            },
+            {
+              "slotId": "search-form",
+              "componentId": "search-form",
+              "layerId": "presentation",
+              "boundaryId": "shared"
+            },
+            {
+              "slotId": "specification-editor",
+              "componentId": "specification-editor",
+              "layerId": "presentation",
+              "boundaryId": "shared"
+            },
+            {
+              "slotId": "theme-toggle",
+              "componentId": "theme-toggle",
+              "layerId": "presentation",
+              "boundaryId": "shared"
+            },
+            {
+              "slotId": "ui-barrel",
+              "componentId": "shared-barrel",
+              "layerId": "presentation",
+              "boundaryId": "shared"
+            },
+            {
+              "slotId": "paged-list-hook",
+              "componentId": "use-paged-list-logic",
+              "layerId": "presentation",
+              "boundaryId": "shared"
+            },
+            {
+              "slotId": "theme-provider",
+              "componentId": "theme-provider",
+              "layerId": "presentation",
+              "boundaryId": "shared"
+            },
+            {
+              "slotId": "class-name-utility",
+              "componentId": "cn",
+              "layerId": "presentation",
+              "boundaryId": "shared"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

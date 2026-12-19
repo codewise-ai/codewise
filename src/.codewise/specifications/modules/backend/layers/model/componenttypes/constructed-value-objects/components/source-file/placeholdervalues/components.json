@@ -1,0 +1,33 @@
+{
+  "id": "components",
+  "value": [
+    {
+      "name": {
+        "id": "name",
+        "value": "RelativePath"
+      },
+      "type": {
+        "id": "type",
+        "value": "string"
+      },
+      "declaration-suffix": {
+        "id": "declaration-suffix",
+        "value": "\n    {\n        get => _relativePath;\n        init\n        {\n            ArgumentNullException.ThrowIfNull(value);\n            _relativePath = Normalize(value);\n        }\n    }"
+      }
+    },
+    {
+      "name": {
+        "id": "name",
+        "value": "Sha256"
+      },
+      "type": {
+        "id": "type",
+        "value": "string?"
+      },
+      "declaration-suffix": {
+        "id": "declaration-suffix",
+        "value": " { get; init; }"
+      }
+    }
+  ]
+}

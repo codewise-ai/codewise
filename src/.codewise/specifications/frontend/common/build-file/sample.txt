@@ -1,0 +1,42 @@
+/**
+ * SAMPLE — component type: common/buildFile (Frontend build file)
+ * Target path: Codewise.Ui/{{ placeholders["relativePath"] }}
+ *
+ * Example: vite.config.ts. package.json / tsconfig.json follow the same rule:
+ * imports first, then one exported config object. Keep the blocks in this order:
+ * plugins -> resolve -> server -> build. Replace the example paths and ports.
+ */
+import { fileURLToPath, URL } from "node:url";
+
+import tailwindcss from "@tailwindcss/vite";
+import react from "@vitejs/plugin-react-swc";
+import { defineConfig } from "vite";
+
+export default defineConfig({
+  // 1. Plugins: React first, then CSS/Tailwind.
+  plugins: [react(), tailwindcss()],
+
+  // 2. Aliases: one `@` alias to the source root.
+  resolve: {
+    alias: {
+      "@": fileURLToPath(new URL("./src", import.meta.url)),
+    },
+  },
+
+  // 3. Dev server + API proxy.
+  server: {
+    host: "127.0.0.1",
+    port: 5173,
+    proxy: {
+      "/api": "http://localhost:43127",
+      "/graphql": "http://localhost:43127",
+      "/mcp": "http://localhost:43127",
+    },
+  },
+
+  // 4. Production build.
+  build: {
+    outDir: "dist",
+    sourcemap: false,
+  },
+});

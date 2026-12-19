@@ -1,0 +1,4 @@
+{
+  "id": "summary",
+  "value": "/// <summary>\n/// The architectural role of a boundary. Regular boundaries are ordinary ownership\n/// areas; a module may also declare at most one Shared and one Root boundary.\n/// </summary>\n"
+}

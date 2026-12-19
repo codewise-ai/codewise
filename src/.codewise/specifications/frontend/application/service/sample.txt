@@ -1,0 +1,28 @@
+/**
+ * SAMPLE — component type: application/service (Application service)
+ * Target path: Codewise.Ui/src/{{ boundaryId }}/application/services/{{ componentId }}.ts
+ *
+ * Pure mapping/coordination: no React, no store, no HTTP. Take DTOs or domain
+ * values in and return view models or plain values. Keep each function small.
+ */
+import type { MyThingDto } from "../model/dtos/my-thing";
+
+export interface MyThingView {
+  id: string;
+  title: string;
+  itemCount: number;
+  isReady: boolean;
+}
+
+export function toMyThingView(item: MyThingDto): MyThingView {
+  return {
+    id: item.id,
+    title: item.name.trim(),
+    itemCount: item.items.length,
+    isReady: item.status === "ready",
+  };
+}
+
+export function toMyThingViews(items: MyThingDto[]): MyThingView[] {
+  return items.map(toMyThingView);
+}

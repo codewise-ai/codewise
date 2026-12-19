@@ -1,0 +1,4 @@
+{
+  "id": "summary",
+  "value": "/// <summary>\n/// The shape of a placeholder value: a scalar, an array of scalars, or a record (optionally\n/// repeated) whose fields are declared in the component type model.\n/// </summary>\n"
+}

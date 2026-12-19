@@ -1,0 +1,57 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+	<OutputType>Exe</OutputType>
+	<TargetFramework>net10.0</TargetFramework>
+	<ImplicitUsings>enable</ImplicitUsings>
+	<Nullable>enable</Nullable>
+	<!-- Keeps the HotChocolate and GreenDonut namespaces out of every file of this project. -->
+	<HotChocolateImplicitUsings>disable</HotChocolateImplicitUsings>
+  </PropertyGroup>
+
+  <ItemGroup>
+	<FrameworkReference Include="Microsoft.AspNetCore.App" />
+	<PackageReference Include="HotChocolate.AspNetCore" Version="16.8.0" />
+	<PackageReference Include="ModelContextProtocol" Version="2.4.0" />
+	<PackageReference Include="ModelContextProtocol.AspNetCore" Version="2.4.0" />
+	<ProjectReference Include="..\Codewise.Application\Codewise.Application.csproj" />
+	<ProjectReference Include="..\Codewise.Infrastructure\Codewise.Infrastructure.csproj" />
+  </ItemGroup>
+
+	<ItemGroup>
+		<CodewiseUiInput Include="..\Codewise.Ui\package.json;..\Codewise.Ui\package-lock.json;..\Codewise.Ui\index.html;..\Codewise.Ui\tsconfig.json;..\Codewise.Ui\vite.config.ts" />
+		<CodewiseUiInput Include="..\Codewise.Ui\src\**\*" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<EmbeddedResource Include="Shared\Mcp\Documentation\*.md">
+			<LogicalName>Codewise.Documentation.%(Filename)%(Extension)</LogicalName>
+		</EmbeddedResource>
+	</ItemGroup>
+
+	<PropertyGroup>
+		<CodewiseUiBuildCommand Condition="$([MSBuild]::IsOSPlatform('Windows'))">npm.cmd</CodewiseUiBuildCommand>
+		<CodewiseUiBuildCommand Condition="!$([MSBuild]::IsOSPlatform('Windows'))">npm</CodewiseUiBuildCommand>
+	</PropertyGroup>
+
+	<Target Name="BuildCodewiseUi" BeforeTargets="PrepareForBuild" Inputs="@(CodewiseUiInput)" Outputs="..\Codewise.Ui\dist\index.html;..\Codewise.Ui\dist\assets\*">
+		<!-- Only bootstrap dependencies when node_modules is entirely absent. Running
+		     `npm ci` on every build deletes the tree while Vite is using it, which
+		     breaks running dev servers. Dependency changes are installed explicitly. -->
+		<Exec Command="$(CodewiseUiBuildCommand) ci" WorkingDirectory="$(MSBuildProjectDirectory)\..\Codewise.Ui" Condition="!Exists('$(MSBuildProjectDirectory)\..\Codewise.Ui\node_modules')" />
+		<Exec Command="$(CodewiseUiBuildCommand) run build" WorkingDirectory="$(MSBuildProjectDirectory)\..\Codewise.Ui" />
+	</Target>
+
+	<Target Name="CopyCodewiseUiToOutput" AfterTargets="Build">
+		<ItemGroup>
+			<CodewiseUiDist Include="$(MSBuildProjectDirectory)\..\Codewise.Ui\dist\**\*" />
+		</ItemGroup>
+		<Copy SourceFiles="@(CodewiseUiDist)" DestinationFiles="@(CodewiseUiDist->'$(OutDir)wwwroot\%(RecursiveDir)%(Filename)%(Extension)')" SkipUnchangedFiles="true" />
+	</Target>
+
+	<Target Name="CopyCodewiseUiToPublish" AfterTargets="Publish">
+		<ItemGroup>
+			<CodewiseUiDist Include="$(MSBuildProjectDirectory)\..\Codewise.Ui\dist\**\*" />
+		</ItemGroup>
+		<Copy SourceFiles="@(CodewiseUiDist)" DestinationFiles="@(CodewiseUiDist->'$(PublishDir)wwwroot\%(RecursiveDir)%(Filename)%(Extension)')" SkipUnchangedFiles="true" />
+	</Target>
+</Project>

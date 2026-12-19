@@ -1,0 +1,47 @@
+{
+  "id": "components",
+  "value": [
+    {
+      "name": {
+        "id": "name",
+        "value": "Id"
+      },
+      "type": {
+        "id": "type",
+        "value": "string"
+      },
+      "declaration-suffix": {
+        "id": "declaration-suffix",
+        "value": " { get; }"
+      }
+    },
+    {
+      "name": {
+        "id": "name",
+        "value": "Name"
+      },
+      "type": {
+        "id": "type",
+        "value": "string"
+      },
+      "declaration-suffix": {
+        "id": "declaration-suffix",
+        "value": " { get; }"
+      }
+    },
+    {
+      "name": {
+        "id": "name",
+        "value": "Shape"
+      },
+      "type": {
+        "id": "type",
+        "value": "PlaceholderShape"
+      },
+      "declaration-suffix": {
+        "id": "declaration-suffix",
+        "value": " { get; }"
+      }
+    }
+  ]
+}

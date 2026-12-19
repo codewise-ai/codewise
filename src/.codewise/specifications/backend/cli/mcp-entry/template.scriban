@@ -1,0 +1,11 @@
+namespace {{ moduleName | string.capitalize }};
+
+internal static class {{ componentName }}
+{
+    public static Task<int> RunAsync(string[] args)
+    {
+        ArgumentNullException.ThrowIfNull(args);
+        // Parse the command and delegate to the corresponding service.
+        return Task.FromResult(0);
+    }
+}

@@ -1,0 +1,3 @@
+export function {{ componentName }}() {
+  return <main><h1>Architecture</h1><p>Render the architecture data for this view.</p></main>;
+}

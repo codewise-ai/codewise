@@ -1,0 +1,13 @@
+{
+  "id": "construction",
+  "value": {
+    "parameters": {
+      "id": "parameters",
+      "value": "string id, string name, LayerKind kind = LayerKind.Regular"
+    },
+    "base-arguments": {
+      "id": "base-arguments",
+      "value": "id, name"
+    }
+  }
+}

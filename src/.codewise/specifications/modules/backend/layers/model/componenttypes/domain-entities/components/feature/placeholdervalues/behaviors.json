@@ -1,0 +1,59 @@
+{
+  "id": "behaviors",
+  "value": [
+    {
+      "kind": {
+        "id": "kind",
+        "value": "operation"
+      },
+      "name": {
+        "id": "name",
+        "value": "Update"
+      },
+      "description": {
+        "id": "description",
+        "value": ""
+      },
+      "text": {
+        "id": "text",
+        "value": "    internal void Update(string name, IReadOnlyList<CapabilityReference> capabilities)\n    {\n        Rename(name);\n        ReplaceCapabilities(capabilities);\n    }\n\n"
+      }
+    },
+    {
+      "kind": {
+        "id": "kind",
+        "value": "operation"
+      },
+      "name": {
+        "id": "name",
+        "value": "ReplaceCapabilities"
+      },
+      "description": {
+        "id": "description",
+        "value": ""
+      },
+      "text": {
+        "id": "text",
+        "value": "    internal void ReplaceCapabilities(IReadOnlyList<CapabilityReference>? capabilities)\n    {\n        _capabilities.Clear();\n        if (capabilities is not null)\n        {\n            _capabilities.AddRange(capabilities.Distinct());\n        }\n    }\n\n"
+      }
+    },
+    {
+      "kind": {
+        "id": "kind",
+        "value": "rule"
+      },
+      "name": {
+        "id": "name",
+        "value": "Validate"
+      },
+      "description": {
+        "id": "description",
+        "value": ""
+      },
+      "text": {
+        "id": "text",
+        "value": "    internal void Validate(Func<CapabilityReference, Capability?> resolve)\n    {\n        foreach (var reference in _capabilities)\n        {\n            if (resolve(reference) is null)\n            {\n                throw new KeyNotFoundException($\"Capability '{reference}' was not found.\");\n            }\n        }\n    }\n"
+      }
+    }
+  ]
+}

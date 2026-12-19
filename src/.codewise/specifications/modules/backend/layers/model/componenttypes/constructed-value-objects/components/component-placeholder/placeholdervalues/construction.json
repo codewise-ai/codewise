@@ -1,0 +1,21 @@
+{
+  "id": "construction",
+  "value": {
+    "prefix": {
+      "id": "prefix",
+      "value": "\r\n    "
+    },
+    "access": {
+      "id": "access",
+      "value": "public"
+    },
+    "parameters": {
+      "id": "parameters",
+      "value": "string Id, string Name, PlaceholderShape Shape"
+    },
+    "body": {
+      "id": "body",
+      "value": "\n    {\n        this.Id = IdentifierSegment.Create(Id, nameof(Id)).Value;\n        ArgumentException.ThrowIfNullOrWhiteSpace(Name);\n        this.Name = Name;\n        this.Shape = Shape;\n    }"
+    }
+  }
+}

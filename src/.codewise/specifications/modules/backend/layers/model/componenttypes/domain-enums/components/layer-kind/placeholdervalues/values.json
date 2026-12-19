@@ -1,0 +1,59 @@
+{
+  "id": "values",
+  "value": [
+    {
+      "name": {
+        "id": "name",
+        "value": "Regular"
+      },
+      "const": {
+        "id": "const",
+        "value": "RegularValue"
+      },
+      "wire": {
+        "id": "wire",
+        "value": "regular"
+      },
+      "display": {
+        "id": "display",
+        "value": "Regular"
+      }
+    },
+    {
+      "name": {
+        "id": "name",
+        "value": "Bottom"
+      },
+      "const": {
+        "id": "const",
+        "value": "BottomValue"
+      },
+      "wire": {
+        "id": "wire",
+        "value": "bottom"
+      },
+      "display": {
+        "id": "display",
+        "value": "Bottom"
+      }
+    },
+    {
+      "name": {
+        "id": "name",
+        "value": "Top"
+      },
+      "const": {
+        "id": "const",
+        "value": "TopValue"
+      },
+      "wire": {
+        "id": "wire",
+        "value": "top"
+      },
+      "display": {
+        "id": "display",
+        "value": "Top"
+      }
+    }
+  ]
+}

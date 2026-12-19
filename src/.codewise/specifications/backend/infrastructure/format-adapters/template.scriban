@@ -1,0 +1,13 @@
+namespace Codewise.Infrastructure.Formats;
+
+{{ if placeholders["summary"] != "" }}/// <summary>{{ placeholders["summary"] }}</summary>
+{{ end }}public sealed class {{ cw.pascal_case componentId }}
+{
+    public const string FormatName = "{{ placeholders["format"] }}";
+
+{{ for operation in placeholders["operations"] }}    /// <summary>{{ operation.description }}</summary>
+    public {{ operation.result }} {{ operation.name }}({{ operation.input }})
+    {
+{{ operation.text }}
+    }
+{{ end }}}

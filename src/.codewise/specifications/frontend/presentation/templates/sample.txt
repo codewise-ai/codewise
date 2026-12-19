@@ -1,0 +1,64 @@
+/**
+ * SAMPLE — component type: presentation/templates (Templates)
+ * Target path: Codewise.Ui/src/{{ boundaryId }}/presentation/components/templates/{{ componentId }}.tsx
+ *
+ * A template is controlled and pure: every value and callback comes from props.
+ * Handle loading, errors and the empty state in this order. No store and no HTTP.
+ */
+import type { ApplicationError } from "@/shared/common/model/types/error";
+import {
+  EmptyState,
+  ErrorAlert,
+  LoadingPanel,
+  PageHeader,
+} from "@/shared/presentation/components/ui";
+import type { MyThingDto } from "../../../application/model/dtos/my-thing";
+
+export interface MyThingTemplateProps {
+  items: MyThingDto[];
+  loading: boolean;
+  errors: ApplicationError[] | null;
+  onRetry: () => void;
+}
+
+export function MyThingTemplate({
+  items,
+  loading,
+  errors,
+  onRetry,
+}: MyThingTemplateProps) {
+  return (
+    <div className="space-y-4">
+      <PageHeader
+        title="My things"
+        description="One short sentence about this page."
+        breadcrumbs={<span>My things</span>}
+      />
+
+      {errors ? (
+        <ErrorAlert
+          errors={errors}
+          title="Could not load my things"
+          onRetry={onRetry}
+        />
+      ) : null}
+      {loading ? <LoadingPanel label="Loading my things" /> : null}
+      {!loading && items.length === 0 ? (
+        <EmptyState
+          title="No items"
+          description="Create the first item to continue."
+        />
+      ) : null}
+
+      {items.length > 0 ? (
+        <ul className="space-y-1">
+          {items.map((item) => (
+            <li key={item.id} className="rounded-lg bg-soft px-2.5 py-2">
+              {item.name}
+            </li>
+          ))}
+        </ul>
+      ) : null}
+    </div>
+  );
+}

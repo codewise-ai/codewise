@@ -1,0 +1,131 @@
+{
+  "id": "behaviors",
+  "value": [
+    {
+      "kind": {
+        "id": "kind",
+        "value": "query"
+      },
+      "name": {
+        "id": "name",
+        "value": "FindComponentType"
+      },
+      "description": {
+        "id": "description",
+        "value": ""
+      },
+      "text": {
+        "id": "text",
+        "value": "    public ComponentType FindComponentType(string componentTypeId) =>\n        _componentTypes.SingleOrDefault(item => item.Id == componentTypeId)\n        ?? throw new KeyNotFoundException(\n            $\"Component type in layer '{Id}' '{componentTypeId}' was not found.\");\n\n"
+      }
+    },
+    {
+      "kind": {
+        "id": "kind",
+        "value": "rule"
+      },
+      "name": {
+        "id": "name",
+        "value": "EnsureComponentTypeIdAvailable"
+      },
+      "description": {
+        "id": "description",
+        "value": ""
+      },
+      "text": {
+        "id": "text",
+        "value": "    internal void EnsureComponentTypeIdAvailable(string componentTypeId)\n    {\n        if (_componentTypes.Any(item => item.Id == componentTypeId))\n        {\n            throw new InvalidOperationException(\n                $\"Component type '{componentTypeId}' already exists in layer '{Id}'.\");\n        }\n    }\n\n"
+      }
+    },
+    {
+      "kind": {
+        "id": "kind",
+        "value": "operation"
+      },
+      "name": {
+        "id": "name",
+        "value": "Update"
+      },
+      "description": {
+        "id": "description",
+        "value": ""
+      },
+      "text": {
+        "id": "text",
+        "value": "    internal void Update(string name, LayerKind kind, IReadOnlyList<string> dependencies)\n    {\n        Rename(name);\n        Kind = kind;\n        _dependencies.Clear();\n        _dependencies.AddRange(dependencies);\n    }\n\n"
+      }
+    },
+    {
+      "kind": {
+        "id": "kind",
+        "value": "operation"
+      },
+      "name": {
+        "id": "name",
+        "value": "AddDependency"
+      },
+      "description": {
+        "id": "description",
+        "value": ""
+      },
+      "text": {
+        "id": "text",
+        "value": "    internal void AddDependency(string dependency) => _dependencies.Add(dependency);\n\n"
+      }
+    },
+    {
+      "kind": {
+        "id": "kind",
+        "value": "operation"
+      },
+      "name": {
+        "id": "name",
+        "value": "RemoveDependency"
+      },
+      "description": {
+        "id": "description",
+        "value": ""
+      },
+      "text": {
+        "id": "text",
+        "value": "    internal void RemoveDependency(string dependency) =>\n        _dependencies.RemoveAll(item => item == dependency);\n\n"
+      }
+    },
+    {
+      "kind": {
+        "id": "kind",
+        "value": "operation"
+      },
+      "name": {
+        "id": "name",
+        "value": "AddComponentType"
+      },
+      "description": {
+        "id": "description",
+        "value": ""
+      },
+      "text": {
+        "id": "text",
+        "value": "    internal void AddComponentType(ComponentType componentType)\n    {\n        EnsureComponentTypeIdAvailable(componentType.Id);\n        _componentTypes.Add(componentType);\n    }\n\n"
+      }
+    },
+    {
+      "kind": {
+        "id": "kind",
+        "value": "rule"
+      },
+      "name": {
+        "id": "name",
+        "value": "Validate"
+      },
+      "description": {
+        "id": "description",
+        "value": ""
+      },
+      "text": {
+        "id": "text",
+        "value": "    internal void Validate(string moduleId)\n    {\n        if (_componentTypes.Select(type => type.Id).Distinct(StringComparer.Ordinal).Count()\n            != _componentTypes.Count)\n        {\n            throw new InvalidOperationException($\"Component type ids are not unique in layer '{Id}'.\");\n        }\n\n        foreach (var componentType in _componentTypes)\n        {\n            componentType.Validate(moduleId);\n        }\n    }\n"
+      }
+    }
+  ]
+}
