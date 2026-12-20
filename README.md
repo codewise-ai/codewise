@@ -354,7 +354,8 @@ codewise update
 curl -fsSL https://github.com/codewise-ai/codewise/releases/latest/download/install.sh | sh
 ```
 
-`codewise --version` prints the stamped version. `codewise update` follows the installed
+`codewise --version` prints the concise SemVer version (`0.1.0-alpha.3`); add `--full`
+to include the commit build metadata (`0.1.0-alpha.3+<sha>`). `codewise update` follows the installed
 channel (`stable`, `beta`, or `alpha`), or accepts `--channel` and `--version`. Releases are
 versioned with SemVer and published from branches/tags (`main` → alpha, `release/**` → beta,
 `v*` tag → stable). See [`docs/installation.md`](docs/installation.md) and

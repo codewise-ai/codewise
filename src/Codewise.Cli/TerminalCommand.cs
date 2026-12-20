@@ -20,7 +20,9 @@ public static class TerminalCommand
 
         if (command is "--version" or "-v" or "version")
         {
-            Console.WriteLine($"{VersionInfo.ProductName} {VersionInfo.Current}");
+            var full = args.Skip(1).Any(argument =>
+                string.Equals(argument, "--full", StringComparison.OrdinalIgnoreCase));
+            Console.WriteLine($"{VersionInfo.ProductName} {VersionInfo.Format(full)}");
             return;
         }
 
@@ -88,5 +90,5 @@ public static class TerminalCommand
         exception is IOException or UnauthorizedAccessException or InvalidOperationException or ArgumentException;
 
     private static void PrintUsage() =>
-        Console.WriteLine("Usage: codewise [--version | init [source-directory] | run [source-directory] | mcp [source-directory] | verify [source-directory] | update [--check] [--channel stable|beta|alpha] [--version <semver>]]");
+        Console.WriteLine("Usage: codewise [--version [--full] | init [source-directory] | run [source-directory] | mcp [source-directory] | verify [source-directory] | update [--check] [--channel stable|beta|alpha] [--version <semver>]]");
 }

@@ -11,6 +11,11 @@ public static class VersionInfo
 
     public static SemanticVersion CurrentVersion { get; } = SemanticVersion.ParseFromInformational(Current);
 
+    /// <summary>The concise SemVer version without build metadata (commit hash).</summary>
+    public static string Short => CurrentVersion.ToString();
+
+    public static string Format(bool full) => full ? Current : Short;
+
     private static string Resolve()
     {
         var assembly = typeof(VersionInfo).Assembly;

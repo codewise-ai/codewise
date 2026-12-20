@@ -2,7 +2,8 @@
 
 Codewise uses SemVer 2.0 versions, three release channels, and branch-driven publication.
 The version in `Directory.Build.props` (`VersionPrefix`) is the base version for the next
-release; `dotnet build` and `codewise --version` report the version stamped at build time.
+release; `dotnet build` and `codewise --version` report the version stamped at build time
+(`--version --full` also prints the commit build metadata).
 
 ## Version policy
 

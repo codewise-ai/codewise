@@ -45,6 +45,15 @@ public sealed class VersioningAndUpdateTests
     }
 
     [TestMethod]
+    public void VersionInfo_ShortFormatDropsBuildMetadata()
+    {
+        Assert.IsFalse(VersionInfo.Short.Contains('+'));
+        Assert.AreEqual(VersionInfo.CurrentVersion.ToString(), VersionInfo.Short);
+        Assert.AreEqual(VersionInfo.Short, VersionInfo.Format(false));
+        Assert.AreEqual(VersionInfo.Current, VersionInfo.Format(true));
+    }
+
+    [TestMethod]
     public void SemanticVersion_RejectsMalformedVersions()
     {
         Assert.IsFalse(SemanticVersion.TryParse("1.2", out _));
