@@ -432,6 +432,7 @@ export class InMemoryArchitectureDesignApis implements ArchitectureDesignApis {
       id: input.moduleId,
       name: input.name,
       key: `fixture/module/${input.moduleId}`,
+      rootPath: input.rootPath?.trim() || ".",
       boundaries: [
         {
           id: "shared",
@@ -450,7 +451,11 @@ export class InMemoryArchitectureDesignApis implements ArchitectureDesignApis {
       capabilityTypes: [],
     });
 
-    return { moduleId: input.moduleId, name: input.name };
+    return {
+      moduleId: input.moduleId,
+      name: input.name,
+      rootPath: input.rootPath?.trim() || ".",
+    };
   }
 
   async createCapabilityType(

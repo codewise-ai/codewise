@@ -31,8 +31,8 @@ public sealed class ApplyTools
         + "the document and preview the planned actions without writing.")]
     public static ApplyResult ApplySystemDesign(
         [Description(
-            "The system-design document. boundaries, modules, components and capabilities are optional lists that are "
-            + "upserted by id in dependency order.")]
+            "The system-design document. boundaries, modules (each with optional rootPath, default \".\"), "
+            + "components and capabilities are optional lists that are upserted by id in dependency order.")]
         ApplySystemDesignRequest request,
         ApplySystemDesignService service) =>
         service.Execute(request);

@@ -75,7 +75,8 @@ internal static class ArchitectureReadModelMapper
                 return existing;
             }
 
-            var dto = new ArchitectureModule(key, module.Id, module.Name, module.ArchitectureId);
+            var dto = new ArchitectureModule(
+                key, module.Id, module.Name, module.ArchitectureId, module.RootPath.Value);
             _modules.Add(key, dto);
             dto.Boundaries = module.BoundaryBindings
                 .Select(binding => MapBoundaryBinding(module, binding)).ToArray();

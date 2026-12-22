@@ -14,7 +14,7 @@ public static class FilePathTemplateGlob
 {
     private static readonly Regex Placeholder = new(@"\{\{[^}]*\}\}", RegexOptions.Compiled);
 
-    public static string? ToGlob(string? filePathTemplate)
+    public static string? ToGlob(string? filePathTemplate, string? moduleRootPath = null)
     {
         if (string.IsNullOrWhiteSpace(filePathTemplate))
         {
@@ -33,6 +33,13 @@ public static class FilePathTemplateGlob
             return null;
         }
 
-        return Placeholder.Replace(normalized, "*");
+        var templateGlob = Placeholder.Replace(normalized, "*");
+        var root = ModuleRootPath.Create(moduleRootPath);
+        if (root.IsWorkspaceRoot)
+        {
+            return templateGlob;
+        }
+
+        return $"{root.Value}/{templateGlob}";
     }
 }

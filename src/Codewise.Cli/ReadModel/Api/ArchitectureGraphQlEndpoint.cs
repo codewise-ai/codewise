@@ -11,7 +11,7 @@ public static class ArchitectureGraphQlEndpoint
     private const string ArchitectureQuery = """
         {
           modules {
-            id name key architectureId
+            id name key architectureId rootPath
             boundaries { id name key targetBoundaryId target { id name } }
             layers {
               id name key kind dependencies { id name kind }

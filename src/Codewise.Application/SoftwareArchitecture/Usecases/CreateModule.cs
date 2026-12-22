@@ -1,8 +1,16 @@
 namespace Codewise.Application.SoftwareArchitecture.Usecases;
 
-public sealed record CreateModuleRequest(string ModuleId, string Name, string? ArchitectureId = null);
+public sealed record CreateModuleRequest(
+    string ModuleId,
+    string Name,
+    string? ArchitectureId = null,
+    string? RootPath = null);
 
-public sealed record ModuleCreationResult(string ModuleId, string Name, string ArchitectureId);
+public sealed record ModuleCreationResult(
+    string ModuleId,
+    string Name,
+    string ArchitectureId,
+    string RootPath);
 
 /// <summary>
 /// Creates a module with its basic identity and the architecture it is built on. When no
@@ -30,13 +38,18 @@ public sealed class CreateModule(IModuleRepository modules, IArchitectureReposit
             ? architectures!.LoadArchitecture(architectureId)
             : new Architecture(architectureId, architectureId == request.ModuleId ? request.Name : architectureId);
 
-        var module = new Module(request.ModuleId, request.Name, architecture);
+        var module = new Module(
+            request.ModuleId,
+            request.Name,
+            architecture,
+            ModuleRootPath.Create(request.RootPath));
         if (!architectureExists)
         {
             architectures?.Save(architecture);
         }
 
         modules.SaveAll([.. existing, module]);
-        return new ModuleCreationResult(module.Id, module.Name, module.ArchitectureId);
+        return new ModuleCreationResult(
+            module.Id, module.Name, module.ArchitectureId, module.RootPath.Value);
     }
 }

@@ -29,7 +29,12 @@ export function CreateModuleDialog({
   const form = useForm<CreateModuleRequest>({
     resolver: zodResolver(CreateModuleSchema),
     mode: "onChange",
-    defaultValues: { moduleId: "", name: "", architectureId: "" },
+    defaultValues: {
+      moduleId: "",
+      name: "",
+      architectureId: "",
+      rootPath: ".",
+    },
   });
 
   return (
@@ -91,6 +96,28 @@ export function CreateModuleDialog({
         <p className="mt-1 text-[9px] text-dim">
           Reuse an existing architecture, or leave empty to create a private one.
         </p>
+
+        <label
+          htmlFor="create-module-root"
+          className="mt-3 block text-[8.5px] font-semibold tracking-[0.6px] text-dim uppercase"
+        >
+          Root path
+        </label>
+        <input
+          id="create-module-root"
+          type="text"
+          {...form.register("rootPath")}
+          placeholder="."
+          className="mt-1 h-8 w-full rounded-lg border border-line bg-panel-2 px-2.5 font-mono text-[11px] text-ink focus:border-brand/60 focus:outline-none"
+        />
+        <p className="mt-1 text-[9px] text-dim">
+          Workspace-relative folder this module&apos;s architecture paths start at; &quot;.&quot; is the workspace root.
+        </p>
+        {form.formState.errors.rootPath ? (
+          <p className="mt-1 text-[9.5px] text-danger">
+            {form.formState.errors.rootPath.message}
+          </p>
+        ) : null}
 
         {form.formState.errors.name ? (
           <p className="mt-1 text-[9.5px] text-danger">

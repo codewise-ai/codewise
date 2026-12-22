@@ -123,6 +123,7 @@ export const architectureDesignFixture: ArchitectureModelDto = {
       id: "backend",
       name: "Backend",
       key: "fixture/module/backend",
+      rootPath: ".",
       boundaries: [
         binding("application"),
         binding("domain"),
@@ -181,6 +182,7 @@ export const architectureDesignFixture: ArchitectureModelDto = {
       id: "frontend",
       name: "Frontend",
       key: "fixture/module/frontend",
+      rootPath: ".",
       boundaries: [binding("internal")],
       layers: [
         layer("presentation", "Presentation", "regular", [], [

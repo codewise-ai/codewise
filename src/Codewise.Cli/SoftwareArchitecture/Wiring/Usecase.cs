@@ -17,6 +17,7 @@ internal static class ArchitectureDesignUsecases
         services.AddSingleton<DeleteCapabilitySlot>();
 
         services.AddSingleton<CreateModule>();
+        services.AddSingleton<UpdateModuleRoot>();
         services.AddSingleton<CreateArchitecture>();
         services.AddSingleton<UpdateArchitecture>();
         services.AddSingleton<DeleteLayer>();

@@ -17,8 +17,12 @@ component/capability types.
 
 ### Modules and boundary bindings
 
-- A **Module** has `id`, `name`, and references an `architectureId`. Its layers, component
-  types, and capability types come from that architecture.
+- A **Module** has `id`, `name`, `rootPath` (default `"."`, the workspace root), and
+  references an `architectureId`. Its layers, component types, and capability types come from
+  that architecture. `rootPath` is the workspace-relative folder the module's architecture
+  paths start at; component path templates are rendered relative to it, while registered
+  `sourcePath`s stay workspace-relative. Changing `rootPath` is rejected while the module has
+  components.
 - Each module has module-local **boundary bindings** with `id`, `name`, and `targetBoundaryId`
   (a workspace boundary). Every module implicitly binds `shared` and `composition`.
 - Components reference the module-local binding id. Workspace boundaries must be bound into
@@ -36,8 +40,8 @@ component/capability types.
 A **Component** is one concrete instance of a component type in a module:
 
 - `id` (kebab-case, unique within the module), `name`;
-- one `sourcePath` — project-relative path to a **source file that already exists** and whose
-  path matches the component type's effective path template;
+- one `sourcePath` - workspace-relative path to a **source file that already exists** and whose
+  path matches the module root joined with the component type's effective path template;
 - one boundary binding (`boundaryBindingId` for `write_component`);
 - a value for every effective placeholder, as canonical YAML matching the declared shape.
 
@@ -64,7 +68,7 @@ belongs to exactly one component.
    `requiresTemplate` is true), write the file with your own tools, then register it.
 3. **Apply the system design.** Call `apply_system_design` first with `dryRun: true`:
    - `boundaries`: `{ id, name, parentBoundaryId?, dependencies? }`;
-   - `modules`: `{ id, name, architectureId?, boundaries?: [{ id, name, targetBoundaryId }] }`;
+   - `modules`: `{ id, name, architectureId?, rootPath?, boundaries?: [{ id, name, targetBoundaryId }] }`;
    - `components`: `{ moduleId, layerId, componentTypeId, componentId, name, boundaryId,
      sourcePath, placeholderValues? }`;
    - `capabilities`: `{ moduleId, capabilityTypeId, capabilityId, name, components:

@@ -76,6 +76,16 @@ export const CreateModuleSchema = z.object({
     .trim()
     .min(1, "The module needs a name.")
     .max(120, "Keep the name under 120 characters."),
+  rootPath: z
+    .string()
+    .trim()
+    .max(260, "Keep the module root under 260 characters.")
+    .refine((value): boolean => {
+      const normalized = value.replace(/\\/g, "/");
+      return !normalized.startsWith("/")
+        && !/^[A-Za-z]:/.test(normalized)
+        && !normalized.split("/").includes("..");
+    }, "Root path must stay inside the workspace."),
 });
 export type CreateModuleRequest = z.infer<typeof CreateModuleSchema>;
 

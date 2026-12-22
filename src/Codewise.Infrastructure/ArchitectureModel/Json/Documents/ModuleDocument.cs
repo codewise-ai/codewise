@@ -12,6 +12,7 @@ public sealed class ModuleDocument
     public string Id { get; init; } = string.Empty;
     public string Name { get; init; } = string.Empty;
     public string? ArchitectureId { get; init; }
+    public string? RootPath { get; init; }
 
     public List<BoundaryBindingDocument> Boundaries { get; init; } = [];
     public List<ModuleComponentDocument> Components { get; init; } = [];
@@ -64,7 +65,7 @@ public sealed class ModuleDocument
     public Module ToDomain(Architecture architecture)
     {
         ArgumentNullException.ThrowIfNull(architecture);
-        var module = new Module(Id, Name, architecture);
+        var module = new Module(Id, Name, architecture, ModuleRootPath.Create(RootPath));
         foreach (var binding in Boundaries)
         {
             module.RestoreBoundaryBinding(binding.Id, binding.Name, binding.TargetBoundaryId);
@@ -92,6 +93,7 @@ public sealed class ModuleDocument
             Id = module.Id,
             Name = module.Name,
             ArchitectureId = module.ArchitectureId,
+            RootPath = module.RootPath.Value,
             Boundaries = module.BoundaryBindings
                 .Select(binding => new BoundaryBindingDocument
                 {

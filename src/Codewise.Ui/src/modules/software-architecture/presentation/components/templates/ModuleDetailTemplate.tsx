@@ -114,7 +114,7 @@ export function ModuleDetailTemplate({
     <div className="space-y-4">
       <PageHeader
         title={module.name}
-        description={`${stats.layers} layers · ${stats.boundaries} boundaries · ${stats.componentTypes} component types · ${stats.capabilityTypes} capability types`}
+        description={`root ${module.rootPath} · ${stats.layers} layers · ${stats.boundaries} boundaries · ${stats.componentTypes} component types · ${stats.capabilityTypes} capability types`}
         breadcrumbs={
           <>
             <Link to={ROUTES.OVERVIEW} className="hover:text-ink">

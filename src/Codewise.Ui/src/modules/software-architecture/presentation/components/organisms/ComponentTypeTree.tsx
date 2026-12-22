@@ -133,7 +133,7 @@ function FileRow({
       <button
         type="button"
         onClick={() => context.onCopy(node.path)}
-        title="Copy workspace-relative path"
+        title="Copy module-relative path"
         aria-label={`Copy path ${node.path}`}
         className={cn(
           "relative grid size-[22px] place-items-center rounded-md text-dim opacity-0 transition group-hover:opacity-100 hover:bg-soft-2 hover:text-ink focus-visible:opacity-100",
@@ -241,7 +241,7 @@ export interface ComponentTypeTreeProps {
 
 /**
  * The architecture page's component type tree: every component type placed at its
- * workspace-relative path template. Non-standard boundaries stay `{boundary}` paths;
+ * module-relative path template. Non-standard boundaries stay `{boundary}` paths;
  * literal `shared` and composition (`wiring`) folders keep their real addresses. Each
  * type chip opens that component type's page.
  */
@@ -345,7 +345,7 @@ export function ComponentTypeTree({
         <div className="flex flex-wrap items-center justify-end gap-2">
           <span className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-line bg-canvas/60 px-2 py-1.5 font-mono text-[9.5px] text-muted">
             <Folder aria-hidden="true" className="size-3 shrink-0 text-amber" />
-            workspace root <code className="font-mono text-[9.5px] text-brand">./</code>
+            module root <code className="font-mono text-[9.5px] text-brand">./</code>
           </span>
           <Button
             size="sm"
@@ -361,14 +361,14 @@ export function ComponentTypeTree({
 
       <div className="border-b border-line-2 px-4 py-2.5 text-[10.5px] leading-[1.7] text-muted">
         <p className="max-w-[820px]">
-          Every component type placed at its address relative to the workspace root.
+          Every component type placed at its address relative to the module root.
           Non-standard boundaries stay as{" "}
           <code className={TOKEN_CLASS.boundary}>{"{boundary}"}</code>. Paths whose
           template names a standard boundary —{" "}
-          <code className={STANDARD_TOKEN_CLASS}>shared</code> or{" "}
-          <code className={STANDARD_TOKEN_CLASS}>composition</code> — keep their real
-          workspace path and get a standard-boundary badge. Each file carries its layer
-          label; module and capability labels are omitted.
+          <code className={STANDARD_TOKEN_CLASS}>{"shared"}</code> or{" "}
+          <code className={STANDARD_TOKEN_CLASS}>{"composition"}</code> keep their real
+          module-relative path and get a standard-boundary badge. Each file carries its
+          layer label; module and capability labels are omitted.
         </p>
       </div>
 
@@ -441,7 +441,7 @@ export function ComponentTypeTree({
       <div className="max-h-[clamp(300px,56vh,560px)] overflow-auto overscroll-contain bg-canvas/25 px-3 py-2.5">
         <div className="mb-1.5 flex flex-wrap items-center gap-2 rounded-[7px] border border-line-2 bg-panel/80 px-2.5 py-[7px]">
           <Folder aria-hidden="true" className="size-3.5 shrink-0 text-brand" />
-          <span className="text-[10.5px] font-semibold text-ink">workspace root</span>
+          <span className="text-[10.5px] font-semibold text-ink">module root</span>
           <code className="rounded-[5px] border border-brand/25 bg-brand-soft px-1.5 py-px font-mono text-[9.5px] text-brand">
             ./
           </code>

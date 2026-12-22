@@ -94,10 +94,12 @@ public sealed class DomainComponentTemplateRenderer(
             return TemplateRenderResult.Invalid(["The rendered source path must be a non-empty relative path."]);
         }
 
+        var moduleRelativePath = renderedPath.Content.Replace('\\', '/');
+        var effectivePath = module.RootPath.Combine(moduleRelativePath);
         string canonicalRelativePath;
         try
         {
-            canonicalRelativePath = projectFiles.GetCanonicalRelativePath(renderedPath.Content);
+            canonicalRelativePath = projectFiles.GetCanonicalRelativePath(effectivePath);
         }
         catch (ArgumentException exception)
         {
@@ -111,7 +113,14 @@ public sealed class DomainComponentTemplateRenderer(
         {
             return TemplateRenderResult.Invalid([$"The rendered source path is invalid: {exception.Message}"]);
         }
-        if (!allowExistingFile && projectFiles.Exists(renderedPath.Content))
+
+        if (!IsInsideModuleRoot(canonicalRelativePath, module, projectFiles.PathComparisonIsCaseSensitive))
+        {
+            return TemplateRenderResult.Invalid(
+                [$"The rendered source path escapes the module root '{module.RootPath}'."]);
+        }
+
+        if (!allowExistingFile && projectFiles.Exists(canonicalRelativePath))
         {
             return TemplateRenderResult.Invalid(
                 [$"The proposed source path already exists: {canonicalRelativePath}"]);
@@ -158,8 +167,26 @@ public sealed class DomainComponentTemplateRenderer(
             ["componentTypeName"] = componentType.Name,
             ["boundaryId"] = boundary?.Id ?? string.Empty,
             ["boundaryName"] = boundary?.Name ?? string.Empty,
+            ["moduleRoot"] = module.RootPath.Value,
             ["placeholders"] = ToScriptObject(placeholderValues)
         };
+
+    /// <summary>
+    /// A module root is a placement boundary: a component path template cannot climb out of it
+    /// with <c>..</c> path segments or resolve elsewhere inside the workspace.
+    /// </summary>
+    private static bool IsInsideModuleRoot(string canonicalPath, Module module, bool caseSensitive)
+    {
+        if (module.RootPath.IsWorkspaceRoot)
+        {
+            return true;
+        }
+
+        var comparison = caseSensitive ? StringComparison.Ordinal : StringComparison.OrdinalIgnoreCase;
+        var normalizedPath = canonicalPath.Replace('\\', '/');
+        return string.Equals(normalizedPath, module.RootPath.Value, comparison)
+            || normalizedPath.StartsWith(module.RootPath.Value + "/", comparison);
+    }
 
     private static ScriptObject ToScriptObject(IReadOnlyDictionary<string, object?> values)
     {

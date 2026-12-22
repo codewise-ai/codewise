@@ -8,8 +8,14 @@ namespace Codewise.Model.ArchitectureModel;
 /// that live in it and the capabilities it exposes, and it points at exactly one standalone
 /// <see cref="Architecture"/> for its structure. The structure is never copied into the
 /// module; the members below that reach layers or component types are delegations.
+/// <see cref="RootPath"/> places the module's architecture paths inside the workspace;
+/// everything under that root remains the architecture's own layout.
 /// </summary>
-public sealed class Module(string id, string name, Architecture architecture) : DomainEntity(id, name)
+public sealed class Module(
+    string id,
+    string name,
+    Architecture architecture,
+    ModuleRootPath? rootPath = null) : DomainEntity(id, name)
 {
     private readonly Architecture _architecture = architecture
         ?? throw new ArgumentNullException(nameof(architecture));
@@ -29,6 +35,30 @@ public sealed class Module(string id, string name, Architecture architecture) : 
     }
 
     public string ArchitectureId => _architecture.Id;
+
+    /// <summary>The workspace-relative folder this module's architecture paths start at.</summary>
+    public ModuleRootPath RootPath { get; private set; } = rootPath ?? ModuleRootPath.Default;
+
+    /// <summary>
+    /// Changes the module root. Existing component source paths are recorded relative to the
+    /// workspace, so a module with components must be emptied before its root moves.
+    /// </summary>
+    public void SetRootPath(string? rootPath)
+    {
+        var next = ModuleRootPath.Create(rootPath);
+        if (next == RootPath)
+        {
+            return;
+        }
+
+        if (Components.Count > 0)
+        {
+            throw new InvalidOperationException(
+                $"Module '{Id}' still has components; its root path cannot be changed.");
+        }
+
+        RootPath = next;
+    }
 
     /// <summary>The standalone architecture this module is built on.</summary>
     public Architecture Architecture => _architecture;

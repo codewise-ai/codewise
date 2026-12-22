@@ -113,7 +113,8 @@ public sealed class ApplySystemDesignService(
             {
                 Step($"modules[{node.Id}]", () => WhenApplying(
                     request.DryRun,
-                    () => createModule.Execute(new(node.Id, node.Name, node.ArchitectureId))));
+                    () => createModule.Execute(new(
+                        node.Id, node.Name, node.ArchitectureId, node.RootPath))));
                 actions.Add(new("Module", node.Id, "created"));
                 ApplyBindings(node, request.DryRun, actions);
                 continue;
@@ -128,7 +129,23 @@ public sealed class ApplySystemDesignService(
                         $"Module '{node.Id}' already uses architecture '{current.ArchitectureId}'."));
             }
 
-            actions.Add(new("Module", node.Id, "existing"));
+            var rootChanged = node.RootPath is not null
+                && ModuleRootPath.Create(node.RootPath) != current.RootPath;
+            if (rootChanged)
+            {
+                Step($"modules[{node.Id}].rootPath", () => WhenApplying(request.DryRun, () =>
+                {
+                    var module = modules.LoadModule(node.Id);
+                    module.SetRootPath(node.RootPath);
+                    modules.Save(module);
+                }));
+                actions.Add(new("Module", node.Id, "updated"));
+            }
+            else
+            {
+                actions.Add(new("Module", node.Id, "existing"));
+            }
+
             ApplyBindings(node, request.DryRun, actions);
         }
     }
@@ -250,6 +267,31 @@ public sealed class ApplySystemDesignService(
         EnsureUnique(moduleNodes.Select(item => item.Id), "modules");
         foreach (var module in moduleNodes)
         {
+            if (module.RootPath is not null)
+            {
+                ModuleRootPath parsedRoot;
+                try
+                {
+                    parsedRoot = ModuleRootPath.Create(module.RootPath);
+                }
+                catch (ArgumentException exception)
+                {
+                    throw new ArgumentException(
+                        exception.Message,
+                        $"modules[{module.Id}].rootPath");
+                }
+
+                var currentModule = FindModule(module.Id);
+                if (currentModule is not null
+                    && parsedRoot != currentModule.RootPath
+                    && currentModule.Components.Count > 0)
+                {
+                    throw new ArgumentException(
+                        $"Module '{module.Id}' still has components; its root path cannot be changed.",
+                        $"modules[{module.Id}].rootPath");
+                }
+            }
+
             var bindings = module.Boundaries ?? [];
             EnsureUnique(bindings.Select(item => item.Id), $"modules[{module.Id}].boundaries");
             EnsureUnique(

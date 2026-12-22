@@ -16,6 +16,7 @@ export function architectureAsModule(
     name: architecture.name,
     key: architecture.key ?? null,
     architectureId: architecture.id,
+    rootPath: ".",
     boundaries: [],
     layers: architecture.layers,
     capabilityTypes: [],

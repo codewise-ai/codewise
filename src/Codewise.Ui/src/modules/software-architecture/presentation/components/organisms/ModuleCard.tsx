@@ -23,7 +23,7 @@ export function ModuleCard({ module }: { module: ModuleDto }) {
         <div className="min-w-0">
           <h3 className="truncate text-[13px] font-semibold">{module.name}</h3>
           <p className="mt-0.5 font-mono text-[9px] text-dim">
-            {stats.layers} layers · {stats.boundaries} boundaries ·{" "}
+            root {module.rootPath} · {stats.layers} layers · {stats.boundaries} boundaries ·{" "}
             {stats.capabilityTypes} capability types
           </p>
         </div>

@@ -65,7 +65,8 @@ public sealed record ApplyModule(
     string Id,
     string Name,
     string? ArchitectureId = null,
-    IReadOnlyList<ApplyBoundaryBinding>? Boundaries = null);
+    IReadOnlyList<ApplyBoundaryBinding>? Boundaries = null,
+    string? RootPath = null);
 
 public sealed record ApplyBoundaryBinding(
     string Id,

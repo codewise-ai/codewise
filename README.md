@@ -307,11 +307,13 @@ default file so it can be reviewed and edited.
 Coverage is derived as:
 
 ```text
-expected = files matched by component-type filePathTemplate globs − ignore rules
+expected = files matched by module-root-prefixed component-type filePathTemplate globs − ignore rules
 ```
 
 A `filePathTemplate` placeholder such as `{{ componentId }}` becomes a
-single-segment wildcard, so `src/{{ componentId }}.cs` expects `src/*.cs`. Each
+single-segment wildcard, so `src/{{ componentId }}.cs` expects `src/*.cs`. A module's
+`rootPath` (workspace root by default) prefixes every expected glob; a component's rendered
+source path must stay inside its module root. Each
 expected file is reported with one of these statuses:
 
 - `controlled` — a component registers the file and its stored SHA-256 matches.
@@ -389,8 +391,11 @@ The HTTP API includes:
 
 - `GET /api/workspace` — workspace and MCP endpoint details.
 - `GET /api/architecture` - read-only GraphQL architecture projection.
-- `POST /api/modules` - create a module with its id and name; layers,
-  component types, capability types and components are added afterwards.
+- `POST /api/modules` - create a module with its id, name, optional `rootPath` (default
+  `"."`), and optional `architectureId`; layers, component types, capability types and
+  components are added afterwards.
+- `PUT /api/modules/{moduleId}/root` - set the module's workspace-relative `rootPath`
+  (`{ rootPath }`); rejected while the module has components.
 - `POST /api/boundaries` - create a workspace-level boundary with its id, name
   and optional parent; `GET/PUT /api/boundaries/{boundaryId}` reads or updates
   it. Boundary ids are unique across the workspace, and the reserved `shared`

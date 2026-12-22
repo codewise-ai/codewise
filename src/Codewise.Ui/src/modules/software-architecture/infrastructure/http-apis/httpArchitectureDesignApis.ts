@@ -139,6 +139,7 @@ interface CapabilityTypeNode extends ReferenceNode {
 
 interface ModuleNode extends ReferenceNode {
   architectureId?: string | null;
+  rootPath?: string | null;
   boundaries?: BoundaryBindingNode[] | null;
   layers?: LayerNode[] | null;
   capabilityTypes?: CapabilityTypeNode[] | null;
@@ -265,6 +266,7 @@ interface ComponentTypeCreationResponse {
 interface ModuleCreationResponse {
   moduleId?: string;
   name?: string;
+  rootPath?: string;
 }
 
 interface CapabilityTypeCreationResponse {
@@ -641,6 +643,7 @@ export class HttpArchitectureDesignApis implements ArchitectureDesignApis {
         moduleId: input.moduleId,
         name: input.name,
         architectureId: input.architectureId,
+        rootPath: input.rootPath,
       },
     );
 
@@ -651,6 +654,7 @@ export class HttpArchitectureDesignApis implements ArchitectureDesignApis {
     return {
       moduleId: response.moduleId ?? input.moduleId,
       name: response.name ?? input.name,
+      rootPath: response.rootPath ?? input.rootPath ?? ".",
     };
   }
 
@@ -1003,6 +1007,7 @@ function toModule(node: ModuleNode): ModuleDto {
     name: node.name,
     key: node.key ?? null,
     architectureId: node.architectureId ?? null,
+    rootPath: node.rootPath ?? ".",
     boundaries: (node.boundaries ?? []).map(toBoundaryBinding),
     layers: (node.layers ?? []).map(toLayer),
     capabilityTypes: (node.capabilityTypes ?? []).map(toCapabilityType),

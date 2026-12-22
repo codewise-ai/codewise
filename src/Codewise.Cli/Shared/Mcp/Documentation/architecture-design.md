@@ -68,8 +68,10 @@ Shapes:
 
 - Component and component-type ids are kebab-case and independent of the target language.
 - Path and content templates are Scriban. Built-in context values include `moduleId`,
-  `moduleName`, `layerId`, `layerName`, `componentTypeId`, `componentTypeName`, `componentId`,
-  `componentName`, and `placeholders`.
+  `moduleName`, `moduleRoot`, `layerId`, `layerName`, `componentTypeId`, `componentTypeName`,
+  `componentId`, `componentName`, and `placeholders`. Path templates are rendered relative to
+  the module's `rootPath` (workspace root by default); the module root is a containment
+  boundary, so a rendered path cannot escape it.
 - Conversion helpers: `cw.pascal_case`, `cw.camel_case`, `cw.snake_case`, `cw.kebab_case`, and
   `cw.remove_suffix` (for qualified ids such as `layer-kind` → `LayerKind.cs`).
 - Example path template: `src/{{ cw.pascal_case componentId }}.cs`.

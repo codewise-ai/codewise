@@ -49,11 +49,12 @@ public sealed class ModelGraphQlQueryTests
     [TestMethod]
     public async Task Execute_NavigatesContainmentReferencesAsLists()
     {
-        var data = await Execute("{ modules { id name layers { id componentTypes { id kind } } } }");
+        var data = await Execute("{ modules { id name rootPath layers { id componentTypes { id kind } } } }");
 
         var modules = data["modules"]!.AsArray();
         Assert.AreEqual(2, modules.Count);
         Assert.AreEqual("module", modules[0]!["id"]!.GetValue<string>());
+        Assert.AreEqual(".", modules[0]!["rootPath"]!.GetValue<string>());
         Assert.AreEqual("billing", modules[1]!["id"]!.GetValue<string>());
 
         var layers = modules[0]!["layers"]!.AsArray();

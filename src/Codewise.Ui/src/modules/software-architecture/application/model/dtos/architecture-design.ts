@@ -138,6 +138,7 @@ export interface ModuleDto {
   name: string;
   key?: string | null;
   architectureId?: string | null;
+  rootPath: string;
   boundaries: BoundaryBindingDto[];
   layers: LayerDto[];
   capabilityTypes: CapabilityTypeDto[];
@@ -247,6 +248,7 @@ export interface ComponentTypeCreationResultDto {
 export interface ModuleCreationResultDto {
   moduleId: string;
   name: string;
+  rootPath: string;
 }
 
 export interface CapabilityTypeCreationResultDto {

@@ -133,6 +133,30 @@ public sealed class ApplyAuthoringTests
     }
 
     [TestMethod]
+    public void ApplySystemDesign_SetsAndUpdatesTheModuleRootPath()
+    {
+        using var workspace = new Workspace();
+        var architecture = workspace.Provider.GetRequiredService<ApplyArchitectureService>();
+        var system = workspace.Provider.GetRequiredService<ApplySystemDesignService>();
+        Assert.IsTrue(architecture.Execute(ArchitectureDocument()).Ok);
+
+        var created = system.Execute(new ApplySystemDesignRequest(
+            Modules: [new ApplyModule("orders", "Orders", "catalog", RootPath: "apps/orders")]));
+        Assert.IsTrue(created.Ok, Messages(created));
+        Assert.AreEqual("apps/orders", workspace.Modules.LoadModule("orders").RootPath.Value);
+
+        var updated = system.Execute(new ApplySystemDesignRequest(
+            Modules: [new ApplyModule("orders", "Orders", "catalog", RootPath: "./apps//store/")]));
+        Assert.IsTrue(updated.Ok, Messages(updated));
+        Assert.AreEqual("apps/store", workspace.Modules.LoadModule("orders").RootPath.Value);
+
+        var invalid = system.Execute(new ApplySystemDesignRequest(
+            Modules: [new ApplyModule("orders", "Orders", "catalog", RootPath: "../outside")]));
+        Assert.IsFalse(invalid.Ok);
+        StringAssert.Contains(invalid.Errors.Single().Path, "modules[orders].rootPath");
+    }
+
+    [TestMethod]
     public void ApplySystemDesign_DryRunDoesNotPersist()
     {
         using var workspace = new Workspace();

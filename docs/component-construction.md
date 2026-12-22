@@ -115,7 +115,7 @@ must:
 
 - produce the exact source file for the component;
 - use only declared placeholders and built-in context values
-  (`moduleId`, `moduleName`, `layerId`, `layerName`, `componentTypeId`,
+  (`moduleId`, `moduleName`, `moduleRoot`, `layerId`, `layerName`, `componentTypeId`,
   `componentTypeName`, `componentId`, `componentName`);
 - remain valid Scriban;
 - not rely on undeclared inputs.

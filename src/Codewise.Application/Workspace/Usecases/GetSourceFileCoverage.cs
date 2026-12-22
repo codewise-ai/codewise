@@ -232,7 +232,7 @@ public sealed class GetSourceFileCoverage(
                 {
                     var template = componentType.EffectiveFilePathTemplate(
                         module.GetComponentTypeHierarchy(layer.Id, componentType.Id));
-                    var globText = FilePathTemplateGlob.ToGlob(template);
+                    var globText = FilePathTemplateGlob.ToGlob(template, module.RootPath.Value);
                     if (globText is null)
                     {
                         continue;

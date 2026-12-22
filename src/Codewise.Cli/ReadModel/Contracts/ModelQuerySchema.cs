@@ -22,7 +22,8 @@ public static class ModelQuerySchema
             [
                 Text("id", (ArchitectureModule item) => item.Id),
                 Text("name", (ArchitectureModule item) => item.Name),
-                Text("architectureId", (ArchitectureModule item) => item.ArchitectureId)
+                Text("architectureId", (ArchitectureModule item) => item.ArchitectureId),
+                Text("rootPath", (ArchitectureModule item) => item.RootPath)
             ],
             [
                 Many("boundaries", "BoundaryBinding", (ArchitectureModule item) => item.Boundaries),
