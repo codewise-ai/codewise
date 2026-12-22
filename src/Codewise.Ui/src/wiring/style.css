@@ -107,6 +107,13 @@
   --cw-soft: rgba(255, 255, 255, 0.025);
   --cw-soft-2: rgba(255, 255, 255, 0.06);
   --cw-danger: #ff7a7a;
+  --cw-layer-model: #a99cff;
+  --cw-layer-application: #a6f07b;
+  --cw-layer-infrastructure: #f0c184;
+  --cw-layer-cli: #6cb6ff;
+  --cw-layer-common: #8fd3d0;
+  --cw-layer-presentation: #f3a0d0;
+  --cw-layer-wiring: #6cb6ff;
   --cw-brand-mark-tile: #171616;
   --cw-brand-mark-ring: rgba(255, 255, 255, 0.18);
   --cw-brand-mark-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
@@ -138,6 +145,13 @@
   --cw-soft: rgba(17, 21, 34, 0.035);
   --cw-soft-2: rgba(17, 21, 34, 0.07);
   --cw-danger: #c23838;
+  --cw-layer-model: #6b5bd2;
+  --cw-layer-application: #3f8a24;
+  --cw-layer-infrastructure: #a86a12;
+  --cw-layer-cli: #2f6fbf;
+  --cw-layer-common: #2b8a86;
+  --cw-layer-presentation: #b4468a;
+  --cw-layer-wiring: #2f6fbf;
   --cw-brand-mark-tile: #171616;
   --cw-brand-mark-ring: rgba(17, 21, 34, 0.16);
   --cw-brand-mark-shadow: 0 4px 12px rgba(17, 21, 34, 0.14);
