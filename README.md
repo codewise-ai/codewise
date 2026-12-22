@@ -21,8 +21,8 @@ specification; it is documentation about the item, not a replacement for source
 code. The generic sidecar convention maps model keys to files under
 `specifications/` (or `<codewiseDirectory>/specifications/` in an initialized
 workspace), but storage paths are an Infrastructure detail: query an item's
-`key` through GraphQL, read its specification as the MCP resource
-`codewise://specifications/{+key}`, and create or update it through `write_specification`
+`key` through GraphQL, read its specification with the MCP tool
+`read_specification(key)`, and create or update it through `write_specification`
 or the single specification API `GET/PUT /api/specifications/{+key}`. Updates use a
 SHA-256 concurrency check. This convention also applies to `PlaceholderValue` model
 items.
@@ -232,7 +232,7 @@ it to true to make the content template the exact generator of the file.
   stored as canonical JSON and is required when the component source is validated
   and registered.
 
-For a new component, query the model and call `get_component_type_context`, then
+For a new component, query the model and call `read_component_type_context`, then
 call `preview_component` with component details and placeholder values when the
 type requires a template. The coding agent writes the returned content to the
 returned path, or its own content when the type allows free-form source. Then
@@ -242,7 +242,7 @@ verifies the file path, and verifies the exact content only when
 every placeholder. It does not create the source file itself.
 
 For an update, call `check_component_source_sync` and review its status, then
-load saved inputs with `get_component_placeholder_values`. Preview with
+load saved inputs with `read_component_placeholder_values`. Preview with
 `allowExistingFile: true`, and have the coding agent write the candidate output.
 Then call `write_component` to validate and record it. The sync check reports
 drift but does not accept or reconcile external edits.
@@ -275,7 +275,7 @@ and reports issues and planned target statuses without writing.
 MCP exposes `list_recipes`, `get_recipe`, `save_recipe`, `check_recipe`,
 `set_recipe_state`, `get_recipe_placeholder_value`, and
 `set_recipe_placeholder_value`; the specification is read and written through
-the shared `codewise://specifications/{+key}` resource and `write_specification`.
+`read_specification(key)` and `write_specification`.
 The HTTP API exposes `/api/recipes` with the same operations. The UI serves
 workspace-level pages at `/recipes` and `/recipes/{recipeId}`: the list shows
 state and affected modules, and the detail page edits the specification, state,
@@ -464,12 +464,12 @@ template asset.
   attributes and references are queryable, along with `key`. GraphQL
   introspection is allowed through this tool, so clients can discover the
   schema with `__schema` and `__type`.
-- `create_component_type`, `get_component_type_context`, and
-  `preview_component` — create types with declared placeholder shapes, inspect
+- `create_component_type`, `read_component_type_context`, and
+  `preview_component` - create types with declared placeholder shapes, inspect
   effective templates and shapes, and preview generated path/content without
   writing files.
-- `get_component_placeholder_values`, `get_placeholder_value`,
-  `set_placeholder_value`, `check_component_source_sync`, and `write_component` —
+- `read_component_placeholder_values`, `read_placeholder_value`,
+  `set_placeholder_value`, `check_component_source_sync`, and `write_component` -
   read saved inputs, read or write one value, check source drift, and validate the
   agent-written source file before registering the component. `write_component`
   never writes source files.
@@ -488,12 +488,13 @@ template asset.
   boundaries, modules, components and capabilities, in dependency order. Component
   source files must already exist. Upsert by id; nothing is deleted. `dryRun`
   previews the planned actions without writing.
-- Model item specifications are read through the
-  `codewise://specifications/{+key}` resource and written with
-  `write_specification` (SHA-256 concurrency; omit `expectedSha256` to create).
-  Users can also edit them through `PUT /api/specifications/{+key}` and the UI.
-- `get_component_type_content_template`, `set_component_type_content_template`,
-  `get_component_type_path_template`, and `set_component_type_path_template` —
+- Model item specifications are read with `read_specification(key)` (returns
+  `content` and `sha256`; a bad key and an absent sidecar are distinct tool
+  errors) and written with `write_specification` (SHA-256 concurrency; omit
+  `expectedSha256` to create). Users can also edit them through
+  `PUT /api/specifications/{+key}` and the UI.
+- `read_component_type_content_template`, `set_component_type_content_template`,
+  `read_component_type_path_template`, and `set_component_type_path_template` -
   read or write the two component-type template assets.
 
 Documentation resources teach an agent how to use the workspace:

@@ -1,4 +1,5 @@
 using System.ComponentModel;
+using ModelContextProtocol;
 using ModelContextProtocol.Server;
 
 namespace Codewise.Cli.Development.Mcp;
@@ -6,20 +7,39 @@ namespace Codewise.Cli.Development.Mcp;
 [McpServerToolType]
 public sealed class ComponentAuthoringTools
 {
-    [McpServerTool, Description("Reads the saved placeholder values for an existing component as canonical YAML. Values are verified against their stored hashes.")]
-    public static IReadOnlyDictionary<string, string> GetComponentPlaceholderValues(
+    [McpServerTool, Description(
+        "Reads every saved placeholder value of an existing component: each item has placeholderId, "
+        + "content (canonical YAML), and sha256 for updates. Values are verified against their stored hashes. "
+        + "Returns an empty list when the component has no stored values yet.")]
+    public static IReadOnlyList<PlaceholderValueContent> ReadComponentPlaceholderValues(
         string moduleId, string layerId, string componentTypeId, string componentId,
-        GetComponentPlaceholderValues values) =>
-        values.Execute(new GetComponentPlaceholderValuesRequest(
-            ComponentKey.Create(moduleId, layerId, componentTypeId, componentId)));
+        GetComponentPlaceholderValues values,
+        GetPlaceholderValue value)
+    {
+        var componentKey = ComponentKey.Create(moduleId, layerId, componentTypeId, componentId);
+        return values.Execute(new GetComponentPlaceholderValuesRequest(componentKey))
+            .Keys
+            .OrderBy(placeholderId => placeholderId, StringComparer.Ordinal)
+            .Select(placeholderId => value.Execute(new GetPlaceholderValueRequest(
+                PlaceholderValueKey.Create(componentKey, placeholderId)))
+                ?? throw new McpException(
+                    $"No value is stored for placeholder '{placeholderId}'."))
+            .ToArray();
+    }
 
-    [McpServerTool, Description("Reads one saved placeholder value for a component as canonical YAML, or null when it has not been written.")]
-    public static PlaceholderValueContent GetPlaceholderValue(
+    [McpServerTool, Description(
+        "Reads one saved placeholder value for a component: placeholderId, content (canonical YAML), and sha256. "
+        + "Fails with a tool error when no value has been written for the placeholder.")]
+    public static PlaceholderValueContent ReadPlaceholderValue(
         string moduleId, string layerId, string componentTypeId, string componentId,
-        string placeholderId, GetPlaceholderValue query) =>
-        query.Execute(new GetPlaceholderValueRequest(PlaceholderValueKey.Create(
-            ComponentKey.Create(moduleId, layerId, componentTypeId, componentId), placeholderId)))
-        ?? throw new FileNotFoundException($"Placeholder value '{placeholderId}' was not found.");
+        string placeholderId, GetPlaceholderValue query)
+    {
+        var result = query.Execute(new GetPlaceholderValueRequest(PlaceholderValueKey.Create(
+            ComponentKey.Create(moduleId, layerId, componentTypeId, componentId), placeholderId)));
+        return result?.Content is not null
+            ? result
+            : throw new McpException($"No value is stored for placeholder '{placeholderId}'.");
+    }
 
     [McpServerTool, Description("Writes one placeholder value for a component. Omit expectedSha256 to create it; pass the hash returned by the get tool to update it.")]
     public static PlaceholderValueContent SetPlaceholderValue(

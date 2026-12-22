@@ -218,9 +218,9 @@ public sealed class ComponentWorkflowTests
         var created = storage.Create(typeUri, content);
         Assert.IsTrue(File.Exists(Path.Combine(
             project.Root, "specifications", "modules", "module", "layers", "layer", "componenttypes", "repository.md")));
-        var read = ModelItemSpecificationResources.ReadModelItemSpecification(
-            typeUri, new GetSpecification(new ModelItemSpecificationStore(project.Root)));
-        StringAssert.Contains(read, "Components implement repository behavior.");
+        var read = new GetSpecification(new ModelItemSpecificationStore(project.Root))
+            .Execute(new GetSpecificationRequest(typeUri));
+        StringAssert.Contains(read.Value!.Content, "Components implement repository behavior.");
         var readAsset = storage.Read(typeUri);
         Assert.AreEqual(created.Sha256, readAsset.Sha256);
         var updated = storage.Update(typeUri, new SpecificationUpdate(content + "Updated.\n", created.Sha256));
@@ -245,7 +245,7 @@ public sealed class ComponentWorkflowTests
     }
 
     [TestMethod]
-    public void ComponentTypeAssetTools_AggregateSpecificationTemplatesAndPlaceholderSpecifications()
+    public void ComponentTypeAssetReadTools_ReturnEachAssetWithItsHash()
     {
         using var project = new TemporaryProject();
         var repository = TestArchitecture.CreateRepository(project.Root);
@@ -269,23 +269,35 @@ public sealed class ComponentWorkflowTests
             new SetComponentTypeSampleRequest(
                 key, new SpecificationUpdate("# Order repository sample\n", null)));
 
-        var assets = ComponentTypeAssetTools.ReadComponentTypeAssets(
+        var contentTemplate = ComponentTemplateTools.ReadComponentTypeContentTemplate(
             "module", "layer", "order-repository",
-            new GetComponentType(repository, templateStore),
-            new GetSpecification(specifications),
-            new GetComponentTypeContentTemplate(repository, templateStore),
-            new GetComponentTypePathTemplate(repository, new Sha256ContentHash()),
-            new GetComponentTypeSample(repository, sampleStore));
+            new GetComponentTypeContentTemplate(repository, templateStore));
+        Assert.AreEqual("class {{ componentName }} { }", contentTemplate.Content);
+        Assert.IsFalse(string.IsNullOrWhiteSpace(contentTemplate.Sha256));
 
-        Assert.AreEqual("# Repository\n", assets.Specification);
-        Assert.IsFalse(string.IsNullOrWhiteSpace(assets.SpecificationSha256));
-        Assert.AreEqual("class {{ componentName }} { }", assets.ContentTemplate);
-        Assert.AreEqual("src/{{ componentId }}.cs", assets.PathTemplate);
-        Assert.AreEqual("# Order repository sample\n", assets.Sample);
-        Assert.IsFalse(string.IsNullOrWhiteSpace(assets.SampleSha256));
-        Assert.AreEqual(1, assets.Placeholders.Count);
-        Assert.AreEqual("db-connection", assets.Placeholders[0].Id);
-        Assert.AreEqual("# Db connection\n", assets.Placeholders[0].Specification);
+        var pathTemplate = ComponentTemplateTools.ReadComponentTypePathTemplate(
+            "module", "layer", "order-repository",
+            new GetComponentTypePathTemplate(repository, new Sha256ContentHash()));
+        Assert.AreEqual("src/{{ componentId }}.cs", pathTemplate.Content);
+        Assert.IsFalse(string.IsNullOrWhiteSpace(pathTemplate.Sha256));
+
+        var sample = ComponentTemplateTools.ReadComponentTypeSample(
+            "module", "layer", "order-repository",
+            new GetComponentTypeSample(repository, sampleStore));
+        Assert.AreEqual("# Order repository sample\n", sample.Content);
+        Assert.IsFalse(string.IsNullOrWhiteSpace(sample.Sha256));
+
+        var context = ComponentTemplateTools.ReadComponentTypeContext(
+            "module", "layer", "order-repository",
+            new GetComponentTypeContext(repository, templateStore));
+        Assert.AreEqual("class {{ componentName }} { }", context.ContentTemplate?.Content);
+
+        var specification = new GetSpecification(specifications)
+            .Execute(new GetSpecificationRequest(key.ToStorageKey()));
+        Assert.AreEqual("# Repository\n", specification.Value?.Content);
+        var placeholderSpecification = new GetSpecification(specifications)
+            .Execute(new GetSpecificationRequest(PlaceholderKey.Create(key, "db-connection").ToStorageKey()));
+        Assert.AreEqual("# Db connection\n", placeholderSpecification.Value?.Content);
     }
 
     [TestMethod]

@@ -49,21 +49,14 @@ public static class CodewiseWebHost
             workspace.BoundaryCatalogRepository));
         builder.Services.AddMcpServer()
             .WithHttpTransport()
-            .WithResources<ModelItemSpecificationResources>()
             .WithResources<CodewiseDocumentationResources>()
             .WithTools<ComponentTemplateTools>()
-            .WithTools<ComponentTypeAssetTools>()
-            .WithTools<LayerAssetTools>()
-            .WithTools<ModuleAssetTools>()
             .WithTools<ModelQueryTools>()
-            .WithTools<BoundaryAssetTools>()
-            .WithTools<CapabilityTypeAssetTools>()
             .WithTools<ComponentAuthoringTools>()
-            .WithTools<ComponentAssetTools>()
             .WithTools<RecipeTools>()
             .WithTools<CapabilityWriteTools>()
-            .WithTools<CapabilityAssetTools>()
             .WithTools<Codewise.Cli.Shared.Authoring.ApplyTools>()
+            .WithTools<SpecificationReadTools>()
             .WithTools<SpecificationWriteTools>();
 
         await using var app = builder.Build();

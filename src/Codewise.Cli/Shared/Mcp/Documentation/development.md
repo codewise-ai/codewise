@@ -30,11 +30,12 @@ them.
 - When the component type's `requiresTemplate` is `true`, the file content must exactly match
   what `preview_component` renders from the effective content template and placeholder values.
   When `false`, content is free-form; the path and placeholder values are still validated.
-- `get_component_type_context` is the quickest way to read a type's current contract:
+- `read_component_type_context` is the quickest way to read a type's current contract:
   `requiresTemplate`, `isIncomplete`, `pathTemplate`, effective placeholders, and effective
   `contentTemplate` (its content is empty when the type has no template content yet).
-  Use `get_component_type` for inheritance metadata and `read_component_type_assets` for
-  specification, templates, sample, and placeholder specifications together.
+  Use `get_component_type` for inheritance metadata, `read_component_type_content_template`,
+  `read_component_type_path_template`, and `read_component_type_sample` for individual
+  assets, and `read_specification(key)` for any Markdown specification.
 - `check_component_source_sync` compares the registered source hash with the file on disk and
   returns `missing`, `untracked`, `changed`, or `inSync`.
 
@@ -43,13 +44,15 @@ them.
 - `write_component` creates or updates a component (there is no separate create/update tool),
   validates path/content/placeholders, stores placeholder values, and persists the model
   atomically. It never writes the source file.
-- `read_component_assets(moduleId, layerId, componentTypeId, componentId)` returns the
-  component's Markdown specification and all stored placeholder values in one call.
+- `read_component_placeholder_values(moduleId, layerId, componentTypeId, componentId)` returns
+  every stored placeholder value as `{ placeholderId, content, sha256 }` (content is canonical
+  YAML); `read_placeholder_value` reads one and fails with a tool error when it is not stored.
 - `write_capability` creates or updates a capability inside a module's capability type, binding
-  components to slots (`slotId`, `componentId`, `layerId`, `boundaryId`). `read_capability_assets`
-  reads a capability's specification.
-- Specifications are Markdown sidecars addressed by model key; read via
-  `codewise://specifications/{key}`, write via `write_specification` with SHA-256 concurrency.
+  components to slots (`slotId`, `componentId`, `layerId`, `boundaryId`).
+- Specifications are Markdown sidecars addressed by model key: read any item's specification
+  with `read_specification(key)` (returns `content` and `sha256`; an unknown key and an absent
+  sidecar produce distinct tool errors) and write it with `write_specification` with SHA-256
+  concurrency.
 
 ### Recipes (change plans)
 
@@ -64,12 +67,12 @@ them.
 ## How to use this stage
 
 1. **Read the contract.** Call `query_model` to locate the module, layer, component type, and
-   existing component. Call `get_component_type_context` for the type's effective placeholders,
+   existing component. Call `read_component_type_context` for the type's effective placeholders,
    path template, content template, `requiresTemplate`, and `isIncomplete`. For a deeper look
-   call `read_component_type_assets` or `get_component_type_sample` (the sample is plain text,
-   never rendered).
-2. **Check existing input.** Find stored values with `get_component_placeholder_values` or
-   `get_placeholder_value`. For a new component, prepare YAML values for every effective
+   call `read_component_type_sample` (the sample is plain text, never rendered) or
+   `read_specification(key)`.
+2. **Check existing input.** Find stored values with `read_component_placeholder_values` or
+   `read_placeholder_value`. For a new component, prepare YAML values for every effective
    placeholder; you may persist them ahead of time with `set_placeholder_value` (one value at a
    time, SHA-256 guarded) or pass them directly to `write_component`.
 3. **Preview.** Call `preview_component` with the type identifiers, proposed component id and

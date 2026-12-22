@@ -57,11 +57,9 @@ belongs to exactly one component.
 
 1. **Inspect.** Call `query_model` for `boundaries`, `modules` (including `boundaries` bindings,
    `layers.componentTypes.components`, and `capabilityTypes.capabilities`), and `architectures`.
-   Read specifications with `read_boundary_assets(boundaryId)`,
-   `read_module_assets(moduleId)`, `read_component_assets(...)`, and
-   `read_capability_assets(...)` as needed.
+   Read specifications with `read_specification(key)` using the keys returned by `query_model`.
 2. **Prepare source files.** For every new or changed component, use the development workflow
-   (`codewise://docs/development`): inspect the type with `get_component_type_context`, prepare
+   (`codewise://docs/development`): inspect the type with `read_component_type_context`, prepare
    placeholder values, call `preview_component` for the exact path (and content when
    `requiresTemplate` is true), write the file with your own tools, then register it.
 3. **Apply the system design.** Call `apply_system_design` first with `dryRun: true`:
@@ -80,7 +78,7 @@ belongs to exactly one component.
    placeholder values, or content mismatch when `requiresTemplate` is true.
 5. **Write specifications.** Use `write_specification` with the item key returned by
    `query_model`:
-   - `codewise://specifications/{key}` reads the Markdown sidecar;
+   - `read_specification(key)` reads the Markdown sidecar;
    - omit `expectedSha256` to create, pass the current hash to update.
 6. **Validate.** Re-read with `query_model`; check that non-optional slots are filled, modules
    reference the expected architecture, components point at the intended boundary binding, and

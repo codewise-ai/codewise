@@ -1,5 +1,6 @@
 using System.ComponentModel;
 using Codewise.Application;
+using ModelContextProtocol;
 using ModelContextProtocol.Server;
 
 namespace Codewise.Cli.SoftwareArchitecture.Mcp;
@@ -53,7 +54,7 @@ public sealed class ComponentTemplateTools
                 requiresTemplate, cardinality));
 
     [McpServerTool, Description("Returns component-type metadata, effective placeholder shapes, effective path and content templates, isIncomplete, and requiresTemplate. contentTemplate is the effective template (local or inherited); its content is empty when the type has no template content yet. requiresTemplate is true when the agent must write source content that exactly matches the rendered template; false allows free-form source.")]
-    public static ComponentTypeContext GetComponentTypeContext(
+    public static ComponentTypeContext ReadComponentTypeContext(
         string architectureId, string layerId, string componentTypeId, GetComponentTypeContext context) =>
         context.Execute(new GetComponentTypeContextRequest(architectureId, layerId, componentTypeId));
 
@@ -73,20 +74,20 @@ public sealed class ComponentTemplateTools
             placeholderValues, allowExistingFile, boundaryBindingId));
 
     [McpServerTool, Description("Reads a component-type Scriban content template and its SHA-256 hash. The effective inherited template is returned when the type has no local template.")]
-    public static ComponentTypeContentTemplateContent GetComponentTypeContentTemplate(
+    public static ComponentTypeContentTemplateContent ReadComponentTypeContentTemplate(
         string architectureId, string layerId, string componentTypeId,
         GetComponentTypeContentTemplate query) =>
         query.Execute(new GetComponentTypeContentTemplateRequest(
             ComponentTypeKey.Create(architectureId, layerId, componentTypeId)))
-        ?? throw new FileNotFoundException($"No content template exists for component type '{componentTypeId}'.");
+        ?? throw new McpException($"No content template exists for component type '{componentTypeId}'.");
 
     [McpServerTool, Description("Reads a component type's optional local sample guide (sample.txt) and its SHA-256 hash. Samples are plain text, never inherited, and never used for rendering.")]
-    public static ComponentTypeSampleContent GetComponentTypeSample(
+    public static ComponentTypeSampleContent ReadComponentTypeSample(
         string architectureId, string layerId, string componentTypeId,
         GetComponentTypeSample query) =>
         query.Execute(new GetComponentTypeSampleRequest(
             ComponentTypeKey.Create(architectureId, layerId, componentTypeId)))
-        ?? throw new FileNotFoundException($"No sample exists for component type '{componentTypeId}'.");
+        ?? throw new McpException($"No sample exists for component type '{componentTypeId}'.");
 
     [McpServerTool, Description("Writes a component-type Scriban content template. Omit expectedSha256 to create it; pass the hash returned by the get tool to update it.")]
     public static string SetComponentTypeContentTemplate(
@@ -98,12 +99,12 @@ public sealed class ComponentTemplateTools
             new SpecificationUpdate(content, expectedSha256)));
 
     [McpServerTool, Description("Reads the effective component-type path template and its SHA-256 hash.")]
-    public static ComponentTypePathTemplateContent GetComponentTypePathTemplate(
+    public static ComponentTypePathTemplateContent ReadComponentTypePathTemplate(
         string architectureId, string layerId, string componentTypeId,
         GetComponentTypePathTemplate query) =>
         query.Execute(new GetComponentTypePathTemplateRequest(
             ComponentTypeKey.Create(architectureId, layerId, componentTypeId)))
-        ?? throw new FileNotFoundException($"No path template is defined for component type '{componentTypeId}'.");
+        ?? throw new McpException($"No path template is defined for component type '{componentTypeId}'.");
 
     [McpServerTool, Description("Writes the component-type path template. Omit expectedSha256 to set it; pass the hash returned by the get tool to update it.")]
     public static string SetComponentTypePathTemplate(

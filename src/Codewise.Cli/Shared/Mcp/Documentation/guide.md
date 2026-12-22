@@ -41,9 +41,11 @@ Apply changes in that order: architecture → system design → development.
 - **Discover the model instead of guessing.** `query_model` runs read-only GraphQL and allows
   introspection (`__schema` and `__type`). Root fields: `architectures`, `modules`,
   `boundaries`. Use the `key` field to address specs.
-- **Inspect before you write.** `read_*_assets` and `get_*` tools return specifications,
-  effective templates, placeholder shapes, and existing values. Specifications are Markdown
-  resources at `codewise://specifications/{key}` and are written with `write_specification`
+- **Inspect before you write.** `read_*` and `get_*` tools return specifications,
+  effective templates, placeholder shapes, and existing values. Specifications are
+  Markdown sidecars addressed by model key: read any item's specification with
+  `read_specification(key)` (returns `content` and `sha256`; a bad key and an absent
+  sidecar fail with distinct tool errors) and write it with `write_specification`
   (omit `expectedSha256` to create; pass the current hash to update).
 - **Validate with `dryRun` first.** `apply_architecture` and `apply_system_design` accept
   `dryRun: true` and return the planned actions plus path-addressed errors. Apply tools upsert
@@ -58,9 +60,11 @@ Apply changes in that order: architecture → system design → development.
 ## MCP surface at a glance
 
 - Read model: `query_model`.
-- Read assets/specs: `read_component_type_assets`, `read_layer_assets`, `read_module_assets`,
-  `read_boundary_assets`, `read_capability_type_assets`, `read_capability_slot_assets`,
-  `read_component_assets`, `read_capability_assets`.
+- Read specifications: `read_specification(key)` for every model item; write them with
+  `write_specification`.
+- Read other assets: `read_component_type_context`, `read_component_type_content_template`,
+  `read_component_type_path_template`, `read_component_type_sample`,
+  `read_component_placeholder_values`, `read_placeholder_value`.
 - Author architecture: `apply_architecture`, `create_component_type`,
   `update_component_type`, `set_component_type_path_template`,
   `set_component_type_content_template`.
@@ -68,8 +72,7 @@ Apply changes in that order: architecture → system design → development.
 - Author development data: `set_placeholder_value`, `write_specification`, recipe tools
   (`list_recipes`, `get_recipe`, `save_recipe`, `check_recipe`, `set_recipe_state`,
   `get_recipe_placeholder_value`, `set_recipe_placeholder_value`).
-- Render and validate: `get_component_type_context`, `preview_component`,
-  `check_component_source_sync`, `get_component_type_content_template`,
-  `get_component_type_path_template`, `get_component_type_sample`.
+- Render and validate: `read_component_type_context`, `preview_component`,
+  `check_component_source_sync`.
 - Boundaries/bindings can be authored through `apply_system_design`
   (`boundaries`, `modules[].boundaries`).
