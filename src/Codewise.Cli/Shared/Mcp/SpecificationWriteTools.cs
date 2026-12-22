@@ -13,8 +13,8 @@ public sealed class SpecificationWriteTools
 {
     [McpServerTool, Description(
         "Creates or updates the Markdown specification of any model item by its stable model key. "
-        + "Omit expectedSha256 to create; pass the sha256 returned by the codewise://specifications/{key} "
-        + "resource (or the earlier write) to update. A stale or missing expected hash is rejected as a "
+        + "Omit expectedSha256 to create; pass the sha256 returned by read_specification "
+        + "(or the earlier write) to update. A stale or missing expected hash is rejected as a "
         + "conflict. Returns the new sha256.")]
     public static string WriteSpecification(
         [Description("Stable model key from query_model, e.g. @MODULES/...")]

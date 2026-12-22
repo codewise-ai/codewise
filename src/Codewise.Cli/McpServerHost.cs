@@ -33,21 +33,14 @@ public static class McpServerHost
         builder.Services
             .AddMcpServer()
             .WithStdioServerTransport()
-            .WithResources<ModelItemSpecificationResources>()
             .WithResources<CodewiseDocumentationResources>()
             .WithTools<ComponentTemplateTools>()
-            .WithTools<ComponentTypeAssetTools>()
-            .WithTools<LayerAssetTools>()
-            .WithTools<ModuleAssetTools>()
             .WithTools<ModelQueryTools>()
-            .WithTools<BoundaryAssetTools>()
-            .WithTools<CapabilityTypeAssetTools>()
             .WithTools<ComponentAuthoringTools>()
-            .WithTools<ComponentAssetTools>()
             .WithTools<RecipeTools>()
             .WithTools<CapabilityWriteTools>()
-            .WithTools<CapabilityAssetTools>()
             .WithTools<Codewise.Cli.Shared.Authoring.ApplyTools>()
+            .WithTools<SpecificationReadTools>()
             .WithTools<SpecificationWriteTools>();
 
         await builder.Build().RunAsync();

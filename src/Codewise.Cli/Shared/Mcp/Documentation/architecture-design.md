@@ -86,17 +86,18 @@ Shapes:
 - Non-optional slots must be filled by a capability in system design; a capability binding a
   component must match the slot's required component type and layer, and must satisfy forced
   placeholder values.
-- Capability type and slot specifications are Markdown resources at
-  `codewise://specifications/{key}`.
+- Capability type and slot specifications are Markdown sidecars read with
+  `read_specification(key)` using the model key.
 
 ## How to use this stage
 
 1. **Inspect.** Call `query_model` to list existing architectures, layers, component types, and
-   capability types. For an individual type, `get_component_type_context` returns effective
+   capability types. For an individual type, `read_component_type_context` returns effective
    placeholders, `pathTemplate`, `requiresTemplate`, `isIncomplete`, and the effective
    `contentTemplate` (empty content means no template content yet). `get_component_type`
-   reports inheritance details; `read_component_type_assets` returns specification, effective
-   templates, optional sample, and placeholder specifications in one call.
+   reports inheritance details; `read_specification(key)` reads a Markdown specification,
+   and `read_component_type_content_template`, `read_component_type_path_template`, and
+   `read_component_type_sample` read the individual assets.
 2. **Plan the contract.** Decide whether you need a new type, an existing type, a base type, or
    no model entry at all. Pick semantic placeholders and decide whether the template generates
    the source (`requiresTemplate: true`) or you will write it freely (`false`).
@@ -114,10 +115,10 @@ Shapes:
    `create_component_type` and `update_component_type`. Templates have their own read/write
    tools with SHA-256 concurrency (omit `expectedSha256` to create; pass the current hash to
    update):
-   - `get_component_type_path_template` / `set_component_type_path_template`;
-   - `get_component_type_content_template` / `set_component_type_content_template`;
-   - `get_component_type_sample` (the optional local sample guide is read-only through MCP).
-5. **Write specifications.** Use `write_specification` with the key returned by `query_model`
-   (or the resource `codewise://specifications/{key}` to read). Omit `expectedSha256` on create.
-6. **Validate.** Re-run `query_model` and `get_component_type_context`; check that every type
+   - `read_component_type_path_template` / `set_component_type_path_template`;
+   - `read_component_type_content_template` / `set_component_type_content_template`;
+   - `read_component_type_sample` (the optional local sample guide is read-only through MCP).
+5. **Write specifications.** Use `read_specification(key)` and `write_specification` with the
+   key returned by `query_model`. Omit `expectedSha256` on create.
+6. **Validate.** Re-run `query_model` and `read_component_type_context`; check that every type
    used by system design has `isIncomplete: false` and the intended `requiresTemplate`.
